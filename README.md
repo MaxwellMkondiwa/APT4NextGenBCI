@@ -26,7 +26,7 @@ The supply side aspects of the market can be included as instrumental variables.
 Using the demand model, predict the bundling and adoption potential of the hypothetical bundles. 
 
 # The Algorithm 
-The algorithm is a contraction mapping GMM approach pioneered by Berry, Levinsohn and Pakes (BLP) in the industrial organization literature. The python package pyblp is used.  
+The algorithm is a contraction mapping GMM approach pioneered by Berry, Levinsohn and Pakes (BLP) in the industrial organization literature. The python package pyblp is used. The algorithm is in APT4NextGenBCI_Main_Model.py. 
 
 # Acknowledgements
 We acknowledge financial support from the People of the United States through US Government support to global food security. We also acknowledge support from the Sustainable Farming program of the CGIAR. All errors are our own.
