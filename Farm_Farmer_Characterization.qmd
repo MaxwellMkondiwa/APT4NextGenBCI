@@ -1,0 +1,438 @@
+---
+title: "Farm and Farmer Characterization for Crop Insurance"
+format: 
+    html:
+      code-fold: true
+      code-tools: true
+fig-dpi: 300
+fig-align: center
+
+
+self-contained: true
+
+
+editor: visual
+toc: true
+toc-location: left
+number-sections: true
+execute: 
+  message: false
+  warning: false
+  echo: true
+---
+
+# Introduction
+
+# NSS: 2018/19
+
+```{r}
+library(rio)
+
+NSS_Shocks_State_ID=import("NSS_Shocks_State_ID.csv")
+NSS_crop_incomes=import("Kharif_Rabi_Rev_Exp_Area_HHsize_Cleaned.csv")
+
+NSS_crop_incomes_shocks=merge(NSS_Shocks_State_ID,NSS_crop_incomes,by=c("HHID","State","District"))
+
+# District level data for paddy, maize and wheat
+
+NSS_crop_incomes_shocks$crop_mix_crop_kh=NSS_crop_incomes_shocks$crop_mix
+
+library(tidyr)
+
+NSS_crop_incomes_shocks <- NSS_crop_incomes_shocks %>%
+  separate_wider_delim(crop_mix_crop_kh, delim = "_", names_sep = "",too_few = "align_start")
+
+sort(table(NSS_crop_incomes_shocks$crop_mix_crop_kh1))
+
+
+NSS_crop_incomes_shocks_paddy=subset(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks$crop_mix_crop_kh1=="paddy")
+
+library(data.table)
+NSS_crop_incomes_shocks_paddy=data.table(NSS_crop_incomes_shocks_paddy)
+
+NSS_crop_incomes_shocks_paddy_summaries=NSS_crop_incomes_shocks_paddy[,.(
+  insurance_dummy=base::mean(insurance_dummy, na.rm=TRUE),
+  crop_loss=base::mean(crop_loss, na.rm=TRUE),
+  Hhsize=base::mean(Hhsize, na.rm=TRUE),
+  share_sold=base::mean(share_sold, na.rm=TRUE),
+  total_cropped_acres_sum=base::mean(total_cropped_acres_sum, na.rm=TRUE),
+  mixed_kharif=base::mean(mixed_kharif, na.rm=TRUE),
+  imputed_plus_actual_expenses=base::mean(imputed_plus_actual_expenses, na.rm=TRUE),
+  Computed_sale_value_sum=base::mean(Computed_sale_value_sum, na.rm=TRUE),
+  BCR_computed_basis=base::mean(BCR_computed_basis, na.rm=TRUE),
+  Profits_computed_basis=base::mean(Profits_computed_basis, na.rm=TRUE),
+  total_cropped_ha_kharif_plus_rabi=base::mean(total_cropped_ha_kharif_plus_rabi, na.rm=TRUE),  
+  Computed_sale_value_sum_Rabi_perha=base::mean(Computed_sale_value_sum_Rabi_perha, na.rm=TRUE),
+  Total_profits_computed_basis_perha=base::mean(Total_profits_computed_basis_perha, na.rm=TRUE),
+  State_name=first(State_name)
+), by =c("District_name")]
+
+library(reactable)
+library(htmltools)
+library(fontawesome)
+
+htmltools::browsable(
+  tagList(
+    tags$button(
+      tagList(fontawesome::fa("download"), "Download as CSV"),
+      onclick = "Reactable.downloadDataCSV('NSS_crop_incomes_shocks_paddy_summaries', 'NSS_crop_incomes_shocks_paddy_summaries.csv')"
+    ),
+    
+    reactable(
+      NSS_crop_incomes_shocks_paddy_summaries,
+      searchable = TRUE,
+      defaultPageSize = 38,
+      elementId = "NSS_crop_incomes_shocks_paddy_summaries"
+    )
+  )
+)
+
+write.csv(NSS_crop_incomes_shocks_paddy_summaries,"NSS_crop_incomes_shocks_paddy_summaries.csv")
+
+# Maize
+NSS_crop_incomes_shocks_maize=subset(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks$crop_mix_crop_kh1=="maize")
+
+library(data.table)
+NSS_crop_incomes_shocks_maize=data.table(NSS_crop_incomes_shocks_maize)
+
+NSS_crop_incomes_shocks_maize_summaries=NSS_crop_incomes_shocks_maize[,.(
+  insurance_dummy=base::mean(insurance_dummy, na.rm=TRUE),
+  crop_loss=base::mean(crop_loss, na.rm=TRUE),
+  Hhsize=base::mean(Hhsize, na.rm=TRUE),
+  share_sold=base::mean(share_sold, na.rm=TRUE),
+  total_cropped_acres_sum=base::mean(total_cropped_acres_sum, na.rm=TRUE),
+  mixed_kharif=base::mean(mixed_kharif, na.rm=TRUE),
+  imputed_plus_actual_expenses=base::mean(imputed_plus_actual_expenses, na.rm=TRUE),
+  Computed_sale_value_sum=base::mean(Computed_sale_value_sum, na.rm=TRUE),
+  BCR_computed_basis=base::mean(BCR_computed_basis, na.rm=TRUE),
+  Profits_computed_basis=base::mean(Profits_computed_basis, na.rm=TRUE),
+  total_cropped_ha_kharif_plus_rabi=base::mean(total_cropped_ha_kharif_plus_rabi, na.rm=TRUE),  
+  Computed_sale_value_sum_Rabi_perha=base::mean(Computed_sale_value_sum_Rabi_perha, na.rm=TRUE),
+  Total_profits_computed_basis_perha=base::mean(Total_profits_computed_basis_perha, na.rm=TRUE),
+  State_name=first(State_name)
+), by =c("District_name")]
+
+library(reactable)
+library(htmltools)
+library(fontawesome)
+
+htmltools::browsable(
+  tagList(
+    tags$button(
+      tagList(fontawesome::fa("download"), "Download as CSV"),
+      onclick = "Reactable.downloadDataCSV('NSS_crop_incomes_shocks_maize_summaries', 'NSS_crop_incomes_shocks_maize_summaries.csv')"
+    ),
+    
+    reactable(
+      NSS_crop_incomes_shocks_maize_summaries,
+      searchable = TRUE,
+      defaultPageSize = 38,
+      elementId = "NSS_crop_incomes_shocks_maize_summaries"
+    )
+  )
+)
+
+write.csv(NSS_crop_incomes_shocks_maize_summaries,"NSS_crop_incomes_shocks_maize_summaries.csv")
+```
+
+## Rabi
+```{r}
+NSS_crop_incomes_shocks$crop_mix_crop_rab=NSS_crop_incomes_shocks$crop_mix_Rabi
+
+library(tidyr)
+
+NSS_crop_incomes_shocks <- NSS_crop_incomes_shocks %>%
+  separate_wider_delim(crop_mix_crop_rab, delim = "_", names_sep = "",too_few = "align_start")
+
+sort(table(NSS_crop_incomes_shocks$crop_mix_crop_rab1))
+
+# Wheat
+
+NSS_crop_incomes_shocks_wheat=subset(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks$crop_mix_crop_rab1=="wheat")
+
+library(data.table)
+NSS_crop_incomes_shocks_wheat=data.table(NSS_crop_incomes_shocks_wheat)
+
+NSS_crop_incomes_shocks_wheat_summaries=NSS_crop_incomes_shocks_wheat[,.(
+  insurance_dummy=base::mean(insurance_dummy, na.rm=TRUE),
+  crop_loss=base::mean(crop_loss, na.rm=TRUE),
+  Hhsize=base::mean(Hhsize, na.rm=TRUE),
+  share_sold=base::mean(share_sold, na.rm=TRUE),
+  total_cropped_acres_sum=base::mean(total_cropped_acres_sum, na.rm=TRUE),
+  mixed_kharif=base::mean(mixed_kharif, na.rm=TRUE),
+  imputed_plus_actual_expenses=base::mean(imputed_plus_actual_expenses, na.rm=TRUE),
+  Computed_sale_value_sum=base::mean(Computed_sale_value_sum, na.rm=TRUE),
+  BCR_computed_basis=base::mean(BCR_computed_basis, na.rm=TRUE),
+  Profits_computed_basis=base::mean(Profits_computed_basis, na.rm=TRUE),
+  total_cropped_ha_kharif_plus_rabi=base::mean(total_cropped_ha_kharif_plus_rabi, na.rm=TRUE),  
+  Computed_sale_value_sum_Rabi_perha=base::mean(Computed_sale_value_sum_Rabi_perha, na.rm=TRUE),
+  Total_profits_computed_basis_perha=base::mean(Total_profits_computed_basis_perha, na.rm=TRUE),
+  State_name=first(State_name)
+), by =c("District_name")]
+
+library(reactable)
+library(htmltools)
+library(fontawesome)
+
+htmltools::browsable(
+  tagList(
+    tags$button(
+      tagList(fontawesome::fa("download"), "Download as CSV"),
+      onclick = "Reactable.downloadDataCSV('NSS_crop_incomes_shocks_wheat_summaries', 'NSS_crop_incomes_shocks_wheat_summaries.csv')"
+    ),
+    
+    reactable(
+      NSS_crop_incomes_shocks_wheat_summaries,
+      searchable = TRUE,
+      defaultPageSize = 38,
+      elementId = "NSS_crop_incomes_shocks_wheat_summaries"
+    )
+  )
+)
+
+
+write.csv(NSS_crop_incomes_shocks_wheat_summaries,"NSS_crop_incomes_shocks_wheat_summaries_rab.csv")
+
+# Maize
+NSS_crop_incomes_shocks_maize_rab=subset(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks$crop_mix_crop_rab1=="maize")
+
+library(data.table)
+NSS_crop_incomes_shocks_maize_rab=data.table(NSS_crop_incomes_shocks_maize_rab)
+
+NSS_crop_incomes_shocks_maize_summaries_rab=NSS_crop_incomes_shocks_maize_rab[,.(
+  insurance_dummy=base::mean(insurance_dummy, na.rm=TRUE),
+  crop_loss=base::mean(crop_loss, na.rm=TRUE),
+  Hhsize=base::mean(Hhsize, na.rm=TRUE),
+  share_sold=base::mean(share_sold, na.rm=TRUE),
+  total_cropped_acres_sum=base::mean(total_cropped_acres_sum, na.rm=TRUE),
+  mixed_kharif=base::mean(mixed_kharif, na.rm=TRUE),
+  imputed_plus_actual_expenses=base::mean(imputed_plus_actual_expenses, na.rm=TRUE),
+  Computed_sale_value_sum=base::mean(Computed_sale_value_sum, na.rm=TRUE),
+  BCR_computed_basis=base::mean(BCR_computed_basis, na.rm=TRUE),
+  Profits_computed_basis=base::mean(Profits_computed_basis, na.rm=TRUE),
+  total_cropped_ha_kharif_plus_rabi=base::mean(total_cropped_ha_kharif_plus_rabi, na.rm=TRUE),  
+  Computed_sale_value_sum_Rabi_perha=base::mean(Computed_sale_value_sum_Rabi_perha, na.rm=TRUE),
+  Total_profits_computed_basis_perha=base::mean(Total_profits_computed_basis_perha, na.rm=TRUE),
+  State_name=first(State_name)
+), by =c("District_name")]
+
+library(reactable)
+library(htmltools)
+library(fontawesome)
+
+htmltools::browsable(
+  tagList(
+    tags$button(
+      tagList(fontawesome::fa("download"), "Download as CSV"),
+      onclick = "Reactable.downloadDataCSV('NSS_crop_incomes_shocks_maize_summaries_rab', 'NSS_crop_incomes_shocks_maize_summaries_rab.csv')"
+    ),
+    
+    reactable(
+      NSS_crop_incomes_shocks_maize_summaries_rab,
+      searchable = TRUE,
+      defaultPageSize = 38,
+      elementId = "NSS_crop_incomes_shocks_maize_summaries_rab"
+    )
+  )
+)
+
+write.csv(NSS_crop_incomes_shocks_maize_summaries_rab,"NSS_crop_incomes_shocks_maize_summaries_rab.csv")
+
+# Paddy
+NSS_crop_incomes_shocks_paddy_rab=subset(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks$crop_mix_crop_rab1=="paddy")
+
+library(data.table)
+NSS_crop_incomes_shocks_paddy_rab=data.table(NSS_crop_incomes_shocks_paddy_rab)
+
+NSS_crop_incomes_shocks_paddy_summaries_rab=NSS_crop_incomes_shocks_paddy_rab[,.(
+  insurance_dummy=base::mean(insurance_dummy, na.rm=TRUE),
+  crop_loss=base::mean(crop_loss, na.rm=TRUE),
+  Hhsize=base::mean(Hhsize, na.rm=TRUE),
+  share_sold=base::mean(share_sold, na.rm=TRUE),
+  total_cropped_acres_sum=base::mean(total_cropped_acres_sum, na.rm=TRUE),
+  mixed_kharif=base::mean(mixed_kharif, na.rm=TRUE),
+  imputed_plus_actual_expenses=base::mean(imputed_plus_actual_expenses, na.rm=TRUE),
+  Computed_sale_value_sum=base::mean(Computed_sale_value_sum, na.rm=TRUE),
+  BCR_computed_basis=base::mean(BCR_computed_basis, na.rm=TRUE),
+  Profits_computed_basis=base::mean(Profits_computed_basis, na.rm=TRUE),
+  total_cropped_ha_kharif_plus_rabi=base::mean(total_cropped_ha_kharif_plus_rabi, na.rm=TRUE),  
+  Computed_sale_value_sum_Rabi_perha=base::mean(Computed_sale_value_sum_Rabi_perha, na.rm=TRUE),
+  Total_profits_computed_basis_perha=base::mean(Total_profits_computed_basis_perha, na.rm=TRUE),
+  State_name=first(State_name)
+), by =c("District_name")]
+
+library(reactable)
+library(htmltools)
+library(fontawesome)
+
+htmltools::browsable(
+  tagList(
+    tags$button(
+      tagList(fontawesome::fa("download"), "Download as CSV"),
+      onclick = "Reactable.downloadDataCSV('NSS_crop_incomes_shocks_paddy_summaries_rab', 'NSS_crop_incomes_shocks_paddy_summaries.csv')"
+    ),
+    
+    reactable(
+      NSS_crop_incomes_shocks_paddy_summaries_rab,
+      searchable = TRUE,
+      defaultPageSize = 38,
+      elementId = "NSS_crop_incomes_shocks_paddy_summaries_rab"
+    )
+  )
+)
+
+write.csv(NSS_crop_incomes_shocks_paddy_summaries_rab,"NSS_crop_incomes_shocks_paddy_summaries_rab.csv")
+
+```
+
+# Input level analysis
+
+```{r}
+library(rio)
+
+
+NSS_Kharif_input_level_rev=import("NSS_Kharif_input_level_rev.csv")
+Rabi_Kharif_input_level_rev=import("NSS_Kharif_input_level_rev.csv")
+
+NSS_Kharif_demographics2019_small=import("NSS_Kharif_demographics2019_small.csv")
+NSS_Rabi_demographics2019_small=import("NSS_Rabi_demographics2019_small.csv")
+
+dist_list_72=import("dist_list_72.csv")
+
+NSS_Kharif_demographics2019_small=merge(NSS_Kharif_demographics2019_small,dist_list_72, by=c("State","District"))
+NSS_Rabi_demographics2019_small=merge(NSS_Rabi_demographics2019_small,dist_list_72, by=c("State","District"))
+
+library(data.table)
+
+NSS_Kharif_input_level_rev_ins=subset(NSS_Kharif_input_level_rev,NSS_Kharif_input_level_rev$b7q1_input_name.x=="crop_insurance")
+
+NSS_Kharif_input_level_rev_ins=merge(NSS_Kharif_input_level_rev_ins,NSS_Kharif_demographics2019_small,by="HHID")
+
+NSS_Kharif_input_level_rev_ins$crop_mix_crop=NSS_Kharif_input_level_rev_ins$crop_mix
+
+library(tidyr)
+
+NSS_Kharif_input_level_rev_ins <- NSS_Kharif_input_level_rev_ins %>%
+  separate_wider_delim(crop_mix_crop, delim = "_", names_sep = "",too_few = "align_start")
+
+NSS_Kharif_input_level_rev_ins_paddy=subset(NSS_Kharif_input_level_rev_ins,NSS_Kharif_input_level_rev_ins$crop_mix_crop1=="paddy")
+
+NSS_Kharif_input_level_rev_ins_selected=subset(NSS_Kharif_input_level_rev_ins,NSS_Kharif_input_level_rev_ins$crop_mix_crop1%in%c("paddy","maize","bajra","groundnut","cotton","soyabean"))
+
+NSS_Kharif_input_level_rev_ins_selected$input_share_in_rev[NSS_Kharif_input_level_rev_ins_selected$input_share_in_rev>0.5]=NA
+
+library(ggplot2)
+ggplot(NSS_Kharif_input_level_rev_ins_selected, aes(x =input_share_in_rev, color=crop_mix_crop1)) +
+  geom_density(alpha = 0.3, size=1.2)+
+  labs(x="Insurance share in revenue",color="Main kharif crop")+
+  theme_bw(base_size = 16)
+
+library(ggplot2)
+ggplot(NSS_Kharif_input_level_rev_ins_selected, aes(x =input_share_in_rev)) +
+  geom_histogram()+
+  labs(x="Insurance share in revenue",color="Main kharif crop")+
+  facet_wrap(~crop_mix_crop1)
+  theme_bw(base_size = 16)
+
+
+ggplot(NSS_Kharif_input_level_rev_ins_selected, aes(x =total_actual_inputed_cost_sh, color=crop_mix_crop1)) +
+  geom_density(alpha = 0.3, size=1.2)+
+  labs(x="Insurance share in cost",color="Main kharif crop")+
+  theme_bw(base_size = 16)
+
+
+library(ggplot2)
+ggplot(NSS_Kharif_input_level_rev_ins_selected, aes(x =total_actual_inputed_cost_sh)) +
+  geom_histogram()+
+  labs(x="Insurance share in cost",color="Main kharif crop")+
+  facet_wrap(~crop_mix_crop1)
+theme_bw(base_size = 16)
+
+
+
+```
+
+# Mapping the Farm and Farmer Characteristics
+
+```{r}
+
+library(rio)
+
+#State_ID=import("/NSS77_State_Code.xlsx",sheet="Sheet1")
+
+#V1Level18Block16_2019_dist$State=sprintf("%02d",V1Level18Block16_2019_dist$State)
+
+#NSS_crop_incomes_shocks_paddy_summaries
+
+
+
+# Spatial information 
+library(geodata)
+India_Districts=geodata::gadm(country="IND", level=2, path=tempdir())
+plot(India_Districts)
+
+library(sf)
+library(terra)
+India_Districts_sf=st_as_sf(India_Districts)
+
+# India state maps
+
+India_states=gadm(country="IND", level=1, path="shp")
+plot(India_states)
+
+India_states_sf=st_as_sf(India_states)
+
+India_Districts_sf$District_name=India_Districts_sf$NAME_2
+
+NSS_crop_incomes_shocks_paddy_summaries_sf=merge(India_Districts_sf,NSS_crop_incomes_shocks_paddy_summaries,by="District_name")
+
+
+library(tmap)
+
+insurance_sh_map_paddy <- tm_shape(NSS_crop_incomes_shocks_paddy_summaries_sf) +
+  tm_polygons(fill = "insurance_dummy",,
+              fill.legend = tm_legend(title = "Crop insured(share)")) +
+  tm_shape(India_states_sf) +
+  tm_check_fix()+
+  tm_borders(
+    col = "black",       # Thick black borders for states
+    lwd = 1.5
+  ) +
+  tm_text(
+    text = "NAME_1", # Replace with your actual state column name
+    size = 0.4,          # Small font size (scale between 0.4 and 0.7)
+    col = "black"
+  ) +
+  tm_title("Rice, Kharif: Proportion of farms insured in the sampled district")
+
+insurance_sh_map_paddy
+
+
+
+# Wheat
+NSS_crop_incomes_shocks_wheat_summaries_sf=merge(India_Districts_sf,NSS_crop_incomes_shocks_wheat_summaries,by="District_name")
+library(tmap)
+
+insurance_sh_map_wheat <- tm_shape(NSS_crop_incomes_shocks_wheat_summaries_sf) +
+  tm_polygons(fill = "insurance_dummy",,
+              fill.legend = tm_legend(title = "Crop insured(share)")) +
+  tm_shape(India_states_sf) +
+  tm_check_fix()+
+  tm_borders(
+    col = "black",       # Thick black borders for states
+    lwd = 1.5
+  ) +
+  tm_text(
+    text = "NAME_1", # Replace with your actual state column name
+    size = 0.4,          # Small font size (scale between 0.4 and 0.7)
+    col = "black"
+  ) +
+  tm_title("Wheat, Rabi: Proportion of farms insured in the sampled district")
+
+insurance_sh_map_wheat
+
+
+write_sf(NSS_crop_incomes_shocks_wheat_summaries_sf,"shp/NSS_crop_incomes_shocks_wheat_summaries_sf.qpkg")
+
+
+```
