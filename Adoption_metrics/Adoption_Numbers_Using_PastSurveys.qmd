@@ -1,0 +1,359 @@
+---
+title: "Agricultural Technology Adoption Trends in Eastern IGP: Evidence from 2010-2023"
+format: html
+fig-dpi: 300
+fig-width: 8.88
+fig-align: center
+fig-height: 5
+
+self-contained: true
+author: Maxwell Mkondiwa
+editor: visual
+toc: true
+toc-location: left
+number-sections: true
+execute: 
+  message: false
+  warning: false
+  echo: true
+---
+
+# Introduction
+
+This notebook is used to compute adoption trends for sustainable agricultural practices using multiple surveys.
+
+# Surveys
+
+## Landscape Diagnostic Survey (2017-18)
+
+We have cleaned data for LDS so we can easily calculate the percentage of farmers by sowing dates
+
+```{r, warning=FALSE}
+rm(list=ls())         # clear 
+
+library(sp)
+library(dplyr)
+library(rio)
+library(readxl)
+library(tidyr)
+
+## Loading required package: agro
+#if (!require(agro))  source("https://install-github.me/reagro/agro")
+
+#ff <- agro::get_data_from_uri("hdl:11529/10548507", ".")
+#ff
+
+#LDS <- read.csv("./hdl_11529_10548507/CSISA_IND_LDS_Whe_2018_Data.csv", stringsAsFactors=FALSE)
+
+LDS_wheat_public_cleaned=import("LDS_wheat_public/LDS_wheat_public_cleaned.csv")
+
+library(rutilstb)
+
+distsow_LDS=tabstat(LDS_wheat_public_cleaned, var=c("Sowing_Date_Early"),by="A.q103_district" )
+
+distsow_LDS
+write.csv(distsow_LDS,"tables/distsow_LDS.csv")
+
+```
+
+## ZT Adoption survey 2013
+
+```{r}
+
+WhtSowingTime=import("CSISA2013Survey/WhtSowingTime.dta")
+
+# Create district variable
+WhtSowingTime$district[WhtSowingTime$Respondent_ID<19999]="Vaishali"
+WhtSowingTime$district[WhtSowingTime$Respondent_ID>19999& WhtSowingTime$Respondent_ID<29999]="Samastipur"
+WhtSowingTime$district[WhtSowingTime$Respondent_ID>29999& WhtSowingTime$Respondent_ID<39999]="Begusarai"
+WhtSowingTime$district[WhtSowingTime$Respondent_ID>39999& WhtSowingTime$Respondent_ID<49999]="Lakhisarai"
+WhtSowingTime$district[WhtSowingTime$Respondent_ID>49999& WhtSowingTime$Respondent_ID<59999]="Arah"
+WhtSowingTime$district[WhtSowingTime$Respondent_ID>59999& WhtSowingTime$Respondent_ID<69999]="Buxur"
+
+# Create early sowing variable
+WhtSowingTime$Sowing_Date_Early=1
+
+WhtSowingTime$Sowing_Date_Early[WhtSowingTime$WhtMonthSown%in%c(1,12)]=0
+WhtSowingTime$Sowing_Date_Early[WhtSowingTime$WhtMonthSown==11 & WhtSowingTime$WhtWeekSown%in%c(3,4)]=0
+
+distsow_ZT2013=tabstat(WhtSowingTime, var=c("Sowing_Date_Early"),by="district" )
+distsow_ZT2013
+write.csv(distsow_ZT2013,"tables/distsow_ZT2013.csv")
+
+
+library(reactable)
+library(htmltools)
+library(fontawesome)
+htmltools::browsable(
+  tagList(
+    tags$button(
+      tagList(fontawesome::fa("download"), "Download as CSV"),
+      onclick = "Reactable.downloadDataCSV(distsow_ZT2013', 'distsow_ZT2013.csv')"
+    ),
+
+    reactable(
+      distsow_ZT2013,
+      searchable = TRUE,
+      defaultPageSize = 12,
+      elementId = "distsow_ZT2013"
+    )
+  )
+)
+
+```
+
+## CSISA Baseline Data
+
+```{r}
+
+#rm(list=ls())         # clear 
+
+library(sp)
+library(dplyr)
+library(rio)
+library(readxl)
+library(tidyr)
+
+## Loading required package: agro
+#if (!require(agro))  source("https://install-github.me/reagro/agro")
+
+#ff <- agro::get_data_from_uri("hdl:1902.1/22220", ".")
+#ff
+
+#LDS <- read.csv("./hdl_11529_10548507/CSISA_IND_LDS_Whe_2018_Data.csv", stringsAsFactors=FALSE)
+
+Baseline_prodn=import("Baseline/06_Crop production, inputs, labor on largest plot.dta")
+
+library(haven)
+
+
+Baseline_prodn_wheat=subset(Baseline_prodn,Baseline_prodn$crop==2)
+Baseline_basic=import("Baseline/01_Basic identification.dta")
+
+Baseline_prodn_basic_wheat=merge(Baseline_prodn_wheat,Baseline_basic,by="hhid")
+
+Baseline_prodn_basic_wheat_bihar=subset(Baseline_prodn_basic_wheat,Baseline_prodn_basic_wheat$StateCountry==6)
+
+#
+library(anytime)
+
+library(tidyr)
+
+Baseline_prodn_basic_wheat_bihar$d_sow_d=Baseline_prodn_basic_wheat_bihar$d_sow
+Baseline_prodn_basic_wheat_bihar= Baseline_prodn_basic_wheat_bihar%>% separate(d_sow_d, c("Sday","Smonth", "Syear"))
+
+table(Baseline_prodn_basic_wheat_bihar$Sday)
+table(Baseline_prodn_basic_wheat_bihar$Smonth)
+table(Baseline_prodn_basic_wheat_bihar$Syear)
+
+Baseline_prodn_basic_wheat_bihar$Syear[Baseline_prodn_basic_wheat_bihar$Syear%in%c("00","09")]=2009
+Baseline_prodn_basic_wheat_bihar$Syear[Baseline_prodn_basic_wheat_bihar$Syear==10]=2010
+Baseline_prodn_basic_wheat_bihar$Syear[Baseline_prodn_basic_wheat_bihar$Syear==11]=2011
+
+
+Baseline_prodn_basic_wheat_bihar$SowDate_Cleaned=paste(Baseline_prodn_basic_wheat_bihar$Sday,Baseline_prodn_basic_wheat_bihar$Smonth,Baseline_prodn_basic_wheat_bihar$Syear, sep="/")
+
+library(anytime)
+Baseline_prodn_basic_wheat_bihar$SowDate_Cleaned_Datefmt=anydate(Baseline_prodn_basic_wheat_bihar$SowDate_Cleaned)
+
+library(lubridate)
+
+Baseline_prodn_basic_wheat_bihar <- Baseline_prodn_basic_wheat_bihar %>%
+  mutate(., Sowing_week = floor_date(SowDate_Cleaned_Datefmt, unit = "week"))
+library(ggplot2)
+
+SowingDates_plot=ggplot(Baseline_prodn_basic_wheat_bihar, aes(x=factor(Sowing_week)))+
+  geom_bar(stat="count", width=0.7, fill="steelblue")+
+  labs(x="Sowing week")+
+  coord_flip()
+SowingDates_plot
+
+
+# Rabi season year
+# Rabi season
+Baseline_prodn_basic_wheat_bihar$RabiYear=2009
+Baseline_prodn_basic_wheat_bihar$RabiYear[Baseline_prodn_basic_wheat_bihar$SowDate_Cleaned_Datefmt> "2010-06-01"& Baseline_prodn_basic_wheat_bihar$SowDate_Cleaned_Datefmt<"2011-06-01"]=2010
+
+Baseline_prodn_basic_wheat_bihar$RabiYear[Baseline_prodn_basic_wheat_bihar$SowDate_Cleaned_Datefmt> "2011-06-01"]=2011
+
+Baseline_prodn_basic_wheat_bihar$RabiYear[Baseline_prodn_basic_wheat_bihar$SowDate_Cleaned_Datefmt>"2011-06-01"]=2011
+
+Baseline_prodn_basic_wheat_bihar$Sowing_Date_Early=0
+
+Baseline_prodn_basic_wheat_bihar$Sowing_Date_Early[Baseline_prodn_basic_wheat_bihar$SowDate_Cleaned_Datefmt<"2009-11-21" & Baseline_prodn_basic_wheat_bihar$RabiYear==2009]=1
+
+Baseline_prodn_basic_wheat_bihar$Sowing_Date_Early[Baseline_prodn_basic_wheat_bihar$SowDate_Cleaned_Datefmt<"2010-11-21" & Baseline_prodn_basic_wheat_bihar$RabiYear==2010]=1
+
+Baseline_prodn_basic_wheat_bihar$Sowing_Date_Early[Baseline_prodn_basic_wheat_bihar$SowDate_Cleaned_Datefmt<"2011-11-21" & Baseline_prodn_basic_wheat_bihar$RabiYear==2011]=1
+
+table(Baseline_prodn_basic_wheat_bihar$district,Baseline_prodn_basic_wheat_bihar$Sowing_Date_Early)
+
+Baseline_prodn_basic_wheat_bihar$Sowing_Date_Early=as.numeric(Baseline_prodn_basic_wheat_bihar$Sowing_Date_Early)
+
+Baseline_prodn_basic_wheat_bihar$district_cat[Baseline_prodn_basic_wheat_bihar$district==52]="Deoria"
+
+Baseline_prodn_basic_wheat_bihar$district_cat[Baseline_prodn_basic_wheat_bihar$district==53]="EastChamparan"
+
+Baseline_prodn_basic_wheat_bihar$district_cat[Baseline_prodn_basic_wheat_bihar$district==61]="Samastipur"
+
+Baseline_prodn_basic_wheat_bihar$district_cat[Baseline_prodn_basic_wheat_bihar$district==62]="Begusarai"
+
+Baseline_prodn_basic_wheat_bihar$district_cat[Baseline_prodn_basic_wheat_bihar$district==63]="Nawada"
+
+library(rutilstb)
+
+distsow=tabstat(Baseline_prodn_basic_wheat_bihar, var=c("Sowing_Date_Early"),by="district_cat" )
+
+distsow
+write.csv(distsow,"tables/distsow.csv")
+
+library(reactable)
+library(htmltools)
+library(fontawesome)
+htmltools::browsable(
+  tagList(
+    tags$button(
+      tagList(fontawesome::fa("download"), "Download as CSV"),
+      onclick = "Reactable.downloadDataCSV(distsow', 'distsow.csv')"
+    ),
+
+    reactable(
+      distsow,
+      searchable = TRUE,
+      defaultPageSize = 12,
+      elementId = "distsow"
+    )
+  )
+)
+
+```
+
+# Adoption Trends 
+
+## ZT
+
+### LDS 2018-19
+
+```{r}
+library(fastDummies)
+#LDS_wheat_public_cleaned
+
+LDS_wheat_public_cleaned <- dummy_cols(
+  LDS_wheat_public_cleaned,
+  select_columns="D.q413_CropEst",
+  remove_first_dummy = FALSE ,
+  remove_selected_columns=FALSE
+)
+
+library(rutilstb)
+
+dist_zt=tabstat(LDS_wheat_public_cleaned, var=c("D.q413_CropEst_ZeroTillage"),by="A.q103_district" )
+
+dist_zt
+write.csv(dist_zt,"tables/dist_zt.csv")
+
+library(reactable)
+library(htmltools)
+library(fontawesome)
+htmltools::browsable(
+  tagList(
+    tags$button(
+      tagList(fontawesome::fa("download"), "Download as CSV"),
+      onclick = "Reactable.downloadDataCSV(dist_zt', 'dist_zt.csv')"
+    ),
+    
+    reactable(
+      dist_zt,
+      searchable = TRUE,
+      defaultPageSize = 12,
+      elementId = "dist_zt"
+    )
+  )
+)
+
+
+```
+
+### CSISA ZT survey (Alwin et al 2018): 2016
+
+```{r}
+
+library(rio)
+
+ZT_2016=import("Alwin2018_ZT/Merged_ZeroTillAdopt, shared_ Blurred.dta")
+
+ZT_2016$district_name[ZT_2016$district==1]="Vaishali"
+ZT_2016$district_name[ZT_2016$district==2]="Samastipur"
+ZT_2016$district_name[ZT_2016$district==3]="Begusarai"
+ZT_2016$district_name[ZT_2016$district==4]="Lakhisarai"
+ZT_2016$district_name[ZT_2016$district==5]="Ara"
+ZT_2016$district_name[ZT_2016$district==6]="Buxar"
+
+library(rutilstb)
+
+dist_zt_2016=tabstat(ZT_2016, var=c("ZTW_YN"),by="district_name" )
+
+dist_zt_2016
+write.csv(dist_zt_2016,"tables/dist_zt_2016.csv")
+
+library(reactable)
+library(htmltools)
+library(fontawesome)
+htmltools::browsable(
+  tagList(
+    tags$button(
+      tagList(fontawesome::fa("download"), "Download as CSV"),
+      onclick = "Reactable.downloadDataCSV(dist_zt_2016', 'dist_zt_2016.csv')"
+    ),
+    
+    reactable(
+      dist_zt_2016,
+      searchable = TRUE,
+      defaultPageSize = 12,
+      elementId = "dist_zt_2016"
+    )
+  )
+)
+
+```
+
+## Planting Date Adoption trends
+
+```{r}
+colnames(distsow_LDS)=paste(colnames(distsow_LDS),"LDS")
+colnames(distsow_ZT2013)=paste(colnames(distsow_ZT2013),"ZT_2013")
+
+library(janitor)
+distsow_ZT2013=clean_names(distsow_ZT2013)
+
+distsow_ZT2013$district_zt_2013[distsow_ZT2013$district_zt_2013=="Buxur"]="Buxar"
+
+dist_sow_baseline_LDS=merge (distsow,distsow_LDS,by.x="district_cat",by.y="A.q103_district LDS",all=TRUE)
+dist_sow_baseline_LDS_2013=merge (distsow_ZT2013,dist_sow_baseline_LDS,by.x="district_zt_2013",by.y="district_cat",all=TRUE)
+
+write.csv(dist_sow_baseline_LDS_2013,"tables/dist_sow_baseline_LDS_2013.csv")
+
+library(reactable)
+library(htmltools)
+library(fontawesome)
+htmltools::browsable(
+  tagList(
+    tags$button(
+      tagList(fontawesome::fa("download"), "Download as CSV"),
+      onclick = "Reactable.downloadDataCSV(dist_sow_baseline_LDS_2013', 'dist_sow_baseline_LDS_2013.csv')"
+    ),
+
+    reactable(
+      dist_sow_baseline_LDS_2013,
+      searchable = TRUE,
+      defaultPageSize = 12,
+      elementId = "dist_sow_baseline_LDS_2013"
+    )
+  )
+)
+
+```
+
+# Conclusion
+
+# References

@@ -1,0 +1,487 @@
+---
+title: "Metrics for designing Next Gen BCI"
+format: 
+    html:
+      code-fold: true
+      code-tools: true
+fig-dpi: 300
+fig-align: center
+
+
+self-contained: true
+
+
+editor: visual
+toc: true
+toc-location: left
+number-sections: true
+execute: 
+  message: false
+  warning: false
+  echo: true
+---
+
+# Introduction
+
+# Example using LTEs: Modern Portifolio Optimization
+
+## Data cleaning
+
+```{r}
+rm(list=ls())         # clear 
+
+library(sp)
+library(dplyr)
+library(rio)
+library(readxl)
+library(tidyr)
+
+## Loading required package: agro
+#if (!require(agro))  source("https://install-github.me/reagro/agro")
+
+#ff <- agro::get_data_from_uri("hdl:11529/11082", ".")
+#ff
+#remotes::install_github('carob-data/yuri')
+library("yuri")
+
+ff=yuri::dataURI ("hdl:11529/11082", ".")
+ff
+CSISA_platform_trial <- read.csv("./hdl_11529_11082/RawData_RP1.csv", stringsAsFactors=FALSE)
+
+#CSISA_platform_trial
+
+CSISA_platform_trial$SCENARIO_DET=paste0(CSISA_platform_trial$SCENARIO,CSISA_platform_trial$CEST,CSISA_platform_trial$TILL)
+```
+
+## Kharif Example
+
+### Risk metrics
+
+```{r}
+# Descriptive statistics 
+#install.packages("remotes")
+#remotes::install_github("TimothyKBook/rutilstb")
+library(modelsummary)
+
+library(rutilstb)
+
+CSISA_platform_trial_k=subset(CSISA_platform_trial,CSISA_platform_trial$SEASON=="Kharif")
+
+rice_yield=tabstat(CSISA_platform_trial_k, var=c("YIELD"),by="SCENARIO")
+rice_yield
+```
+
+### Yield optimization
+
+```{r}
+library(psych)
+
+CSISA_platform_trial_kharif=describeBy(CSISA_platform_trial_k[,c("YIELD","YEAR","SCENARIO")], group=c("YEAR","SCENARIO"), mat=TRUE)
+
+CSISA_platform_trial_kharif=subset(CSISA_platform_trial_kharif,!(is.na(CSISA_platform_trial_kharif$n)))
+
+CSISA_platform_trial_kharif=subset(CSISA_platform_trial_kharif,CSISA_platform_trial_kharif$vars==1)
+
+
+
+CSISA_platform_trial_kharif=CSISA_platform_trial_kharif[,c("group1","group2","mean")]
+
+# Convert to wide
+CSISA_platform_trial_kharif_wide=xtabs(mean ~ group1 + group2, data = CSISA_platform_trial_kharif)
+
+class(CSISA_platform_trial_kharif_wide)=NULL
+CSISA_platform_trial_kharif_wide=as.data.frame(CSISA_platform_trial_kharif_wide)
+
+library(lubridate)
+date=dmy(c("01-01-2010","01-01-2011","01-01-2012","01-01-2013","01-01-2014","01-01-2015","01-01-2016"))
+CSISA_platform_trial_kharif_wide$date=date
+
+library(fPortfolio)
+
+library(timeSeries)
+rownames(CSISA_platform_trial_kharif_wide) <- CSISA_platform_trial_kharif_wide$date
+CSISA_platform_trial_kharif_wide$date=NULL
+CSISA_platform_trial_kharif_wide_ts <- timeSeries(CSISA_platform_trial_kharif_wide)
+
+
+# Download the data
+#CSISA_platform_trial_kharif_wide_ts
+
+library(reactable)
+library(htmltools)
+library(fontawesome)
+
+htmltools::browsable(
+  tagList(
+    tags$button(
+      tagList(fontawesome::fa("download"), "Download as CSV"),
+      onclick = "Reactable.downloadDataCSV('CSISA_platform_trial_kharif_wide_ts', 'CSISA_platform_trial_kharif_wide_ts.csv')"
+    ),
+    
+    reactable(
+      CSISA_platform_trial_kharif_wide_ts,
+      searchable = TRUE,
+      defaultPageSize = 38,
+      elementId = "CSISA_platform_trial_kharif_wide_ts"
+    )
+  )
+)
+
+# Risk frontier 
+
+covOGKEstimate <- covOGKEstimator(CSISA_platform_trial_kharif_wide_ts)
+fastCovOGKEstimator <- function(x, spec = NULL, ...) covOGKEstimate
+
+covOGKSpec <- portfolioSpec()
+setEstimator(covOGKSpec) <- "fastCovOGKEstimator"
+setNFrontierPoints(covOGKSpec) <- 5
+
+covOGKFrontier <- portfolioFrontier(
+data = CSISA_platform_trial_kharif_wide_ts, spec = covOGKSpec)
+print(covOGKFrontier)
+
+setNFrontierPoints(covOGKSpec) <- 20
+covOGKFrontier <- portfolioFrontier(
+data = CSISA_platform_trial_kharif_wide_ts, spec = covOGKSpec)
+tailoredFrontierPlot(
+covOGKFrontier,
+mText = "OGK Robustified MV Portfolio",
+risk = "Sigma")
+
+col = divPalette(4, "RdYlGn")
+weightsPlot(covOGKFrontier, col = col, mtext = FALSE)
+text <- "OGK Robustified MV Portfolio"
+mtext(text, side = 3, line = 3, font = 2, cex = 0.9)
+
+```
+
+## Direct CVaR calculation: Not optimized
+
+```{r}
+
+set.seed(123)
+
+# --- CVaR function ---
+cvar <- function(x, alpha = 0.1) {
+  q <- quantile(x, probs = alpha)
+  mean(x[x <= q])
+}
+
+# --- Compute CVaR at 10% and 20% ---
+s1_cvar_20 <- cvar(CSISA_platform_trial_kharif_wide$`1`, alpha = 0.20)
+s1_cvar_30 <- cvar(CSISA_platform_trial_kharif_wide$`1`, alpha = 0.30)
+
+cat("CVaR at 20%:", s1_cvar_20, "\n")
+cat("CVaR at 30%:", s1_cvar_30, "\n")
+
+# --- Visualization ---
+hist(CSISA_platform_trial_kharif_wide$`1`, breaks = 8, col = "lightblue", main = "Yield Distribution",
+     xlab = "Rice yield (ton/ha)")
+abline(v = quantile(CSISA_platform_trial_kharif_wide$`1`, 0.20), col = "red", lwd = 2, lty = 2)
+abline(v = quantile(CSISA_platform_trial_kharif_wide$`1`, 0.30), col = "orange", lwd = 2, lty = 2)
+legend("topright", legend = c("20% quantile", "30% quantile"),
+       col = c("red", "orange"), lty = 2, lwd = 2)
+```
+
+# Stochastic Dominance
+
+### Theoretical graphs and kolmogorov smirnov test
+
+```{r}
+# Theoretical graphs ------------------------------------------------------------
+
+# Truncated normal -----------------------
+library(truncnorm)
+g <- rtruncnorm (n=1000,a=4,b=8, mean=6,sd=0.8 )
+q <- rtruncnorm (n=1000,a=4,b=8, mean=5,sd=1 )
+f <- rtruncnorm (n=1000,a=3,b=9, mean=5,sd=2 )
+df <- data.frame(x = c(g, q, f),Scenarios = factor(rep(c("G","Q","F"), c(1000,1000,1000))))
+df <- df[order(df$x), ]
+
+df$ecdf <- ave(df$x, df$Scenarios, FUN=function(x) seq_along(x)/length(x))
+
+library(ggplot2)
+stochasticdominance=ggplot(df, aes(x, ecdf, colour =   Scenarios,linetype=Scenarios)) + 
+  geom_line(lwd=c(1.5))+
+  scale_linetype_manual(values = c(1,2,3))+
+  # theme(axis.ticks = element_blank(),axis.text.x = element_blank()) +
+  xlab("Yield (tons/ha)") +
+  ylab("Cumulative probability") +
+  scale_color_manual(values = c("darkred","darkgreen","orange"))+
+  theme(panel.grid.major.x = element_blank())+
+  theme(panel.grid.minor.x = element_blank())+
+  theme_bw(base_size=20)
+stochasticdominance
+
+
+# Kolmogorov smirnov test
+ks.test(g,f, alternative = "less")
+ks.test(g,q, alternative = "less")
+ks.test(q,f,alternative = "less")
+
+# Using the data
+ks.test(CSISA_platform_trial_kharif_wide$`2`,CSISA_platform_trial_kharif_wide$`1`,alternative = "less")
+
+ks.test(CSISA_platform_trial_kharif_wide$`3`,CSISA_platform_trial_kharif_wide$`1`,alternative = "less")
+
+ks.test(CSISA_platform_trial_kharif_wide$`4`,CSISA_platform_trial_kharif_wide$`1`,alternative = "less")
+
+
+```
+
+# Certainty Equivalence
+
+```{r}
+
+library(ceRtainty)
+
+# Computing the CE values, for a RAC range of 0.5-4.0, and Power utility function.
+#
+# Obtaining the CE table
+certainty(data = CSISA_platform_trial_kharif_wide, ival = 0.5, fval = 4, utility = "Power")$CE_values
+
+# Obtaining the RAC vector
+certainty(data=CSISA_platform_trial_kharif_wide,ival=.5,fval=4,utility="Power")$RAC
+
+# Performing the CE plot
+certainty(data=CSISA_platform_trial_kharif_wide,ival=.5,fval=4,utility="Power")$CE_plot()
+
+
+```
+
+# Copula
+
+The copula analysis answers the question
+
+- Has the resilience of major cereals improved over time?
+
+- What's the tail dependence of climatic variables, mean cereal yields, yield variance and crop yield dependence?
+
+## Using ICRISAT District Data
+
+```{r}
+library(rio)
+
+Kumar_Khanna2023=import("Kumar and Khanna 2023.dta")
+
+library(janitor)
+
+Kumar_Khanna2023=clean_names(Kumar_Khanna2023)
+  
+names(Kumar_Khanna2023)
+
+Kumar_Khanna2023$maizeyieldkgperha=as.numeric(Kumar_Khanna2023$maizeyieldkgperha)
+
+Kumar_Khanna2023$riceyieldkgperha[Kumar_Khanna2023$riceyieldkgperha> quantile(Kumar_Khanna2023$riceyieldkgperha, 0.99, na.rm = TRUE)] <- NA
+
+Kumar_Khanna2023$riceyieldkgperha[Kumar_Khanna2023$riceyieldkgperha< quantile(Kumar_Khanna2023$riceyieldkgperha, 0.01, na.rm = TRUE)] <- NA
+
+Kumar_Khanna2023$maizeyieldkgperha[Kumar_Khanna2023$maizeyieldkgperha> quantile(Kumar_Khanna2023$maizeyieldkgperha, 0.99, na.rm = TRUE)] <- NA
+
+Kumar_Khanna2023$maizeyieldkgperha[Kumar_Khanna2023$maizeyieldkgperha< quantile(Kumar_Khanna2023$maizeyieldkgperha, 0.01, na.rm = TRUE)] <- NA
+
+tail(sort(Kumar_Khanna2023$maizeyieldkgperha))
+
+head(sort(Kumar_Khanna2023$maizeyieldkgperha))
+
+Kumar_Khanna2023$maizeyieldtperha=Kumar_Khanna2023$maizeyieldkgperha/1000
+
+Kumar_Khanna2023$riceyieldtperha=Kumar_Khanna2023$riceyieldkgperha/1000
+
+Kumar_Khanna2023$wheatyieldtperha=Kumar_Khanna2023$wheatyieldkgperha/1000
+
+Kumar_Khanna2023$time_trend=Kumar_Khanna2023$year-1966
+
+Kumar_Khanna2023_sm=na.omit(Kumar_Khanna2023)
+
+
+summary(Kumar_Khanna2023_sm$ricetempmax)
+
+summary(Kumar_Khanna2023_sm$whttempmax)
+
+tail(sort(Kumar_Khanna2023_sm$whtprec),50)
+
+
+# wheat clim variables
+Kumar_Khanna2023_sm$whttempmax[Kumar_Khanna2023_sm$whttempmax>quantile(Kumar_Khanna2023_sm$whttempmax,0.95,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$whttempmax[Kumar_Khanna2023_sm$whttempmax<quantile(Kumar_Khanna2023_sm$whttempmax,0.05,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$whttempmin[Kumar_Khanna2023_sm$whttempmin>quantile(Kumar_Khanna2023_sm$whttempmin,0.95,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$whttempmin[Kumar_Khanna2023_sm$whttempmin<quantile(Kumar_Khanna2023_sm$whttempmin,0.05,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$whtprec[Kumar_Khanna2023_sm$whtprec>quantile(Kumar_Khanna2023_sm$whtprec,0.95,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$whtprec[Kumar_Khanna2023_sm$whtprec<quantile(Kumar_Khanna2023_sm$whtprec,0.05,na.rm = TRUE)]=NA
+
+
+# maize
+Kumar_Khanna2023_sm$maiztempmax[Kumar_Khanna2023_sm$maiztempmax>quantile(Kumar_Khanna2023_sm$maiztempmax,0.95,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$maiztempmax[Kumar_Khanna2023_sm$maiztempmax<quantile(Kumar_Khanna2023_sm$maiztempmax,0.05,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$maiztempmin[Kumar_Khanna2023_sm$maiztempmin>quantile(Kumar_Khanna2023_sm$maiztempmin,0.95,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$maiztempmin[Kumar_Khanna2023_sm$maiztempmin<quantile(Kumar_Khanna2023_sm$maiztempmin,0.05,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$maizprec[Kumar_Khanna2023_sm$maizprec>quantile(Kumar_Khanna2023_sm$maizprec,0.95,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$maizprec[Kumar_Khanna2023_sm$maizprec<quantile(Kumar_Khanna2023_sm$maizprec,0.05,na.rm = TRUE)]=NA
+
+
+# rice 
+Kumar_Khanna2023_sm$ricetempmax[Kumar_Khanna2023_sm$ricetempmax>quantile(Kumar_Khanna2023_sm$ricetempmax,0.95,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$ricetempmax[Kumar_Khanna2023_sm$ricetempmax<quantile(Kumar_Khanna2023_sm$ricetempmax,0.05,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$ricetempmin[Kumar_Khanna2023_sm$ricetempmin>quantile(Kumar_Khanna2023_sm$ricetempmin,0.95,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$ricetempmin[Kumar_Khanna2023_sm$ricetempmin<quantile(Kumar_Khanna2023_sm$ricetempmin,0.05,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$riceprec[Kumar_Khanna2023_sm$riceprec>quantile(Kumar_Khanna2023_sm$riceprec,0.95,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm$riceprec[Kumar_Khanna2023_sm$riceprec<quantile(Kumar_Khanna2023_sm$riceprec,0.05,na.rm = TRUE)]=NA
+
+Kumar_Khanna2023_sm=na.omit(Kumar_Khanna2023)
+
+# Write formulae for parameters for the mean model, sigma model, and inefficiency model
+# We use the original functional forms: identity for mean model, log sigma for sigma model and log ineff for the inefficiency
+
+# Load packages
+library("dplyr")
+library("mgcv")
+library("dsfa")
+library("gamlss")
+library("gamlss.add")
+library("GJRM")
+
+# Function for copula dependence parameter
+delta_rw<-~~s(time_trend)
+delta_rm<-~~time_trend
+delta_wm<-~~time_trend
+
+# Multi-output stochastic frontier with normal copula
+
+# Output 1 frontier
+mu_1_formula<-riceyieldtperha~s(time_trend, bs="cr",k=2)+s(ricetempmax, bs="cr",k=2)
+sigma_v1_formula<-~s(time_trend)
+sigma_u1_formula<-~s(time_trend)
+
+# Output 2 frontier: wheat
+mu_2_formula<-wheatyieldtperha~s(time_trend, bs="cr",k=2)+s(whttempmax, bs="cr",k=2)
+sigma_v2_formula<-~s(time_trend)
+sigma_u2_formula<-~s(time_trend)
+
+# Output 3 frontier: maize
+mu_3_formula<-maizeyieldtperha~s(time_trend, bs="cr",k=2)+s(maiztempmax, bs="cr",k=2)
+sigma_v3_formula<-~s(time_trend)
+sigma_u3_formula<-~s(time_trend)
+
+model_normal<-dsfa(formula=list(
+  mu_1_formula,sigma_v1_formula,sigma_u1_formula, 
+  mu_2_formula,sigma_v2_formula,sigma_u2_formula,
+  delta_rw), data=Kumar_Khanna2023_sm,family=comper_mv(s=c(-1,-1), distr=c("normhnorm","normhnorm","normal")),
+                   optimizer="efs",
+                   control=list(trace=TRUE))
+
+summary(model_normal)
+plot(model_normal)
+inefficiency<-efficiency(model_normal)
+inefficiency= as.data.frame(inefficiency)
+summary(inefficiency)
+Kumar_Khanna2023_sm=bind_cols(Kumar_Khanna2023_sm,inefficiency)
+
+
+
+# Clayton
+model_clayton <-dsfa(formula=list(mu_1_formula,sigma_v1_formula,sigma_u1_formula, mu_2_formula,sigma_v2_formula,sigma_u2_formula,delta_rw), data=Kumar_Khanna2023_sm,family=comper_mv(s=c(-1,-1), distr=c("normhnorm","normhnorm","clayton")),
+                     optimizer="efs",
+                     control=list(trace=TRUE))
+summary(model_clayton)
+plot(model_clayton)
+inefficiency_clayton <-efficiency(model_clayton);
+summary(inefficiency_clayton)
+
+
+# Joe
+#model_joe <-dsfa(formula=list(mu_1_formula,sigma_v1_formula,sigma_u1_formula, mu_2_formula,sigma_v2_formula,sigma_u2_formula,delta_rw), data=Kumar_Khanna2023_sm,family=comper_mv(s=c(-1,-1), distr=c("normhnorm","normhnorm","joe")),
+ #                optimizer="efs",
+#                 control=list(trace=TRUE))
+
+#summary(model_joe)
+#plot(model_joe)
+#inefficiency_joe <-efficiency(model_joe);
+#summary(inefficiency_joe)
+
+
+# Gumbel
+#model_gumbel <-dsfa(formula=list(mu_1_formula,sigma_v1_formula,sigma_u1_formula, mu_2_formula,sigma_v2_formula,sigma_u2_formula,delta_rw), data=Kumar_Khanna2023_sm,family=comper_mv(s=c(-1,-1), distr=c("normhnorm","normhnorm","joe")),
+#                    optimizer="efs",
+#                    control=list(trace=TRUE))
+
+#summary(model_gumbel)
+#plot(model_gumbel)
+#inefficiency_gumbel <-efficiency(model_gumbel);
+#summary(inefficiency_gumbel)
+
+# Compare the copula models
+
+AIC(model_normal)
+AIC(model_clayton)
+#AIC(model_joe)
+#AIC(model_gumbel)
+
+BIC(model_normal)
+BIC(model_clayton)
+#BIC(model_joe)
+#BIC(model_gumbel)
+
+# The normal model is the best
+summary(inefficiency[,1])
+
+# Kendall's tau
+library("VineCopula") 
+
+param<-model_normal$fitted.values[1,7] 
+
+if(model_normal$family$distr[3]=="normal"){
+  copula::tau(copula::normalCopula(param))
+}
+
+
+
+```
+
+## Boosted multivariate copula without inefficiency term
+
+```{r}
+
+library(mvtnorm)
+library(gamboostLSS)
+
+#source('bivariateGaussian.R') # load family
+
+
+
+formulas <- list(
+  mu1    = cbind(y1, y2) ~ .,
+  mu2    = cbind(y1, y2) ~ .,
+  sigma1 = cbind(y1, y2) ~ x1 + x2,
+  sigma2 = cbind(y1, y2) ~ x1 + x2,
+  rho    = cbind(y1, y2) ~ 1          # Intercept-only (constant correlation)
+)
+
+model1 <- glmboostLSS(
+  formula  = formulas,
+  data     = dat,
+  families = GaussianBV(),
+  method   = "noncyclic",
+  control  = boost_control(mstop = 100, nu = 0.1),
+  center   = TRUE
+)
+```
+
+# Next step: Differentiated demand model
+
+Armed with the relevant risk metrics of the insurance products (including CV, CVaR, and copula tail dependence), we add these to match these in a BLP style to demographics in survey datasets. 

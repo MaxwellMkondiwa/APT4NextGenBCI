@@ -1,0 +1,245 @@
+---
+title: "APT4NextGenBCI: Bundling and Adoption Prediction Tool"
+format: 
+    html:
+      code-fold: true
+      code-tools: true
+fig-dpi: 300
+fig-align: center
+
+
+self-contained: true
+
+
+editor: visual
+toc: true
+toc-location: left
+number-sections: true
+execute: 
+  message: false
+  warning: false
+  echo: true
+---
+
+# Introduction
+
+# Load crop insurance data
+
+```{r}
+library(rio)
+
+TamilNadu_data=import("InsuranceData_private/Tamil Nadu IC wise Historical Performance 2016-2021 27122022.xlsx", sheet="PMFBY")
+
+TamilNadu_data$CROP_CAT=TamilNadu_data$CROP
+
+TamilNadu_data$CROP_CAT[TamilNadu_data$CROP_CAT%in%c("PADDY","PADDY - I","PADDY - II","PADDY - III")]="RICE"
+
+TamilNadu_data$CROP_CAT[TamilNadu_data$CROP_CAT%in%c("MAIZE"," MAIZE - I","MAIZE - II","MAIZE - III")]="MAIZE"
+
+TamilNadu_data_cereal=subset(TamilNadu_data, TamilNadu_data$CROP_CAT%in%c("MAIZE","RICE"))
+
+
+library(janitor)
+
+TamilNadu_data_cereal=clean_names(TamilNadu_data_cereal)
+
+library(data.table)
+TamilNadu_data_cereal=data.table(TamilNadu_data_cereal)
+
+TamilNadu_data_cereal_summaries=TamilNadu_data_cereal[,.(
+  farmers_enrolled=base::mean(farmers_enrolled, na.rm=TRUE),
+  area_insured_ha=base::sum(area_insured_ha, na.rm=TRUE),
+  sum_insured_lakhs=base::sum(sum_insured_lakhs, na.rm=TRUE),
+  premium_lakhs=base::sum(premium_lakhs, na.rm=TRUE)
+), by =c("year","district","insurer","crop_cat")]
+
+
+# Crop specific 
+
+
+library(rio)
+
+pmfby_dashboard_district=import("pmfby_dashboard_district.csv")
+pmfby_premium=import("pmfby_premium.csv")
+pmfby_premium_haryana=import("pmfby_premium_haryana.xlsx",sheet="pmfby_premium")
+
+
+
+```
+
+## Kharif
+
+```{r}
+
+pmfby_dashboard_district_kharif=subset(pmfby_dashboard_district, pmfby_dashboard_district$season=="Kharif")
+
+pmfby_dashboard_district_kharif_tamilnadu=subset(pmfby_dashboard_district_kharif,pmfby_dashboard_district_kharif$state=="TAMIL NADU")
+
+
+
+
+```
+
+## Rabi
+
+# Load crop production data
+
+```{r}
+library(rio)
+library(sf)
+library(tidyr)
+library(dplyr)
+
+IndiaDataPortal_APY=import("crop-wise-area-production-yield_IndiaDataPortal.csv")
+
+
+IndiaDataPortal_APY <- separate_wider_delim(IndiaDataPortal_APY,cols =year,delim = "-",names = c("Year_1", "Year_2"))
+
+library(janitor)
+
+IndiaDataPortal_APY=clean_names(IndiaDataPortal_APY)
+
+library(dplyr)
+
+# 1. Helper function to process each column's vector safely per group
+get_crop_totals <- function(season, val) {
+  # Extract values if they exist and are not NA
+  tot_val <- if ("Total" %in% season) val[season == "Total"] else NA
+  wy_val  <- if ("Whole Year" %in% season) val[season == "Whole Year"] else NA
+  
+  # Remove NAs to evaluate existence
+  tot_val <- tot_val[!is.na(tot_val)]
+  wy_val  <- wy_val[!is.na(wy_val)]
+  
+  # Check if we can use an existing master estimate
+  if (length(tot_val) > 0 & length(wy_val) > 0) {
+    # Both exist: if same take either, if different take total
+    if (tot_val == wy_val) return(tot_val) else return(tot_val)
+  } else if (length(tot_val) > 0) {
+    # Only total exists
+    return(tot_val)
+  } else if (length(wy_val) > 0) {
+    # Only whole_year exists
+    return(wy_val)
+  } else {
+    # Both are missing or NA: Sum up the individual seasonal rows
+    seasonal_vals <- val[season %in% c("Autumn", "Kharif", "Rabi","Summer","Winter")]
+    return(sum(seasonal_vals, na.rm = TRUE))
+  }
+}
+
+
+# 2. Process data by State, District, and Crop
+APY <- IndiaDataPortal_APY %>%
+  group_by(state_name, district_name, crop_name,year_1) %>%
+  summarise(
+    # Handle Area and Production using the custom rule logic
+    across(
+      c(area, production), 
+      ~ get_crop_totals(season, .x)
+    ),
+    # Handle Yield (Checks master estimates first, falls back to weighted average)
+    yield = {
+      tot_y <- if ("Total" %in% season) yield[season == "Total"] else NA
+      wy_y  <- if ("Whole Year" %in% season) yield[season == "Whole Year"] else NA
+      tot_y <- tot_y[!is.na(tot_y)]
+      wy_y  <- wy_y[!is.na(wy_y)]
+      
+      if (length(tot_y) > 0 & length(wy_y) > 0) {
+        if (tot_y == wy_y) tot_y else tot_y
+      } else if (length(tot_y) > 0) {
+        tot_y
+      } else if (length(wy_y) > 0) {
+        wy_y
+      } else {
+        production / area  # Mathematically correct fallback to avoid inflating yield
+      }
+    },
+    .groups = "drop"
+  )
+
+#export (IndiaDataPortal_Annual,"IndiaDataPortal_Annual.xlsx")
+
+
+APY=subset(APY,APY$year_1%in%c("2015","2016","2017","2018","2019","2020","2021"))
+
+library(dplyr)
+
+APY <- APY %>%
+  mutate(across(where(is.character), toupper))
+
+APY=subset(APY,APY$crop_name%in%c("RICE","WHEAT","MAIZE"))
+
+APY_Tamil_Nadu=subset(APY,APY$state_name=="TAMIL NADU")
+
+
+```
+
+# Create adoption variable
+
+## Tamil Nadu
+
+```{r}
+APY_Tamil_Nadu_Insu=merge(APY_Tamil_Nadu,TamilNadu_data_cereal_summaries,by.x =c("year_1","district_name","crop_name"), by.y=c("year","district","crop_cat"))
+
+APY_Tamil_Nadu_Insu$area_share_insured = APY_Tamil_Nadu_Insu$area_insured_ha/APY_Tamil_Nadu_Insu$area
+
+
+
+```
+
+## Haryana
+
+```{r}
+
+APY_Haryana=subset(APY,APY$state_name=="HARYANA")
+
+
+
+
+```
+
+# Load farm and farmer characteristics
+
+```{r}
+
+
+
+
+
+
+
+
+```
+
+# Descriptives
+
+```{r}
+
+
+
+
+
+
+
+
+
+```
+
+# Setting the problem
+
+```{r}
+library(readr)
+#library(reticulate)
+
+product_data=APY_Tamil_Nadu_Insu[,c("area_share_insured")]
+  
+  
+agent_data=APY_Tamil_Nadu_Insu[,"production"]
+
+#pyblp=import("pyblp")
+
+
+
+
+```
