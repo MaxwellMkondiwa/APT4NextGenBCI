@@ -27,13 +27,12 @@ execute:
 
 ```{r}
 library(rio)
-
-NSS_Shocks_State_ID=import("NSS_Shocks_State_ID.csv")
-NSS_crop_incomes=import("Kharif_Rabi_Rev_Exp_Area_HHsize_Cleaned.csv")
+NSS_Shocks_State_ID=import("../data/raw/NSS_Shocks_State_ID.csv")
+NSS_crop_incomes=import("../data/raw/Kharif_Rabi_Rev_Exp_Area_HHsize_Cleaned.csv")
 
 NSS_crop_incomes_shocks=merge(NSS_Shocks_State_ID,NSS_crop_incomes,by=c("HHID","State","District"))
 
-# District level data for paddy, maize and wheat
+# District level ../data for paddy, maize and wheat
 
 NSS_crop_incomes_shocks$crop_mix_crop_kh=NSS_crop_incomes_shocks$crop_mix
 
@@ -75,7 +74,7 @@ htmltools::browsable(
   tagList(
     tags$button(
       tagList(fontawesome::fa("download"), "Download as CSV"),
-      onclick = "Reactable.downloadDataCSV('NSS_crop_incomes_shocks_paddy_summaries', 'NSS_crop_incomes_shocks_paddy_summaries.csv')"
+      onclick = "Reactable.download../dataCSV('NSS_crop_incomes_shocks_paddy_summaries', 'NSS_crop_incomes_shocks_paddy_summaries.csv')"
     ),
     
     reactable(
@@ -120,7 +119,7 @@ htmltools::browsable(
   tagList(
     tags$button(
       tagList(fontawesome::fa("download"), "Download as CSV"),
-      onclick = "Reactable.downloadDataCSV('NSS_crop_incomes_shocks_maize_summaries', 'NSS_crop_incomes_shocks_maize_summaries.csv')"
+      onclick = "Reactable.download../dataCSV('NSS_crop_incomes_shocks_maize_summaries', 'NSS_crop_incomes_shocks_maize_summaries.csv')"
     ),
     
     reactable(
@@ -136,6 +135,7 @@ write.csv(NSS_crop_incomes_shocks_maize_summaries,"NSS_crop_incomes_shocks_maize
 ```
 
 ## Rabi
+
 ```{r}
 NSS_crop_incomes_shocks$crop_mix_crop_rab=NSS_crop_incomes_shocks$crop_mix_Rabi
 
@@ -178,7 +178,7 @@ htmltools::browsable(
   tagList(
     tags$button(
       tagList(fontawesome::fa("download"), "Download as CSV"),
-      onclick = "Reactable.downloadDataCSV('NSS_crop_incomes_shocks_wheat_summaries', 'NSS_crop_incomes_shocks_wheat_summaries.csv')"
+      onclick = "Reactable.download../dataCSV('NSS_crop_incomes_shocks_wheat_summaries', 'NSS_crop_incomes_shocks_wheat_summaries.csv')"
     ),
     
     reactable(
@@ -224,7 +224,7 @@ htmltools::browsable(
   tagList(
     tags$button(
       tagList(fontawesome::fa("download"), "Download as CSV"),
-      onclick = "Reactable.downloadDataCSV('NSS_crop_incomes_shocks_maize_summaries_rab', 'NSS_crop_incomes_shocks_maize_summaries_rab.csv')"
+      onclick = "Reactable.download../dataCSV('NSS_crop_incomes_shocks_maize_summaries_rab', 'NSS_crop_incomes_shocks_maize_summaries_rab.csv')"
     ),
     
     reactable(
@@ -269,7 +269,7 @@ htmltools::browsable(
   tagList(
     tags$button(
       tagList(fontawesome::fa("download"), "Download as CSV"),
-      onclick = "Reactable.downloadDataCSV('NSS_crop_incomes_shocks_paddy_summaries_rab', 'NSS_crop_incomes_shocks_paddy_summaries.csv')"
+      onclick = "Reactable.download../dataCSV('NSS_crop_incomes_shocks_paddy_summaries_rab', 'NSS_crop_incomes_shocks_paddy_summaries.csv')"
     ),
     
     reactable(
@@ -291,13 +291,13 @@ write.csv(NSS_crop_incomes_shocks_paddy_summaries_rab,"NSS_crop_incomes_shocks_p
 library(rio)
 
 
-NSS_Kharif_input_level_rev=import("NSS_Kharif_input_level_rev.csv")
-Rabi_Kharif_input_level_rev=import("NSS_Kharif_input_level_rev.csv")
+NSS_Kharif_input_level_rev=import("../data/raw/NSS_Kharif_input_level_rev.csv")
+Rabi_Kharif_input_level_rev=import("../data/raw/NSS_Kharif_input_level_rev.csv")
 
-NSS_Kharif_demographics2019_small=import("NSS_Kharif_demographics2019_small.csv")
-NSS_Rabi_demographics2019_small=import("NSS_Rabi_demographics2019_small.csv")
+NSS_Kharif_demographics2019_small=import("../data/raw/NSS_Kharif_demographics2019_small.csv")
+NSS_Rabi_demographics2019_small=import("../data/raw/NSS_Rabi_demographics2019_small.csv")
 
-dist_list_72=import("dist_list_72.csv")
+dist_list_72=import("../data/raw/dist_list_72.csv")
 
 NSS_Kharif_demographics2019_small=merge(NSS_Kharif_demographics2019_small,dist_list_72, by=c("State","District"))
 NSS_Rabi_demographics2019_small=merge(NSS_Rabi_demographics2019_small,dist_list_72, by=c("State","District"))
@@ -432,7 +432,7 @@ insurance_sh_map_wheat <- tm_shape(NSS_crop_incomes_shocks_wheat_summaries_sf) +
 insurance_sh_map_wheat
 
 
-write_sf(NSS_crop_incomes_shocks_wheat_summaries_sf,"shp/NSS_crop_incomes_shocks_wheat_summaries_sf.qpkg")
+write_sf(NSS_crop_incomes_shocks_wheat_summaries_sf,"../shp/NSS_crop_incomes_shocks_wheat_summaries_sf.gpkg")
 
 
 ```

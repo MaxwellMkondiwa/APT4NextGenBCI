@@ -3497,22 +3497,21 @@ flex: 0 0 auto;
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rio)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>NSS_Shocks_State_ID<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;NSS_Shocks_State_ID.csv&quot;</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;Kharif_Rabi_Rev_Exp_Area_HHsize_Cleaned.csv&quot;</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks<span class="ot">=</span><span class="fu">merge</span>(NSS_Shocks_State_ID,NSS_crop_incomes,<span class="at">by=</span><span class="fu">c</span>(<span class="st">&quot;HHID&quot;</span>,<span class="st">&quot;State&quot;</span>,<span class="st">&quot;District&quot;</span>))</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># District level data for paddy, maize and wheat</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_kh<span class="ot">=</span>NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks <span class="ot">&lt;-</span> NSS_crop_incomes_shocks <span class="sc">%&gt;%</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate_wider_delim</span>(crop_mix_crop_kh, <span class="at">delim =</span> <span class="st">&quot;_&quot;</span>, <span class="at">names_sep =</span> <span class="st">&quot;&quot;</span>,<span class="at">too_few =</span> <span class="st">&quot;align_start&quot;</span>)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_kh1))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>NSS_Shocks_State_ID<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/NSS_Shocks_State_ID.csv&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/Kharif_Rabi_Rev_Exp_Area_HHsize_Cleaned.csv&quot;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks<span class="ot">=</span><span class="fu">merge</span>(NSS_Shocks_State_ID,NSS_crop_incomes,<span class="at">by=</span><span class="fu">c</span>(<span class="st">&quot;HHID&quot;</span>,<span class="st">&quot;State&quot;</span>,<span class="st">&quot;District&quot;</span>))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># District level ../data for paddy, maize and wheat</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_kh<span class="ot">=</span>NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks <span class="ot">&lt;-</span> NSS_crop_incomes_shocks <span class="sc">%&gt;%</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate_wider_delim</span>(crop_mix_crop_kh, <span class="at">delim =</span> <span class="st">&quot;_&quot;</span>, <span class="at">names_sep =</span> <span class="st">&quot;&quot;</span>,<span class="at">too_few =</span> <span class="st">&quot;align_start&quot;</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_kh1))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -3567,7 +3566,7 @@ flex: 0 0 auto;
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
 <span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
 <span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_paddy_summaries&#39;, &#39;NSS_crop_incomes_shocks_paddy_summaries.csv&#39;)&quot;</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_paddy_summaries&#39;, &#39;NSS_crop_incomes_shocks_paddy_summaries.csv&#39;)&quot;</span></span>
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    ),</span>
 <span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
@@ -3580,7 +3579,7 @@ flex: 0 0 auto;
 <span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<button onclick="Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_paddy_summaries&#39;, &#39;NSS_crop_incomes_shocks_paddy_summaries.csv&#39;)">
+<button onclick="Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_paddy_summaries&#39;, &#39;NSS_crop_incomes_shocks_paddy_summaries.csv&#39;)">
 <svg aria-hidden="true" role="img" viewbox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z" /></svg>
 Download as CSV
 </button>
@@ -3622,7 +3621,7 @@ Download as CSV
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
 <span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_maize_summaries&#39;, &#39;NSS_crop_incomes_shocks_maize_summaries.csv&#39;)&quot;</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_maize_summaries&#39;, &#39;NSS_crop_incomes_shocks_maize_summaries.csv&#39;)&quot;</span></span>
 <span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    ),</span>
 <span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
@@ -3635,7 +3634,7 @@ Download as CSV
 <span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<button onclick="Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_maize_summaries&#39;, &#39;NSS_crop_incomes_shocks_maize_summaries.csv&#39;)">
+<button onclick="Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_maize_summaries&#39;, &#39;NSS_crop_incomes_shocks_maize_summaries.csv&#39;)">
 <svg aria-hidden="true" role="img" viewbox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z" /></svg>
 Download as CSV
 </button>
@@ -3716,7 +3715,7 @@ Download as CSV
 <span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
 <span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
 <span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
-<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_wheat_summaries&#39;, &#39;NSS_crop_incomes_shocks_wheat_summaries.csv&#39;)&quot;</span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_wheat_summaries&#39;, &#39;NSS_crop_incomes_shocks_wheat_summaries.csv&#39;)&quot;</span></span>
 <span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>    ),</span>
 <span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
@@ -3729,7 +3728,7 @@ Download as CSV
 <span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<button onclick="Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_wheat_summaries&#39;, &#39;NSS_crop_incomes_shocks_wheat_summaries.csv&#39;)">
+<button onclick="Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_wheat_summaries&#39;, &#39;NSS_crop_incomes_shocks_wheat_summaries.csv&#39;)">
 <svg aria-hidden="true" role="img" viewbox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z" /></svg>
 Download as CSV
 </button>
@@ -3771,7 +3770,7 @@ Download as CSV
 <span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
 <span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
 <span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_maize_summaries_rab&#39;, &#39;NSS_crop_incomes_shocks_maize_summaries_rab.csv&#39;)&quot;</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_maize_summaries_rab&#39;, &#39;NSS_crop_incomes_shocks_maize_summaries_rab.csv&#39;)&quot;</span></span>
 <span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    ),</span>
 <span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
@@ -3784,7 +3783,7 @@ Download as CSV
 <span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<button onclick="Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_maize_summaries_rab&#39;, &#39;NSS_crop_incomes_shocks_maize_summaries_rab.csv&#39;)">
+<button onclick="Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_maize_summaries_rab&#39;, &#39;NSS_crop_incomes_shocks_maize_summaries_rab.csv&#39;)">
 <svg aria-hidden="true" role="img" viewbox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z" /></svg>
 Download as CSV
 </button>
@@ -3826,7 +3825,7 @@ Download as CSV
 <span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
 <span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
 <span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
-<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_paddy_summaries_rab&#39;, &#39;NSS_crop_incomes_shocks_paddy_summaries.csv&#39;)&quot;</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_paddy_summaries_rab&#39;, &#39;NSS_crop_incomes_shocks_paddy_summaries.csv&#39;)&quot;</span></span>
 <span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>    ),</span>
 <span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
@@ -3839,7 +3838,7 @@ Download as CSV
 <span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<button onclick="Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_paddy_summaries_rab&#39;, &#39;NSS_crop_incomes_shocks_paddy_summaries.csv&#39;)">
+<button onclick="Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_paddy_summaries_rab&#39;, &#39;NSS_crop_incomes_shocks_paddy_summaries.csv&#39;)">
 <svg aria-hidden="true" role="img" viewbox="0 0 512 512" style="height:1em;width:1em;vertical-align:-0.125em;margin-left:auto;margin-right:auto;font-size:inherit;fill:currentColor;overflow:visible;position:relative;"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z" /></svg>
 Download as CSV
 </button>
@@ -3861,13 +3860,13 @@ Download as CSV
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rio)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;NSS_Kharif_input_level_rev.csv&quot;</span>)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>Rabi_Kharif_input_level_rev<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;NSS_Kharif_input_level_rev.csv&quot;</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/NSS_Kharif_input_level_rev.csv&quot;</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>Rabi_Kharif_input_level_rev<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/NSS_Kharif_input_level_rev.csv&quot;</span>)</span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_demographics2019_small<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;NSS_Kharif_demographics2019_small.csv&quot;</span>)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>NSS_Rabi_demographics2019_small<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;NSS_Rabi_demographics2019_small.csv&quot;</span>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_demographics2019_small<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/NSS_Kharif_demographics2019_small.csv&quot;</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>NSS_Rabi_demographics2019_small<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/NSS_Rabi_demographics2019_small.csv&quot;</span>)</span>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>dist_list_72<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;dist_list_72.csv&quot;</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>dist_list_72<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/dist_list_72.csv&quot;</span>)</span>
 <span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_demographics2019_small<span class="ot">=</span><span class="fu">merge</span>(NSS_Kharif_demographics2019_small,dist_list_72, <span class="at">by=</span><span class="fu">c</span>(<span class="st">&quot;State&quot;</span>,<span class="st">&quot;District&quot;</span>))</span>
 <span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>NSS_Rabi_demographics2019_small<span class="ot">=</span><span class="fu">merge</span>(NSS_Rabi_demographics2019_small,dist_list_72, <span class="at">by=</span><span class="fu">c</span>(<span class="st">&quot;State&quot;</span>,<span class="st">&quot;District&quot;</span>))</span>
@@ -4782,6 +4781,10 @@ Download as CSV
 </figure>
 </div>
 </div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write_sf</span>(NSS_crop_incomes_shocks_wheat_summaries_sf,<span class="st">&quot;../shp/NSS_crop_incomes_shocks_wheat_summaries_sf.gpkg&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <!-- -->
 
@@ -5240,443 +5243,443 @@ Download as CSV
     }
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> &quot;Farm and Farmer Characterization for Crop Insurance&quot;</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> </span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co">    html:</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="co">      code-fold: true</span></span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co">      code-tools: true</span></span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="an">fig-dpi:</span><span class="co"> 300</span></span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="an">fig-align:</span><span class="co"> center</span></span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="an">self-contained:</span><span class="co"> true</span></span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="an">editor:</span><span class="co"> visual</span></span>
-<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a><span class="an">toc:</span><span class="co"> true</span></span>
-<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a><span class="an">toc-location:</span><span class="co"> left</span></span>
-<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a><span class="an">number-sections:</span><span class="co"> true</span></span>
-<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span><span class="co"> </span></span>
-<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a><span class="co">  message: false</span></span>
-<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
-<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: true</span></span>
-<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a><span class="fu"># Introduction</span></span>
-<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a><span class="fu"># NSS: 2018/19</span></span>
-<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rio)</span>
-<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-33"><a href="#cb24-33" aria-hidden="true" tabindex="-1"></a>NSS_Shocks_State_ID<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;NSS_Shocks_State_ID.csv&quot;</span>)</span>
-<span id="cb24-34"><a href="#cb24-34" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;Kharif_Rabi_Rev_Exp_Area_HHsize_Cleaned.csv&quot;</span>)</span>
-<span id="cb24-35"><a href="#cb24-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-36"><a href="#cb24-36" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks<span class="ot">=</span><span class="fu">merge</span>(NSS_Shocks_State_ID,NSS_crop_incomes,<span class="at">by=</span><span class="fu">c</span>(<span class="st">&quot;HHID&quot;</span>,<span class="st">&quot;State&quot;</span>,<span class="st">&quot;District&quot;</span>))</span>
-<span id="cb24-37"><a href="#cb24-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-38"><a href="#cb24-38" aria-hidden="true" tabindex="-1"></a><span class="co"># District level data for paddy, maize and wheat</span></span>
-<span id="cb24-39"><a href="#cb24-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_kh<span class="ot">=</span>NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix</span>
-<span id="cb24-41"><a href="#cb24-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-42"><a href="#cb24-42" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb24-43"><a href="#cb24-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-44"><a href="#cb24-44" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks <span class="ot">&lt;-</span> NSS_crop_incomes_shocks <span class="sc">%&gt;%</span></span>
-<span id="cb24-45"><a href="#cb24-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate_wider_delim</span>(crop_mix_crop_kh, <span class="at">delim =</span> <span class="st">&quot;_&quot;</span>, <span class="at">names_sep =</span> <span class="st">&quot;&quot;</span>,<span class="at">too_few =</span> <span class="st">&quot;align_start&quot;</span>)</span>
-<span id="cb24-46"><a href="#cb24-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-47"><a href="#cb24-47" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_kh1))</span>
-<span id="cb24-48"><a href="#cb24-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-49"><a href="#cb24-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-50"><a href="#cb24-50" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy<span class="ot">=</span><span class="fu">subset</span>(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_kh1<span class="sc">==</span><span class="st">&quot;paddy&quot;</span>)</span>
-<span id="cb24-51"><a href="#cb24-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-52"><a href="#cb24-52" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
-<span id="cb24-53"><a href="#cb24-53" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy<span class="ot">=</span><span class="fu">data.table</span>(NSS_crop_incomes_shocks_paddy)</span>
-<span id="cb24-54"><a href="#cb24-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-55"><a href="#cb24-55" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy_summaries<span class="ot">=</span>NSS_crop_incomes_shocks_paddy[,.(</span>
-<span id="cb24-56"><a href="#cb24-56" aria-hidden="true" tabindex="-1"></a>  <span class="at">insurance_dummy=</span>base<span class="sc">::</span><span class="fu">mean</span>(insurance_dummy, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-57"><a href="#cb24-57" aria-hidden="true" tabindex="-1"></a>  <span class="at">crop_loss=</span>base<span class="sc">::</span><span class="fu">mean</span>(crop_loss, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-58"><a href="#cb24-58" aria-hidden="true" tabindex="-1"></a>  <span class="at">Hhsize=</span>base<span class="sc">::</span><span class="fu">mean</span>(Hhsize, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-59"><a href="#cb24-59" aria-hidden="true" tabindex="-1"></a>  <span class="at">share_sold=</span>base<span class="sc">::</span><span class="fu">mean</span>(share_sold, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-60"><a href="#cb24-60" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_acres_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_acres_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-61"><a href="#cb24-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">mixed_kharif=</span>base<span class="sc">::</span><span class="fu">mean</span>(mixed_kharif, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-62"><a href="#cb24-62" aria-hidden="true" tabindex="-1"></a>  <span class="at">imputed_plus_actual_expenses=</span>base<span class="sc">::</span><span class="fu">mean</span>(imputed_plus_actual_expenses, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-63"><a href="#cb24-63" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-64"><a href="#cb24-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">BCR_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(BCR_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-65"><a href="#cb24-65" aria-hidden="true" tabindex="-1"></a>  <span class="at">Profits_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(Profits_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-66"><a href="#cb24-66" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_ha_kharif_plus_rabi=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_ha_kharif_plus_rabi, <span class="at">na.rm=</span><span class="cn">TRUE</span>),  </span>
-<span id="cb24-67"><a href="#cb24-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum_Rabi_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum_Rabi_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-68"><a href="#cb24-68" aria-hidden="true" tabindex="-1"></a>  <span class="at">Total_profits_computed_basis_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Total_profits_computed_basis_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-69"><a href="#cb24-69" aria-hidden="true" tabindex="-1"></a>  <span class="at">State_name=</span><span class="fu">first</span>(State_name)</span>
-<span id="cb24-70"><a href="#cb24-70" aria-hidden="true" tabindex="-1"></a>), by <span class="ot">=</span><span class="fu">c</span>(<span class="st">&quot;District_name&quot;</span>)]</span>
-<span id="cb24-71"><a href="#cb24-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-72"><a href="#cb24-72" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reactable)</span>
-<span id="cb24-73"><a href="#cb24-73" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmltools)</span>
-<span id="cb24-74"><a href="#cb24-74" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fontawesome)</span>
-<span id="cb24-75"><a href="#cb24-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-76"><a href="#cb24-76" aria-hidden="true" tabindex="-1"></a>htmltools<span class="sc">::</span><span class="fu">browsable</span>(</span>
-<span id="cb24-77"><a href="#cb24-77" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
-<span id="cb24-78"><a href="#cb24-78" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
-<span id="cb24-79"><a href="#cb24-79" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
-<span id="cb24-80"><a href="#cb24-80" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_paddy_summaries&#39;, &#39;NSS_crop_incomes_shocks_paddy_summaries.csv&#39;)&quot;</span></span>
-<span id="cb24-81"><a href="#cb24-81" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb24-82"><a href="#cb24-82" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb24-83"><a href="#cb24-83" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
-<span id="cb24-84"><a href="#cb24-84" aria-hidden="true" tabindex="-1"></a>      NSS_crop_incomes_shocks_paddy_summaries,</span>
-<span id="cb24-85"><a href="#cb24-85" aria-hidden="true" tabindex="-1"></a>      <span class="at">searchable =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb24-86"><a href="#cb24-86" aria-hidden="true" tabindex="-1"></a>      <span class="at">defaultPageSize =</span> <span class="dv">38</span>,</span>
-<span id="cb24-87"><a href="#cb24-87" aria-hidden="true" tabindex="-1"></a>      <span class="at">elementId =</span> <span class="st">&quot;NSS_crop_incomes_shocks_paddy_summaries&quot;</span></span>
-<span id="cb24-88"><a href="#cb24-88" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb24-89"><a href="#cb24-89" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb24-90"><a href="#cb24-90" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb24-91"><a href="#cb24-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-92"><a href="#cb24-92" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(NSS_crop_incomes_shocks_paddy_summaries,<span class="st">&quot;NSS_crop_incomes_shocks_paddy_summaries.csv&quot;</span>)</span>
-<span id="cb24-93"><a href="#cb24-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-94"><a href="#cb24-94" aria-hidden="true" tabindex="-1"></a><span class="co"># Maize</span></span>
-<span id="cb24-95"><a href="#cb24-95" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_maize<span class="ot">=</span><span class="fu">subset</span>(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_kh1<span class="sc">==</span><span class="st">&quot;maize&quot;</span>)</span>
-<span id="cb24-96"><a href="#cb24-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-97"><a href="#cb24-97" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
-<span id="cb24-98"><a href="#cb24-98" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_maize<span class="ot">=</span><span class="fu">data.table</span>(NSS_crop_incomes_shocks_maize)</span>
-<span id="cb24-99"><a href="#cb24-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-100"><a href="#cb24-100" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_maize_summaries<span class="ot">=</span>NSS_crop_incomes_shocks_maize[,.(</span>
-<span id="cb24-101"><a href="#cb24-101" aria-hidden="true" tabindex="-1"></a>  <span class="at">insurance_dummy=</span>base<span class="sc">::</span><span class="fu">mean</span>(insurance_dummy, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-102"><a href="#cb24-102" aria-hidden="true" tabindex="-1"></a>  <span class="at">crop_loss=</span>base<span class="sc">::</span><span class="fu">mean</span>(crop_loss, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-103"><a href="#cb24-103" aria-hidden="true" tabindex="-1"></a>  <span class="at">Hhsize=</span>base<span class="sc">::</span><span class="fu">mean</span>(Hhsize, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-104"><a href="#cb24-104" aria-hidden="true" tabindex="-1"></a>  <span class="at">share_sold=</span>base<span class="sc">::</span><span class="fu">mean</span>(share_sold, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-105"><a href="#cb24-105" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_acres_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_acres_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-106"><a href="#cb24-106" aria-hidden="true" tabindex="-1"></a>  <span class="at">mixed_kharif=</span>base<span class="sc">::</span><span class="fu">mean</span>(mixed_kharif, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-107"><a href="#cb24-107" aria-hidden="true" tabindex="-1"></a>  <span class="at">imputed_plus_actual_expenses=</span>base<span class="sc">::</span><span class="fu">mean</span>(imputed_plus_actual_expenses, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-108"><a href="#cb24-108" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-109"><a href="#cb24-109" aria-hidden="true" tabindex="-1"></a>  <span class="at">BCR_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(BCR_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-110"><a href="#cb24-110" aria-hidden="true" tabindex="-1"></a>  <span class="at">Profits_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(Profits_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-111"><a href="#cb24-111" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_ha_kharif_plus_rabi=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_ha_kharif_plus_rabi, <span class="at">na.rm=</span><span class="cn">TRUE</span>),  </span>
-<span id="cb24-112"><a href="#cb24-112" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum_Rabi_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum_Rabi_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-113"><a href="#cb24-113" aria-hidden="true" tabindex="-1"></a>  <span class="at">Total_profits_computed_basis_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Total_profits_computed_basis_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-114"><a href="#cb24-114" aria-hidden="true" tabindex="-1"></a>  <span class="at">State_name=</span><span class="fu">first</span>(State_name)</span>
-<span id="cb24-115"><a href="#cb24-115" aria-hidden="true" tabindex="-1"></a>), by <span class="ot">=</span><span class="fu">c</span>(<span class="st">&quot;District_name&quot;</span>)]</span>
-<span id="cb24-116"><a href="#cb24-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-117"><a href="#cb24-117" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reactable)</span>
-<span id="cb24-118"><a href="#cb24-118" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmltools)</span>
-<span id="cb24-119"><a href="#cb24-119" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fontawesome)</span>
-<span id="cb24-120"><a href="#cb24-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-121"><a href="#cb24-121" aria-hidden="true" tabindex="-1"></a>htmltools<span class="sc">::</span><span class="fu">browsable</span>(</span>
-<span id="cb24-122"><a href="#cb24-122" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
-<span id="cb24-123"><a href="#cb24-123" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
-<span id="cb24-124"><a href="#cb24-124" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
-<span id="cb24-125"><a href="#cb24-125" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_maize_summaries&#39;, &#39;NSS_crop_incomes_shocks_maize_summaries.csv&#39;)&quot;</span></span>
-<span id="cb24-126"><a href="#cb24-126" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb24-127"><a href="#cb24-127" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb24-128"><a href="#cb24-128" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
-<span id="cb24-129"><a href="#cb24-129" aria-hidden="true" tabindex="-1"></a>      NSS_crop_incomes_shocks_maize_summaries,</span>
-<span id="cb24-130"><a href="#cb24-130" aria-hidden="true" tabindex="-1"></a>      <span class="at">searchable =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb24-131"><a href="#cb24-131" aria-hidden="true" tabindex="-1"></a>      <span class="at">defaultPageSize =</span> <span class="dv">38</span>,</span>
-<span id="cb24-132"><a href="#cb24-132" aria-hidden="true" tabindex="-1"></a>      <span class="at">elementId =</span> <span class="st">&quot;NSS_crop_incomes_shocks_maize_summaries&quot;</span></span>
-<span id="cb24-133"><a href="#cb24-133" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb24-134"><a href="#cb24-134" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb24-135"><a href="#cb24-135" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb24-136"><a href="#cb24-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-137"><a href="#cb24-137" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(NSS_crop_incomes_shocks_maize_summaries,<span class="st">&quot;NSS_crop_incomes_shocks_maize_summaries.csv&quot;</span>)</span>
-<span id="cb24-138"><a href="#cb24-138" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-139"><a href="#cb24-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-140"><a href="#cb24-140" aria-hidden="true" tabindex="-1"></a><span class="fu">## Rabi</span></span>
-<span id="cb24-143"><a href="#cb24-143" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-144"><a href="#cb24-144" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_rab<span class="ot">=</span>NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_Rabi</span>
-<span id="cb24-145"><a href="#cb24-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-146"><a href="#cb24-146" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb24-147"><a href="#cb24-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-148"><a href="#cb24-148" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks <span class="ot">&lt;-</span> NSS_crop_incomes_shocks <span class="sc">%&gt;%</span></span>
-<span id="cb24-149"><a href="#cb24-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate_wider_delim</span>(crop_mix_crop_rab, <span class="at">delim =</span> <span class="st">&quot;_&quot;</span>, <span class="at">names_sep =</span> <span class="st">&quot;&quot;</span>,<span class="at">too_few =</span> <span class="st">&quot;align_start&quot;</span>)</span>
-<span id="cb24-150"><a href="#cb24-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-151"><a href="#cb24-151" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_rab1))</span>
-<span id="cb24-152"><a href="#cb24-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-153"><a href="#cb24-153" aria-hidden="true" tabindex="-1"></a><span class="co"># Wheat</span></span>
-<span id="cb24-154"><a href="#cb24-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-155"><a href="#cb24-155" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_wheat<span class="ot">=</span><span class="fu">subset</span>(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_rab1<span class="sc">==</span><span class="st">&quot;wheat&quot;</span>)</span>
-<span id="cb24-156"><a href="#cb24-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-157"><a href="#cb24-157" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
-<span id="cb24-158"><a href="#cb24-158" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_wheat<span class="ot">=</span><span class="fu">data.table</span>(NSS_crop_incomes_shocks_wheat)</span>
-<span id="cb24-159"><a href="#cb24-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-160"><a href="#cb24-160" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_wheat_summaries<span class="ot">=</span>NSS_crop_incomes_shocks_wheat[,.(</span>
-<span id="cb24-161"><a href="#cb24-161" aria-hidden="true" tabindex="-1"></a>  <span class="at">insurance_dummy=</span>base<span class="sc">::</span><span class="fu">mean</span>(insurance_dummy, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-162"><a href="#cb24-162" aria-hidden="true" tabindex="-1"></a>  <span class="at">crop_loss=</span>base<span class="sc">::</span><span class="fu">mean</span>(crop_loss, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-163"><a href="#cb24-163" aria-hidden="true" tabindex="-1"></a>  <span class="at">Hhsize=</span>base<span class="sc">::</span><span class="fu">mean</span>(Hhsize, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-164"><a href="#cb24-164" aria-hidden="true" tabindex="-1"></a>  <span class="at">share_sold=</span>base<span class="sc">::</span><span class="fu">mean</span>(share_sold, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-165"><a href="#cb24-165" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_acres_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_acres_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-166"><a href="#cb24-166" aria-hidden="true" tabindex="-1"></a>  <span class="at">mixed_kharif=</span>base<span class="sc">::</span><span class="fu">mean</span>(mixed_kharif, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-167"><a href="#cb24-167" aria-hidden="true" tabindex="-1"></a>  <span class="at">imputed_plus_actual_expenses=</span>base<span class="sc">::</span><span class="fu">mean</span>(imputed_plus_actual_expenses, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-168"><a href="#cb24-168" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-169"><a href="#cb24-169" aria-hidden="true" tabindex="-1"></a>  <span class="at">BCR_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(BCR_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-170"><a href="#cb24-170" aria-hidden="true" tabindex="-1"></a>  <span class="at">Profits_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(Profits_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-171"><a href="#cb24-171" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_ha_kharif_plus_rabi=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_ha_kharif_plus_rabi, <span class="at">na.rm=</span><span class="cn">TRUE</span>),  </span>
-<span id="cb24-172"><a href="#cb24-172" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum_Rabi_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum_Rabi_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-173"><a href="#cb24-173" aria-hidden="true" tabindex="-1"></a>  <span class="at">Total_profits_computed_basis_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Total_profits_computed_basis_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-174"><a href="#cb24-174" aria-hidden="true" tabindex="-1"></a>  <span class="at">State_name=</span><span class="fu">first</span>(State_name)</span>
-<span id="cb24-175"><a href="#cb24-175" aria-hidden="true" tabindex="-1"></a>), by <span class="ot">=</span><span class="fu">c</span>(<span class="st">&quot;District_name&quot;</span>)]</span>
-<span id="cb24-176"><a href="#cb24-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-177"><a href="#cb24-177" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reactable)</span>
-<span id="cb24-178"><a href="#cb24-178" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmltools)</span>
-<span id="cb24-179"><a href="#cb24-179" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fontawesome)</span>
-<span id="cb24-180"><a href="#cb24-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-181"><a href="#cb24-181" aria-hidden="true" tabindex="-1"></a>htmltools<span class="sc">::</span><span class="fu">browsable</span>(</span>
-<span id="cb24-182"><a href="#cb24-182" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
-<span id="cb24-183"><a href="#cb24-183" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
-<span id="cb24-184"><a href="#cb24-184" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
-<span id="cb24-185"><a href="#cb24-185" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_wheat_summaries&#39;, &#39;NSS_crop_incomes_shocks_wheat_summaries.csv&#39;)&quot;</span></span>
-<span id="cb24-186"><a href="#cb24-186" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb24-187"><a href="#cb24-187" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb24-188"><a href="#cb24-188" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
-<span id="cb24-189"><a href="#cb24-189" aria-hidden="true" tabindex="-1"></a>      NSS_crop_incomes_shocks_wheat_summaries,</span>
-<span id="cb24-190"><a href="#cb24-190" aria-hidden="true" tabindex="-1"></a>      <span class="at">searchable =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb24-191"><a href="#cb24-191" aria-hidden="true" tabindex="-1"></a>      <span class="at">defaultPageSize =</span> <span class="dv">38</span>,</span>
-<span id="cb24-192"><a href="#cb24-192" aria-hidden="true" tabindex="-1"></a>      <span class="at">elementId =</span> <span class="st">&quot;NSS_crop_incomes_shocks_wheat_summaries&quot;</span></span>
-<span id="cb24-193"><a href="#cb24-193" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb24-194"><a href="#cb24-194" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb24-195"><a href="#cb24-195" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb24-196"><a href="#cb24-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-197"><a href="#cb24-197" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-198"><a href="#cb24-198" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(NSS_crop_incomes_shocks_wheat_summaries,<span class="st">&quot;NSS_crop_incomes_shocks_wheat_summaries_rab.csv&quot;</span>)</span>
-<span id="cb24-199"><a href="#cb24-199" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-200"><a href="#cb24-200" aria-hidden="true" tabindex="-1"></a><span class="co"># Maize</span></span>
-<span id="cb24-201"><a href="#cb24-201" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_maize_rab<span class="ot">=</span><span class="fu">subset</span>(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_rab1<span class="sc">==</span><span class="st">&quot;maize&quot;</span>)</span>
-<span id="cb24-202"><a href="#cb24-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-203"><a href="#cb24-203" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
-<span id="cb24-204"><a href="#cb24-204" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_maize_rab<span class="ot">=</span><span class="fu">data.table</span>(NSS_crop_incomes_shocks_maize_rab)</span>
-<span id="cb24-205"><a href="#cb24-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-206"><a href="#cb24-206" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_maize_summaries_rab<span class="ot">=</span>NSS_crop_incomes_shocks_maize_rab[,.(</span>
-<span id="cb24-207"><a href="#cb24-207" aria-hidden="true" tabindex="-1"></a>  <span class="at">insurance_dummy=</span>base<span class="sc">::</span><span class="fu">mean</span>(insurance_dummy, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-208"><a href="#cb24-208" aria-hidden="true" tabindex="-1"></a>  <span class="at">crop_loss=</span>base<span class="sc">::</span><span class="fu">mean</span>(crop_loss, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-209"><a href="#cb24-209" aria-hidden="true" tabindex="-1"></a>  <span class="at">Hhsize=</span>base<span class="sc">::</span><span class="fu">mean</span>(Hhsize, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-210"><a href="#cb24-210" aria-hidden="true" tabindex="-1"></a>  <span class="at">share_sold=</span>base<span class="sc">::</span><span class="fu">mean</span>(share_sold, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-211"><a href="#cb24-211" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_acres_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_acres_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-212"><a href="#cb24-212" aria-hidden="true" tabindex="-1"></a>  <span class="at">mixed_kharif=</span>base<span class="sc">::</span><span class="fu">mean</span>(mixed_kharif, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-213"><a href="#cb24-213" aria-hidden="true" tabindex="-1"></a>  <span class="at">imputed_plus_actual_expenses=</span>base<span class="sc">::</span><span class="fu">mean</span>(imputed_plus_actual_expenses, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-214"><a href="#cb24-214" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-215"><a href="#cb24-215" aria-hidden="true" tabindex="-1"></a>  <span class="at">BCR_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(BCR_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-216"><a href="#cb24-216" aria-hidden="true" tabindex="-1"></a>  <span class="at">Profits_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(Profits_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-217"><a href="#cb24-217" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_ha_kharif_plus_rabi=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_ha_kharif_plus_rabi, <span class="at">na.rm=</span><span class="cn">TRUE</span>),  </span>
-<span id="cb24-218"><a href="#cb24-218" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum_Rabi_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum_Rabi_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-219"><a href="#cb24-219" aria-hidden="true" tabindex="-1"></a>  <span class="at">Total_profits_computed_basis_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Total_profits_computed_basis_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-220"><a href="#cb24-220" aria-hidden="true" tabindex="-1"></a>  <span class="at">State_name=</span><span class="fu">first</span>(State_name)</span>
-<span id="cb24-221"><a href="#cb24-221" aria-hidden="true" tabindex="-1"></a>), by <span class="ot">=</span><span class="fu">c</span>(<span class="st">&quot;District_name&quot;</span>)]</span>
-<span id="cb24-222"><a href="#cb24-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-223"><a href="#cb24-223" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reactable)</span>
-<span id="cb24-224"><a href="#cb24-224" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmltools)</span>
-<span id="cb24-225"><a href="#cb24-225" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fontawesome)</span>
-<span id="cb24-226"><a href="#cb24-226" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-227"><a href="#cb24-227" aria-hidden="true" tabindex="-1"></a>htmltools<span class="sc">::</span><span class="fu">browsable</span>(</span>
-<span id="cb24-228"><a href="#cb24-228" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
-<span id="cb24-229"><a href="#cb24-229" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
-<span id="cb24-230"><a href="#cb24-230" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
-<span id="cb24-231"><a href="#cb24-231" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_maize_summaries_rab&#39;, &#39;NSS_crop_incomes_shocks_maize_summaries_rab.csv&#39;)&quot;</span></span>
-<span id="cb24-232"><a href="#cb24-232" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb24-233"><a href="#cb24-233" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb24-234"><a href="#cb24-234" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
-<span id="cb24-235"><a href="#cb24-235" aria-hidden="true" tabindex="-1"></a>      NSS_crop_incomes_shocks_maize_summaries_rab,</span>
-<span id="cb24-236"><a href="#cb24-236" aria-hidden="true" tabindex="-1"></a>      <span class="at">searchable =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb24-237"><a href="#cb24-237" aria-hidden="true" tabindex="-1"></a>      <span class="at">defaultPageSize =</span> <span class="dv">38</span>,</span>
-<span id="cb24-238"><a href="#cb24-238" aria-hidden="true" tabindex="-1"></a>      <span class="at">elementId =</span> <span class="st">&quot;NSS_crop_incomes_shocks_maize_summaries_rab&quot;</span></span>
-<span id="cb24-239"><a href="#cb24-239" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb24-240"><a href="#cb24-240" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb24-241"><a href="#cb24-241" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb24-242"><a href="#cb24-242" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-243"><a href="#cb24-243" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(NSS_crop_incomes_shocks_maize_summaries_rab,<span class="st">&quot;NSS_crop_incomes_shocks_maize_summaries_rab.csv&quot;</span>)</span>
-<span id="cb24-244"><a href="#cb24-244" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-245"><a href="#cb24-245" aria-hidden="true" tabindex="-1"></a><span class="co"># Paddy</span></span>
-<span id="cb24-246"><a href="#cb24-246" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy_rab<span class="ot">=</span><span class="fu">subset</span>(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_rab1<span class="sc">==</span><span class="st">&quot;paddy&quot;</span>)</span>
-<span id="cb24-247"><a href="#cb24-247" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-248"><a href="#cb24-248" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
-<span id="cb24-249"><a href="#cb24-249" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy_rab<span class="ot">=</span><span class="fu">data.table</span>(NSS_crop_incomes_shocks_paddy_rab)</span>
-<span id="cb24-250"><a href="#cb24-250" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-251"><a href="#cb24-251" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy_summaries_rab<span class="ot">=</span>NSS_crop_incomes_shocks_paddy_rab[,.(</span>
-<span id="cb24-252"><a href="#cb24-252" aria-hidden="true" tabindex="-1"></a>  <span class="at">insurance_dummy=</span>base<span class="sc">::</span><span class="fu">mean</span>(insurance_dummy, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-253"><a href="#cb24-253" aria-hidden="true" tabindex="-1"></a>  <span class="at">crop_loss=</span>base<span class="sc">::</span><span class="fu">mean</span>(crop_loss, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-254"><a href="#cb24-254" aria-hidden="true" tabindex="-1"></a>  <span class="at">Hhsize=</span>base<span class="sc">::</span><span class="fu">mean</span>(Hhsize, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-255"><a href="#cb24-255" aria-hidden="true" tabindex="-1"></a>  <span class="at">share_sold=</span>base<span class="sc">::</span><span class="fu">mean</span>(share_sold, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-256"><a href="#cb24-256" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_acres_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_acres_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-257"><a href="#cb24-257" aria-hidden="true" tabindex="-1"></a>  <span class="at">mixed_kharif=</span>base<span class="sc">::</span><span class="fu">mean</span>(mixed_kharif, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-258"><a href="#cb24-258" aria-hidden="true" tabindex="-1"></a>  <span class="at">imputed_plus_actual_expenses=</span>base<span class="sc">::</span><span class="fu">mean</span>(imputed_plus_actual_expenses, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-259"><a href="#cb24-259" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-260"><a href="#cb24-260" aria-hidden="true" tabindex="-1"></a>  <span class="at">BCR_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(BCR_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-261"><a href="#cb24-261" aria-hidden="true" tabindex="-1"></a>  <span class="at">Profits_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(Profits_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-262"><a href="#cb24-262" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_ha_kharif_plus_rabi=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_ha_kharif_plus_rabi, <span class="at">na.rm=</span><span class="cn">TRUE</span>),  </span>
-<span id="cb24-263"><a href="#cb24-263" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum_Rabi_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum_Rabi_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-264"><a href="#cb24-264" aria-hidden="true" tabindex="-1"></a>  <span class="at">Total_profits_computed_basis_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Total_profits_computed_basis_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
-<span id="cb24-265"><a href="#cb24-265" aria-hidden="true" tabindex="-1"></a>  <span class="at">State_name=</span><span class="fu">first</span>(State_name)</span>
-<span id="cb24-266"><a href="#cb24-266" aria-hidden="true" tabindex="-1"></a>), by <span class="ot">=</span><span class="fu">c</span>(<span class="st">&quot;District_name&quot;</span>)]</span>
-<span id="cb24-267"><a href="#cb24-267" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-268"><a href="#cb24-268" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reactable)</span>
-<span id="cb24-269"><a href="#cb24-269" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmltools)</span>
-<span id="cb24-270"><a href="#cb24-270" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fontawesome)</span>
-<span id="cb24-271"><a href="#cb24-271" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-272"><a href="#cb24-272" aria-hidden="true" tabindex="-1"></a>htmltools<span class="sc">::</span><span class="fu">browsable</span>(</span>
-<span id="cb24-273"><a href="#cb24-273" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
-<span id="cb24-274"><a href="#cb24-274" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
-<span id="cb24-275"><a href="#cb24-275" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
-<span id="cb24-276"><a href="#cb24-276" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.downloadDataCSV(&#39;NSS_crop_incomes_shocks_paddy_summaries_rab&#39;, &#39;NSS_crop_incomes_shocks_paddy_summaries.csv&#39;)&quot;</span></span>
-<span id="cb24-277"><a href="#cb24-277" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb24-278"><a href="#cb24-278" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb24-279"><a href="#cb24-279" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
-<span id="cb24-280"><a href="#cb24-280" aria-hidden="true" tabindex="-1"></a>      NSS_crop_incomes_shocks_paddy_summaries_rab,</span>
-<span id="cb24-281"><a href="#cb24-281" aria-hidden="true" tabindex="-1"></a>      <span class="at">searchable =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb24-282"><a href="#cb24-282" aria-hidden="true" tabindex="-1"></a>      <span class="at">defaultPageSize =</span> <span class="dv">38</span>,</span>
-<span id="cb24-283"><a href="#cb24-283" aria-hidden="true" tabindex="-1"></a>      <span class="at">elementId =</span> <span class="st">&quot;NSS_crop_incomes_shocks_paddy_summaries_rab&quot;</span></span>
-<span id="cb24-284"><a href="#cb24-284" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb24-285"><a href="#cb24-285" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb24-286"><a href="#cb24-286" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb24-287"><a href="#cb24-287" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-288"><a href="#cb24-288" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(NSS_crop_incomes_shocks_paddy_summaries_rab,<span class="st">&quot;NSS_crop_incomes_shocks_paddy_summaries_rab.csv&quot;</span>)</span>
-<span id="cb24-289"><a href="#cb24-289" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-290"><a href="#cb24-290" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-291"><a href="#cb24-291" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-292"><a href="#cb24-292" aria-hidden="true" tabindex="-1"></a><span class="fu"># Input level analysis</span></span>
-<span id="cb24-293"><a href="#cb24-293" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-296"><a href="#cb24-296" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-297"><a href="#cb24-297" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rio)</span>
-<span id="cb24-298"><a href="#cb24-298" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-299"><a href="#cb24-299" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-300"><a href="#cb24-300" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;NSS_Kharif_input_level_rev.csv&quot;</span>)</span>
-<span id="cb24-301"><a href="#cb24-301" aria-hidden="true" tabindex="-1"></a>Rabi_Kharif_input_level_rev<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;NSS_Kharif_input_level_rev.csv&quot;</span>)</span>
-<span id="cb24-302"><a href="#cb24-302" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-303"><a href="#cb24-303" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_demographics2019_small<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;NSS_Kharif_demographics2019_small.csv&quot;</span>)</span>
-<span id="cb24-304"><a href="#cb24-304" aria-hidden="true" tabindex="-1"></a>NSS_Rabi_demographics2019_small<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;NSS_Rabi_demographics2019_small.csv&quot;</span>)</span>
-<span id="cb24-305"><a href="#cb24-305" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-306"><a href="#cb24-306" aria-hidden="true" tabindex="-1"></a>dist_list_72<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;dist_list_72.csv&quot;</span>)</span>
-<span id="cb24-307"><a href="#cb24-307" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-308"><a href="#cb24-308" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_demographics2019_small<span class="ot">=</span><span class="fu">merge</span>(NSS_Kharif_demographics2019_small,dist_list_72, <span class="at">by=</span><span class="fu">c</span>(<span class="st">&quot;State&quot;</span>,<span class="st">&quot;District&quot;</span>))</span>
-<span id="cb24-309"><a href="#cb24-309" aria-hidden="true" tabindex="-1"></a>NSS_Rabi_demographics2019_small<span class="ot">=</span><span class="fu">merge</span>(NSS_Rabi_demographics2019_small,dist_list_72, <span class="at">by=</span><span class="fu">c</span>(<span class="st">&quot;State&quot;</span>,<span class="st">&quot;District&quot;</span>))</span>
-<span id="cb24-310"><a href="#cb24-310" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-311"><a href="#cb24-311" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
-<span id="cb24-312"><a href="#cb24-312" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-313"><a href="#cb24-313" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins<span class="ot">=</span><span class="fu">subset</span>(NSS_Kharif_input_level_rev,NSS_Kharif_input_level_rev<span class="sc">$</span>b7q1_input_name.x<span class="sc">==</span><span class="st">&quot;crop_insurance&quot;</span>)</span>
-<span id="cb24-314"><a href="#cb24-314" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-315"><a href="#cb24-315" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins<span class="ot">=</span><span class="fu">merge</span>(NSS_Kharif_input_level_rev_ins,NSS_Kharif_demographics2019_small,<span class="at">by=</span><span class="st">&quot;HHID&quot;</span>)</span>
-<span id="cb24-316"><a href="#cb24-316" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-317"><a href="#cb24-317" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins<span class="sc">$</span>crop_mix_crop<span class="ot">=</span>NSS_Kharif_input_level_rev_ins<span class="sc">$</span>crop_mix</span>
-<span id="cb24-318"><a href="#cb24-318" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-319"><a href="#cb24-319" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb24-320"><a href="#cb24-320" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-321"><a href="#cb24-321" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins <span class="ot">&lt;-</span> NSS_Kharif_input_level_rev_ins <span class="sc">%&gt;%</span></span>
-<span id="cb24-322"><a href="#cb24-322" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate_wider_delim</span>(crop_mix_crop, <span class="at">delim =</span> <span class="st">&quot;_&quot;</span>, <span class="at">names_sep =</span> <span class="st">&quot;&quot;</span>,<span class="at">too_few =</span> <span class="st">&quot;align_start&quot;</span>)</span>
-<span id="cb24-323"><a href="#cb24-323" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-324"><a href="#cb24-324" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins_paddy<span class="ot">=</span><span class="fu">subset</span>(NSS_Kharif_input_level_rev_ins,NSS_Kharif_input_level_rev_ins<span class="sc">$</span>crop_mix_crop1<span class="sc">==</span><span class="st">&quot;paddy&quot;</span>)</span>
-<span id="cb24-325"><a href="#cb24-325" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-326"><a href="#cb24-326" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins_selected<span class="ot">=</span><span class="fu">subset</span>(NSS_Kharif_input_level_rev_ins,NSS_Kharif_input_level_rev_ins<span class="sc">$</span>crop_mix_crop1<span class="sc">%in%</span><span class="fu">c</span>(<span class="st">&quot;paddy&quot;</span>,<span class="st">&quot;maize&quot;</span>,<span class="st">&quot;bajra&quot;</span>,<span class="st">&quot;groundnut&quot;</span>,<span class="st">&quot;cotton&quot;</span>,<span class="st">&quot;soyabean&quot;</span>))</span>
-<span id="cb24-327"><a href="#cb24-327" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-328"><a href="#cb24-328" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins_selected<span class="sc">$</span>input_share_in_rev[NSS_Kharif_input_level_rev_ins_selected<span class="sc">$</span>input_share_in_rev<span class="sc">&gt;</span><span class="fl">0.5</span>]<span class="ot">=</span><span class="cn">NA</span></span>
-<span id="cb24-329"><a href="#cb24-329" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-330"><a href="#cb24-330" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb24-331"><a href="#cb24-331" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(NSS_Kharif_input_level_rev_ins_selected, <span class="fu">aes</span>(<span class="at">x =</span>input_share_in_rev, <span class="at">color=</span>crop_mix_crop1)) <span class="sc">+</span></span>
-<span id="cb24-332"><a href="#cb24-332" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size=</span><span class="fl">1.2</span>)<span class="sc">+</span></span>
-<span id="cb24-333"><a href="#cb24-333" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Insurance share in revenue&quot;</span>,<span class="at">color=</span><span class="st">&quot;Main kharif crop&quot;</span>)<span class="sc">+</span></span>
-<span id="cb24-334"><a href="#cb24-334" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">16</span>)</span>
-<span id="cb24-335"><a href="#cb24-335" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-336"><a href="#cb24-336" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb24-337"><a href="#cb24-337" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(NSS_Kharif_input_level_rev_ins_selected, <span class="fu">aes</span>(<span class="at">x =</span>input_share_in_rev)) <span class="sc">+</span></span>
-<span id="cb24-338"><a href="#cb24-338" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>()<span class="sc">+</span></span>
-<span id="cb24-339"><a href="#cb24-339" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Insurance share in revenue&quot;</span>,<span class="at">color=</span><span class="st">&quot;Main kharif crop&quot;</span>)<span class="sc">+</span></span>
-<span id="cb24-340"><a href="#cb24-340" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>crop_mix_crop1)</span>
-<span id="cb24-341"><a href="#cb24-341" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">16</span>)</span>
-<span id="cb24-342"><a href="#cb24-342" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-343"><a href="#cb24-343" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-344"><a href="#cb24-344" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(NSS_Kharif_input_level_rev_ins_selected, <span class="fu">aes</span>(<span class="at">x =</span>total_actual_inputed_cost_sh, <span class="at">color=</span>crop_mix_crop1)) <span class="sc">+</span></span>
-<span id="cb24-345"><a href="#cb24-345" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size=</span><span class="fl">1.2</span>)<span class="sc">+</span></span>
-<span id="cb24-346"><a href="#cb24-346" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Insurance share in cost&quot;</span>,<span class="at">color=</span><span class="st">&quot;Main kharif crop&quot;</span>)<span class="sc">+</span></span>
-<span id="cb24-347"><a href="#cb24-347" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">16</span>)</span>
-<span id="cb24-348"><a href="#cb24-348" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-349"><a href="#cb24-349" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-350"><a href="#cb24-350" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb24-351"><a href="#cb24-351" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(NSS_Kharif_input_level_rev_ins_selected, <span class="fu">aes</span>(<span class="at">x =</span>total_actual_inputed_cost_sh)) <span class="sc">+</span></span>
-<span id="cb24-352"><a href="#cb24-352" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>()<span class="sc">+</span></span>
-<span id="cb24-353"><a href="#cb24-353" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Insurance share in cost&quot;</span>,<span class="at">color=</span><span class="st">&quot;Main kharif crop&quot;</span>)<span class="sc">+</span></span>
-<span id="cb24-354"><a href="#cb24-354" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>crop_mix_crop1)</span>
-<span id="cb24-355"><a href="#cb24-355" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">16</span>)</span>
-<span id="cb24-356"><a href="#cb24-356" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-357"><a href="#cb24-357" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-358"><a href="#cb24-358" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-359"><a href="#cb24-359" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb24-360"><a href="#cb24-360" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-361"><a href="#cb24-361" aria-hidden="true" tabindex="-1"></a><span class="fu"># Mapping the Farm and Farmer Characteristics</span></span>
-<span id="cb24-362"><a href="#cb24-362" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-365"><a href="#cb24-365" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb24-366"><a href="#cb24-366" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rio)</span>
-<span id="cb24-367"><a href="#cb24-367" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-368"><a href="#cb24-368" aria-hidden="true" tabindex="-1"></a><span class="co">#State_ID=import(&quot;/NSS77_State_Code.xlsx&quot;,sheet=&quot;Sheet1&quot;)</span></span>
-<span id="cb24-369"><a href="#cb24-369" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-370"><a href="#cb24-370" aria-hidden="true" tabindex="-1"></a><span class="co">#V1Level18Block16_2019_dist$State=sprintf(&quot;%02d&quot;,V1Level18Block16_2019_dist$State)</span></span>
-<span id="cb24-371"><a href="#cb24-371" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-372"><a href="#cb24-372" aria-hidden="true" tabindex="-1"></a><span class="co">#NSS_crop_incomes_shocks_paddy_summaries</span></span>
-<span id="cb24-373"><a href="#cb24-373" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-374"><a href="#cb24-374" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-375"><a href="#cb24-375" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-376"><a href="#cb24-376" aria-hidden="true" tabindex="-1"></a><span class="co"># Spatial information </span></span>
-<span id="cb24-377"><a href="#cb24-377" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(geodata)</span>
-<span id="cb24-378"><a href="#cb24-378" aria-hidden="true" tabindex="-1"></a>India_Districts<span class="ot">=</span>geodata<span class="sc">::</span><span class="fu">gadm</span>(<span class="at">country=</span><span class="st">&quot;IND&quot;</span>, <span class="at">level=</span><span class="dv">2</span>, <span class="at">path=</span><span class="fu">tempdir</span>())</span>
-<span id="cb24-379"><a href="#cb24-379" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(India_Districts)</span>
-<span id="cb24-380"><a href="#cb24-380" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-381"><a href="#cb24-381" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
-<span id="cb24-382"><a href="#cb24-382" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
-<span id="cb24-383"><a href="#cb24-383" aria-hidden="true" tabindex="-1"></a>India_Districts_sf<span class="ot">=</span><span class="fu">st_as_sf</span>(India_Districts)</span>
-<span id="cb24-384"><a href="#cb24-384" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-385"><a href="#cb24-385" aria-hidden="true" tabindex="-1"></a><span class="co"># India state maps</span></span>
-<span id="cb24-386"><a href="#cb24-386" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-387"><a href="#cb24-387" aria-hidden="true" tabindex="-1"></a>India_states<span class="ot">=</span><span class="fu">gadm</span>(<span class="at">country=</span><span class="st">&quot;IND&quot;</span>, <span class="at">level=</span><span class="dv">1</span>, <span class="at">path=</span><span class="st">&quot;shp&quot;</span>)</span>
-<span id="cb24-388"><a href="#cb24-388" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(India_states)</span>
-<span id="cb24-389"><a href="#cb24-389" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-390"><a href="#cb24-390" aria-hidden="true" tabindex="-1"></a>India_states_sf<span class="ot">=</span><span class="fu">st_as_sf</span>(India_states)</span>
-<span id="cb24-391"><a href="#cb24-391" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-392"><a href="#cb24-392" aria-hidden="true" tabindex="-1"></a>India_Districts_sf<span class="sc">$</span>District_name<span class="ot">=</span>India_Districts_sf<span class="sc">$</span>NAME_2</span>
-<span id="cb24-393"><a href="#cb24-393" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-394"><a href="#cb24-394" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy_summaries_sf<span class="ot">=</span><span class="fu">merge</span>(India_Districts_sf,NSS_crop_incomes_shocks_paddy_summaries,<span class="at">by=</span><span class="st">&quot;District_name&quot;</span>)</span>
-<span id="cb24-395"><a href="#cb24-395" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-396"><a href="#cb24-396" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-397"><a href="#cb24-397" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
-<span id="cb24-398"><a href="#cb24-398" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-399"><a href="#cb24-399" aria-hidden="true" tabindex="-1"></a>insurance_sh_map_paddy <span class="ot">&lt;-</span> <span class="fu">tm_shape</span>(NSS_crop_incomes_shocks_paddy_summaries_sf) <span class="sc">+</span></span>
-<span id="cb24-400"><a href="#cb24-400" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">&quot;insurance_dummy&quot;</span>,,</span>
-<span id="cb24-401"><a href="#cb24-401" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">&quot;Crop insured(share)&quot;</span>)) <span class="sc">+</span></span>
-<span id="cb24-402"><a href="#cb24-402" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(India_states_sf) <span class="sc">+</span></span>
-<span id="cb24-403"><a href="#cb24-403" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_check_fix</span>()<span class="sc">+</span></span>
-<span id="cb24-404"><a href="#cb24-404" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_borders</span>(</span>
-<span id="cb24-405"><a href="#cb24-405" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">&quot;black&quot;</span>,       <span class="co"># Thick black borders for states</span></span>
-<span id="cb24-406"><a href="#cb24-406" aria-hidden="true" tabindex="-1"></a>    <span class="at">lwd =</span> <span class="fl">1.5</span></span>
-<span id="cb24-407"><a href="#cb24-407" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb24-408"><a href="#cb24-408" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_text</span>(</span>
-<span id="cb24-409"><a href="#cb24-409" aria-hidden="true" tabindex="-1"></a>    <span class="at">text =</span> <span class="st">&quot;NAME_1&quot;</span>, <span class="co"># Replace with your actual state column name</span></span>
-<span id="cb24-410"><a href="#cb24-410" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">0.4</span>,          <span class="co"># Small font size (scale between 0.4 and 0.7)</span></span>
-<span id="cb24-411"><a href="#cb24-411" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">&quot;black&quot;</span></span>
-<span id="cb24-412"><a href="#cb24-412" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb24-413"><a href="#cb24-413" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_title</span>(<span class="st">&quot;Rice, Kharif: Proportion of farms insured in the sampled district&quot;</span>)</span>
-<span id="cb24-414"><a href="#cb24-414" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-415"><a href="#cb24-415" aria-hidden="true" tabindex="-1"></a>insurance_sh_map_paddy</span>
-<span id="cb24-416"><a href="#cb24-416" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-417"><a href="#cb24-417" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-418"><a href="#cb24-418" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-419"><a href="#cb24-419" aria-hidden="true" tabindex="-1"></a><span class="co"># Wheat</span></span>
-<span id="cb24-420"><a href="#cb24-420" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_wheat_summaries_sf<span class="ot">=</span><span class="fu">merge</span>(India_Districts_sf,NSS_crop_incomes_shocks_wheat_summaries,<span class="at">by=</span><span class="st">&quot;District_name&quot;</span>)</span>
-<span id="cb24-421"><a href="#cb24-421" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
-<span id="cb24-422"><a href="#cb24-422" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-423"><a href="#cb24-423" aria-hidden="true" tabindex="-1"></a>insurance_sh_map_wheat <span class="ot">&lt;-</span> <span class="fu">tm_shape</span>(NSS_crop_incomes_shocks_wheat_summaries_sf) <span class="sc">+</span></span>
-<span id="cb24-424"><a href="#cb24-424" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">&quot;insurance_dummy&quot;</span>,,</span>
-<span id="cb24-425"><a href="#cb24-425" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">&quot;Crop insured(share)&quot;</span>)) <span class="sc">+</span></span>
-<span id="cb24-426"><a href="#cb24-426" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(India_states_sf) <span class="sc">+</span></span>
-<span id="cb24-427"><a href="#cb24-427" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_check_fix</span>()<span class="sc">+</span></span>
-<span id="cb24-428"><a href="#cb24-428" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_borders</span>(</span>
-<span id="cb24-429"><a href="#cb24-429" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">&quot;black&quot;</span>,       <span class="co"># Thick black borders for states</span></span>
-<span id="cb24-430"><a href="#cb24-430" aria-hidden="true" tabindex="-1"></a>    <span class="at">lwd =</span> <span class="fl">1.5</span></span>
-<span id="cb24-431"><a href="#cb24-431" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb24-432"><a href="#cb24-432" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_text</span>(</span>
-<span id="cb24-433"><a href="#cb24-433" aria-hidden="true" tabindex="-1"></a>    <span class="at">text =</span> <span class="st">&quot;NAME_1&quot;</span>, <span class="co"># Replace with your actual state column name</span></span>
-<span id="cb24-434"><a href="#cb24-434" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">0.4</span>,          <span class="co"># Small font size (scale between 0.4 and 0.7)</span></span>
-<span id="cb24-435"><a href="#cb24-435" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">&quot;black&quot;</span></span>
-<span id="cb24-436"><a href="#cb24-436" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb24-437"><a href="#cb24-437" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_title</span>(<span class="st">&quot;Wheat, Rabi: Proportion of farms insured in the sampled district&quot;</span>)</span>
-<span id="cb24-438"><a href="#cb24-438" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-439"><a href="#cb24-439" aria-hidden="true" tabindex="-1"></a>insurance_sh_map_wheat</span>
-<span id="cb24-440"><a href="#cb24-440" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-441"><a href="#cb24-441" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-442"><a href="#cb24-442" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-443"><a href="#cb24-443" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-444"><a href="#cb24-444" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-445"><a href="#cb24-445" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> &quot;Farm and Farmer Characterization for Crop Insurance&quot;</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> </span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="co">    html:</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="co">      code-fold: true</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="co">      code-tools: true</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="an">fig-dpi:</span><span class="co"> 300</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="an">fig-align:</span><span class="co"> center</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="an">self-contained:</span><span class="co"> true</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="an">editor:</span><span class="co"> visual</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a><span class="an">toc:</span><span class="co"> true</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a><span class="an">toc-location:</span><span class="co"> left</span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a><span class="an">number-sections:</span><span class="co"> true</span></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span><span class="co"> </span></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a><span class="co">  message: false</span></span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: true</span></span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a><span class="fu"># Introduction</span></span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a><span class="fu"># NSS: 2018/19</span></span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rio)</span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a>NSS_Shocks_State_ID<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/NSS_Shocks_State_ID.csv&quot;</span>)</span>
+<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/Kharif_Rabi_Rev_Exp_Area_HHsize_Cleaned.csv&quot;</span>)</span>
+<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-35"><a href="#cb25-35" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks<span class="ot">=</span><span class="fu">merge</span>(NSS_Shocks_State_ID,NSS_crop_incomes,<span class="at">by=</span><span class="fu">c</span>(<span class="st">&quot;HHID&quot;</span>,<span class="st">&quot;State&quot;</span>,<span class="st">&quot;District&quot;</span>))</span>
+<span id="cb25-36"><a href="#cb25-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-37"><a href="#cb25-37" aria-hidden="true" tabindex="-1"></a><span class="co"># District level ../data for paddy, maize and wheat</span></span>
+<span id="cb25-38"><a href="#cb25-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-39"><a href="#cb25-39" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_kh<span class="ot">=</span>NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix</span>
+<span id="cb25-40"><a href="#cb25-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-41"><a href="#cb25-41" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb25-42"><a href="#cb25-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-43"><a href="#cb25-43" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks <span class="ot">&lt;-</span> NSS_crop_incomes_shocks <span class="sc">%&gt;%</span></span>
+<span id="cb25-44"><a href="#cb25-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate_wider_delim</span>(crop_mix_crop_kh, <span class="at">delim =</span> <span class="st">&quot;_&quot;</span>, <span class="at">names_sep =</span> <span class="st">&quot;&quot;</span>,<span class="at">too_few =</span> <span class="st">&quot;align_start&quot;</span>)</span>
+<span id="cb25-45"><a href="#cb25-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-46"><a href="#cb25-46" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_kh1))</span>
+<span id="cb25-47"><a href="#cb25-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-48"><a href="#cb25-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-49"><a href="#cb25-49" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy<span class="ot">=</span><span class="fu">subset</span>(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_kh1<span class="sc">==</span><span class="st">&quot;paddy&quot;</span>)</span>
+<span id="cb25-50"><a href="#cb25-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-51"><a href="#cb25-51" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb25-52"><a href="#cb25-52" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy<span class="ot">=</span><span class="fu">data.table</span>(NSS_crop_incomes_shocks_paddy)</span>
+<span id="cb25-53"><a href="#cb25-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-54"><a href="#cb25-54" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy_summaries<span class="ot">=</span>NSS_crop_incomes_shocks_paddy[,.(</span>
+<span id="cb25-55"><a href="#cb25-55" aria-hidden="true" tabindex="-1"></a>  <span class="at">insurance_dummy=</span>base<span class="sc">::</span><span class="fu">mean</span>(insurance_dummy, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-56"><a href="#cb25-56" aria-hidden="true" tabindex="-1"></a>  <span class="at">crop_loss=</span>base<span class="sc">::</span><span class="fu">mean</span>(crop_loss, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-57"><a href="#cb25-57" aria-hidden="true" tabindex="-1"></a>  <span class="at">Hhsize=</span>base<span class="sc">::</span><span class="fu">mean</span>(Hhsize, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-58"><a href="#cb25-58" aria-hidden="true" tabindex="-1"></a>  <span class="at">share_sold=</span>base<span class="sc">::</span><span class="fu">mean</span>(share_sold, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-59"><a href="#cb25-59" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_acres_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_acres_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-60"><a href="#cb25-60" aria-hidden="true" tabindex="-1"></a>  <span class="at">mixed_kharif=</span>base<span class="sc">::</span><span class="fu">mean</span>(mixed_kharif, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-61"><a href="#cb25-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">imputed_plus_actual_expenses=</span>base<span class="sc">::</span><span class="fu">mean</span>(imputed_plus_actual_expenses, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-62"><a href="#cb25-62" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-63"><a href="#cb25-63" aria-hidden="true" tabindex="-1"></a>  <span class="at">BCR_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(BCR_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-64"><a href="#cb25-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">Profits_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(Profits_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-65"><a href="#cb25-65" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_ha_kharif_plus_rabi=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_ha_kharif_plus_rabi, <span class="at">na.rm=</span><span class="cn">TRUE</span>),  </span>
+<span id="cb25-66"><a href="#cb25-66" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum_Rabi_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum_Rabi_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-67"><a href="#cb25-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">Total_profits_computed_basis_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Total_profits_computed_basis_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-68"><a href="#cb25-68" aria-hidden="true" tabindex="-1"></a>  <span class="at">State_name=</span><span class="fu">first</span>(State_name)</span>
+<span id="cb25-69"><a href="#cb25-69" aria-hidden="true" tabindex="-1"></a>), by <span class="ot">=</span><span class="fu">c</span>(<span class="st">&quot;District_name&quot;</span>)]</span>
+<span id="cb25-70"><a href="#cb25-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-71"><a href="#cb25-71" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reactable)</span>
+<span id="cb25-72"><a href="#cb25-72" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmltools)</span>
+<span id="cb25-73"><a href="#cb25-73" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fontawesome)</span>
+<span id="cb25-74"><a href="#cb25-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-75"><a href="#cb25-75" aria-hidden="true" tabindex="-1"></a>htmltools<span class="sc">::</span><span class="fu">browsable</span>(</span>
+<span id="cb25-76"><a href="#cb25-76" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
+<span id="cb25-77"><a href="#cb25-77" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
+<span id="cb25-78"><a href="#cb25-78" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
+<span id="cb25-79"><a href="#cb25-79" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_paddy_summaries&#39;, &#39;NSS_crop_incomes_shocks_paddy_summaries.csv&#39;)&quot;</span></span>
+<span id="cb25-80"><a href="#cb25-80" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb25-81"><a href="#cb25-81" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-82"><a href="#cb25-82" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
+<span id="cb25-83"><a href="#cb25-83" aria-hidden="true" tabindex="-1"></a>      NSS_crop_incomes_shocks_paddy_summaries,</span>
+<span id="cb25-84"><a href="#cb25-84" aria-hidden="true" tabindex="-1"></a>      <span class="at">searchable =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb25-85"><a href="#cb25-85" aria-hidden="true" tabindex="-1"></a>      <span class="at">defaultPageSize =</span> <span class="dv">38</span>,</span>
+<span id="cb25-86"><a href="#cb25-86" aria-hidden="true" tabindex="-1"></a>      <span class="at">elementId =</span> <span class="st">&quot;NSS_crop_incomes_shocks_paddy_summaries&quot;</span></span>
+<span id="cb25-87"><a href="#cb25-87" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb25-88"><a href="#cb25-88" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb25-89"><a href="#cb25-89" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-90"><a href="#cb25-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-91"><a href="#cb25-91" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(NSS_crop_incomes_shocks_paddy_summaries,<span class="st">&quot;NSS_crop_incomes_shocks_paddy_summaries.csv&quot;</span>)</span>
+<span id="cb25-92"><a href="#cb25-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-93"><a href="#cb25-93" aria-hidden="true" tabindex="-1"></a><span class="co"># Maize</span></span>
+<span id="cb25-94"><a href="#cb25-94" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_maize<span class="ot">=</span><span class="fu">subset</span>(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_kh1<span class="sc">==</span><span class="st">&quot;maize&quot;</span>)</span>
+<span id="cb25-95"><a href="#cb25-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-96"><a href="#cb25-96" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb25-97"><a href="#cb25-97" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_maize<span class="ot">=</span><span class="fu">data.table</span>(NSS_crop_incomes_shocks_maize)</span>
+<span id="cb25-98"><a href="#cb25-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-99"><a href="#cb25-99" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_maize_summaries<span class="ot">=</span>NSS_crop_incomes_shocks_maize[,.(</span>
+<span id="cb25-100"><a href="#cb25-100" aria-hidden="true" tabindex="-1"></a>  <span class="at">insurance_dummy=</span>base<span class="sc">::</span><span class="fu">mean</span>(insurance_dummy, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-101"><a href="#cb25-101" aria-hidden="true" tabindex="-1"></a>  <span class="at">crop_loss=</span>base<span class="sc">::</span><span class="fu">mean</span>(crop_loss, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-102"><a href="#cb25-102" aria-hidden="true" tabindex="-1"></a>  <span class="at">Hhsize=</span>base<span class="sc">::</span><span class="fu">mean</span>(Hhsize, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-103"><a href="#cb25-103" aria-hidden="true" tabindex="-1"></a>  <span class="at">share_sold=</span>base<span class="sc">::</span><span class="fu">mean</span>(share_sold, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-104"><a href="#cb25-104" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_acres_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_acres_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-105"><a href="#cb25-105" aria-hidden="true" tabindex="-1"></a>  <span class="at">mixed_kharif=</span>base<span class="sc">::</span><span class="fu">mean</span>(mixed_kharif, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-106"><a href="#cb25-106" aria-hidden="true" tabindex="-1"></a>  <span class="at">imputed_plus_actual_expenses=</span>base<span class="sc">::</span><span class="fu">mean</span>(imputed_plus_actual_expenses, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-107"><a href="#cb25-107" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-108"><a href="#cb25-108" aria-hidden="true" tabindex="-1"></a>  <span class="at">BCR_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(BCR_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-109"><a href="#cb25-109" aria-hidden="true" tabindex="-1"></a>  <span class="at">Profits_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(Profits_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-110"><a href="#cb25-110" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_ha_kharif_plus_rabi=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_ha_kharif_plus_rabi, <span class="at">na.rm=</span><span class="cn">TRUE</span>),  </span>
+<span id="cb25-111"><a href="#cb25-111" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum_Rabi_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum_Rabi_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-112"><a href="#cb25-112" aria-hidden="true" tabindex="-1"></a>  <span class="at">Total_profits_computed_basis_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Total_profits_computed_basis_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-113"><a href="#cb25-113" aria-hidden="true" tabindex="-1"></a>  <span class="at">State_name=</span><span class="fu">first</span>(State_name)</span>
+<span id="cb25-114"><a href="#cb25-114" aria-hidden="true" tabindex="-1"></a>), by <span class="ot">=</span><span class="fu">c</span>(<span class="st">&quot;District_name&quot;</span>)]</span>
+<span id="cb25-115"><a href="#cb25-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-116"><a href="#cb25-116" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reactable)</span>
+<span id="cb25-117"><a href="#cb25-117" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmltools)</span>
+<span id="cb25-118"><a href="#cb25-118" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fontawesome)</span>
+<span id="cb25-119"><a href="#cb25-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-120"><a href="#cb25-120" aria-hidden="true" tabindex="-1"></a>htmltools<span class="sc">::</span><span class="fu">browsable</span>(</span>
+<span id="cb25-121"><a href="#cb25-121" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
+<span id="cb25-122"><a href="#cb25-122" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
+<span id="cb25-123"><a href="#cb25-123" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
+<span id="cb25-124"><a href="#cb25-124" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_maize_summaries&#39;, &#39;NSS_crop_incomes_shocks_maize_summaries.csv&#39;)&quot;</span></span>
+<span id="cb25-125"><a href="#cb25-125" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb25-126"><a href="#cb25-126" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-127"><a href="#cb25-127" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
+<span id="cb25-128"><a href="#cb25-128" aria-hidden="true" tabindex="-1"></a>      NSS_crop_incomes_shocks_maize_summaries,</span>
+<span id="cb25-129"><a href="#cb25-129" aria-hidden="true" tabindex="-1"></a>      <span class="at">searchable =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb25-130"><a href="#cb25-130" aria-hidden="true" tabindex="-1"></a>      <span class="at">defaultPageSize =</span> <span class="dv">38</span>,</span>
+<span id="cb25-131"><a href="#cb25-131" aria-hidden="true" tabindex="-1"></a>      <span class="at">elementId =</span> <span class="st">&quot;NSS_crop_incomes_shocks_maize_summaries&quot;</span></span>
+<span id="cb25-132"><a href="#cb25-132" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb25-133"><a href="#cb25-133" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb25-134"><a href="#cb25-134" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-135"><a href="#cb25-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-136"><a href="#cb25-136" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(NSS_crop_incomes_shocks_maize_summaries,<span class="st">&quot;NSS_crop_incomes_shocks_maize_summaries.csv&quot;</span>)</span>
+<span id="cb25-137"><a href="#cb25-137" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-138"><a href="#cb25-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-139"><a href="#cb25-139" aria-hidden="true" tabindex="-1"></a><span class="fu">## Rabi</span></span>
+<span id="cb25-140"><a href="#cb25-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-143"><a href="#cb25-143" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-144"><a href="#cb25-144" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_rab<span class="ot">=</span>NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_Rabi</span>
+<span id="cb25-145"><a href="#cb25-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-146"><a href="#cb25-146" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb25-147"><a href="#cb25-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-148"><a href="#cb25-148" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks <span class="ot">&lt;-</span> NSS_crop_incomes_shocks <span class="sc">%&gt;%</span></span>
+<span id="cb25-149"><a href="#cb25-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate_wider_delim</span>(crop_mix_crop_rab, <span class="at">delim =</span> <span class="st">&quot;_&quot;</span>, <span class="at">names_sep =</span> <span class="st">&quot;&quot;</span>,<span class="at">too_few =</span> <span class="st">&quot;align_start&quot;</span>)</span>
+<span id="cb25-150"><a href="#cb25-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-151"><a href="#cb25-151" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_rab1))</span>
+<span id="cb25-152"><a href="#cb25-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-153"><a href="#cb25-153" aria-hidden="true" tabindex="-1"></a><span class="co"># Wheat</span></span>
+<span id="cb25-154"><a href="#cb25-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-155"><a href="#cb25-155" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_wheat<span class="ot">=</span><span class="fu">subset</span>(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_rab1<span class="sc">==</span><span class="st">&quot;wheat&quot;</span>)</span>
+<span id="cb25-156"><a href="#cb25-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-157"><a href="#cb25-157" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb25-158"><a href="#cb25-158" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_wheat<span class="ot">=</span><span class="fu">data.table</span>(NSS_crop_incomes_shocks_wheat)</span>
+<span id="cb25-159"><a href="#cb25-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-160"><a href="#cb25-160" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_wheat_summaries<span class="ot">=</span>NSS_crop_incomes_shocks_wheat[,.(</span>
+<span id="cb25-161"><a href="#cb25-161" aria-hidden="true" tabindex="-1"></a>  <span class="at">insurance_dummy=</span>base<span class="sc">::</span><span class="fu">mean</span>(insurance_dummy, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-162"><a href="#cb25-162" aria-hidden="true" tabindex="-1"></a>  <span class="at">crop_loss=</span>base<span class="sc">::</span><span class="fu">mean</span>(crop_loss, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-163"><a href="#cb25-163" aria-hidden="true" tabindex="-1"></a>  <span class="at">Hhsize=</span>base<span class="sc">::</span><span class="fu">mean</span>(Hhsize, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-164"><a href="#cb25-164" aria-hidden="true" tabindex="-1"></a>  <span class="at">share_sold=</span>base<span class="sc">::</span><span class="fu">mean</span>(share_sold, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-165"><a href="#cb25-165" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_acres_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_acres_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-166"><a href="#cb25-166" aria-hidden="true" tabindex="-1"></a>  <span class="at">mixed_kharif=</span>base<span class="sc">::</span><span class="fu">mean</span>(mixed_kharif, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-167"><a href="#cb25-167" aria-hidden="true" tabindex="-1"></a>  <span class="at">imputed_plus_actual_expenses=</span>base<span class="sc">::</span><span class="fu">mean</span>(imputed_plus_actual_expenses, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-168"><a href="#cb25-168" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-169"><a href="#cb25-169" aria-hidden="true" tabindex="-1"></a>  <span class="at">BCR_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(BCR_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-170"><a href="#cb25-170" aria-hidden="true" tabindex="-1"></a>  <span class="at">Profits_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(Profits_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-171"><a href="#cb25-171" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_ha_kharif_plus_rabi=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_ha_kharif_plus_rabi, <span class="at">na.rm=</span><span class="cn">TRUE</span>),  </span>
+<span id="cb25-172"><a href="#cb25-172" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum_Rabi_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum_Rabi_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-173"><a href="#cb25-173" aria-hidden="true" tabindex="-1"></a>  <span class="at">Total_profits_computed_basis_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Total_profits_computed_basis_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-174"><a href="#cb25-174" aria-hidden="true" tabindex="-1"></a>  <span class="at">State_name=</span><span class="fu">first</span>(State_name)</span>
+<span id="cb25-175"><a href="#cb25-175" aria-hidden="true" tabindex="-1"></a>), by <span class="ot">=</span><span class="fu">c</span>(<span class="st">&quot;District_name&quot;</span>)]</span>
+<span id="cb25-176"><a href="#cb25-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-177"><a href="#cb25-177" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reactable)</span>
+<span id="cb25-178"><a href="#cb25-178" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmltools)</span>
+<span id="cb25-179"><a href="#cb25-179" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fontawesome)</span>
+<span id="cb25-180"><a href="#cb25-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-181"><a href="#cb25-181" aria-hidden="true" tabindex="-1"></a>htmltools<span class="sc">::</span><span class="fu">browsable</span>(</span>
+<span id="cb25-182"><a href="#cb25-182" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
+<span id="cb25-183"><a href="#cb25-183" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
+<span id="cb25-184"><a href="#cb25-184" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
+<span id="cb25-185"><a href="#cb25-185" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_wheat_summaries&#39;, &#39;NSS_crop_incomes_shocks_wheat_summaries.csv&#39;)&quot;</span></span>
+<span id="cb25-186"><a href="#cb25-186" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb25-187"><a href="#cb25-187" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-188"><a href="#cb25-188" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
+<span id="cb25-189"><a href="#cb25-189" aria-hidden="true" tabindex="-1"></a>      NSS_crop_incomes_shocks_wheat_summaries,</span>
+<span id="cb25-190"><a href="#cb25-190" aria-hidden="true" tabindex="-1"></a>      <span class="at">searchable =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb25-191"><a href="#cb25-191" aria-hidden="true" tabindex="-1"></a>      <span class="at">defaultPageSize =</span> <span class="dv">38</span>,</span>
+<span id="cb25-192"><a href="#cb25-192" aria-hidden="true" tabindex="-1"></a>      <span class="at">elementId =</span> <span class="st">&quot;NSS_crop_incomes_shocks_wheat_summaries&quot;</span></span>
+<span id="cb25-193"><a href="#cb25-193" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb25-194"><a href="#cb25-194" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb25-195"><a href="#cb25-195" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-196"><a href="#cb25-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-197"><a href="#cb25-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-198"><a href="#cb25-198" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(NSS_crop_incomes_shocks_wheat_summaries,<span class="st">&quot;NSS_crop_incomes_shocks_wheat_summaries_rab.csv&quot;</span>)</span>
+<span id="cb25-199"><a href="#cb25-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-200"><a href="#cb25-200" aria-hidden="true" tabindex="-1"></a><span class="co"># Maize</span></span>
+<span id="cb25-201"><a href="#cb25-201" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_maize_rab<span class="ot">=</span><span class="fu">subset</span>(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_rab1<span class="sc">==</span><span class="st">&quot;maize&quot;</span>)</span>
+<span id="cb25-202"><a href="#cb25-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-203"><a href="#cb25-203" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb25-204"><a href="#cb25-204" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_maize_rab<span class="ot">=</span><span class="fu">data.table</span>(NSS_crop_incomes_shocks_maize_rab)</span>
+<span id="cb25-205"><a href="#cb25-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-206"><a href="#cb25-206" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_maize_summaries_rab<span class="ot">=</span>NSS_crop_incomes_shocks_maize_rab[,.(</span>
+<span id="cb25-207"><a href="#cb25-207" aria-hidden="true" tabindex="-1"></a>  <span class="at">insurance_dummy=</span>base<span class="sc">::</span><span class="fu">mean</span>(insurance_dummy, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-208"><a href="#cb25-208" aria-hidden="true" tabindex="-1"></a>  <span class="at">crop_loss=</span>base<span class="sc">::</span><span class="fu">mean</span>(crop_loss, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-209"><a href="#cb25-209" aria-hidden="true" tabindex="-1"></a>  <span class="at">Hhsize=</span>base<span class="sc">::</span><span class="fu">mean</span>(Hhsize, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-210"><a href="#cb25-210" aria-hidden="true" tabindex="-1"></a>  <span class="at">share_sold=</span>base<span class="sc">::</span><span class="fu">mean</span>(share_sold, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-211"><a href="#cb25-211" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_acres_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_acres_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-212"><a href="#cb25-212" aria-hidden="true" tabindex="-1"></a>  <span class="at">mixed_kharif=</span>base<span class="sc">::</span><span class="fu">mean</span>(mixed_kharif, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-213"><a href="#cb25-213" aria-hidden="true" tabindex="-1"></a>  <span class="at">imputed_plus_actual_expenses=</span>base<span class="sc">::</span><span class="fu">mean</span>(imputed_plus_actual_expenses, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-214"><a href="#cb25-214" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-215"><a href="#cb25-215" aria-hidden="true" tabindex="-1"></a>  <span class="at">BCR_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(BCR_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-216"><a href="#cb25-216" aria-hidden="true" tabindex="-1"></a>  <span class="at">Profits_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(Profits_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-217"><a href="#cb25-217" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_ha_kharif_plus_rabi=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_ha_kharif_plus_rabi, <span class="at">na.rm=</span><span class="cn">TRUE</span>),  </span>
+<span id="cb25-218"><a href="#cb25-218" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum_Rabi_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum_Rabi_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-219"><a href="#cb25-219" aria-hidden="true" tabindex="-1"></a>  <span class="at">Total_profits_computed_basis_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Total_profits_computed_basis_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-220"><a href="#cb25-220" aria-hidden="true" tabindex="-1"></a>  <span class="at">State_name=</span><span class="fu">first</span>(State_name)</span>
+<span id="cb25-221"><a href="#cb25-221" aria-hidden="true" tabindex="-1"></a>), by <span class="ot">=</span><span class="fu">c</span>(<span class="st">&quot;District_name&quot;</span>)]</span>
+<span id="cb25-222"><a href="#cb25-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-223"><a href="#cb25-223" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reactable)</span>
+<span id="cb25-224"><a href="#cb25-224" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmltools)</span>
+<span id="cb25-225"><a href="#cb25-225" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fontawesome)</span>
+<span id="cb25-226"><a href="#cb25-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-227"><a href="#cb25-227" aria-hidden="true" tabindex="-1"></a>htmltools<span class="sc">::</span><span class="fu">browsable</span>(</span>
+<span id="cb25-228"><a href="#cb25-228" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
+<span id="cb25-229"><a href="#cb25-229" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
+<span id="cb25-230"><a href="#cb25-230" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
+<span id="cb25-231"><a href="#cb25-231" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_maize_summaries_rab&#39;, &#39;NSS_crop_incomes_shocks_maize_summaries_rab.csv&#39;)&quot;</span></span>
+<span id="cb25-232"><a href="#cb25-232" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb25-233"><a href="#cb25-233" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-234"><a href="#cb25-234" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
+<span id="cb25-235"><a href="#cb25-235" aria-hidden="true" tabindex="-1"></a>      NSS_crop_incomes_shocks_maize_summaries_rab,</span>
+<span id="cb25-236"><a href="#cb25-236" aria-hidden="true" tabindex="-1"></a>      <span class="at">searchable =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb25-237"><a href="#cb25-237" aria-hidden="true" tabindex="-1"></a>      <span class="at">defaultPageSize =</span> <span class="dv">38</span>,</span>
+<span id="cb25-238"><a href="#cb25-238" aria-hidden="true" tabindex="-1"></a>      <span class="at">elementId =</span> <span class="st">&quot;NSS_crop_incomes_shocks_maize_summaries_rab&quot;</span></span>
+<span id="cb25-239"><a href="#cb25-239" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb25-240"><a href="#cb25-240" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb25-241"><a href="#cb25-241" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-242"><a href="#cb25-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-243"><a href="#cb25-243" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(NSS_crop_incomes_shocks_maize_summaries_rab,<span class="st">&quot;NSS_crop_incomes_shocks_maize_summaries_rab.csv&quot;</span>)</span>
+<span id="cb25-244"><a href="#cb25-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-245"><a href="#cb25-245" aria-hidden="true" tabindex="-1"></a><span class="co"># Paddy</span></span>
+<span id="cb25-246"><a href="#cb25-246" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy_rab<span class="ot">=</span><span class="fu">subset</span>(NSS_crop_incomes_shocks,NSS_crop_incomes_shocks<span class="sc">$</span>crop_mix_crop_rab1<span class="sc">==</span><span class="st">&quot;paddy&quot;</span>)</span>
+<span id="cb25-247"><a href="#cb25-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-248"><a href="#cb25-248" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb25-249"><a href="#cb25-249" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy_rab<span class="ot">=</span><span class="fu">data.table</span>(NSS_crop_incomes_shocks_paddy_rab)</span>
+<span id="cb25-250"><a href="#cb25-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-251"><a href="#cb25-251" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy_summaries_rab<span class="ot">=</span>NSS_crop_incomes_shocks_paddy_rab[,.(</span>
+<span id="cb25-252"><a href="#cb25-252" aria-hidden="true" tabindex="-1"></a>  <span class="at">insurance_dummy=</span>base<span class="sc">::</span><span class="fu">mean</span>(insurance_dummy, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-253"><a href="#cb25-253" aria-hidden="true" tabindex="-1"></a>  <span class="at">crop_loss=</span>base<span class="sc">::</span><span class="fu">mean</span>(crop_loss, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-254"><a href="#cb25-254" aria-hidden="true" tabindex="-1"></a>  <span class="at">Hhsize=</span>base<span class="sc">::</span><span class="fu">mean</span>(Hhsize, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-255"><a href="#cb25-255" aria-hidden="true" tabindex="-1"></a>  <span class="at">share_sold=</span>base<span class="sc">::</span><span class="fu">mean</span>(share_sold, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-256"><a href="#cb25-256" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_acres_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_acres_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-257"><a href="#cb25-257" aria-hidden="true" tabindex="-1"></a>  <span class="at">mixed_kharif=</span>base<span class="sc">::</span><span class="fu">mean</span>(mixed_kharif, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-258"><a href="#cb25-258" aria-hidden="true" tabindex="-1"></a>  <span class="at">imputed_plus_actual_expenses=</span>base<span class="sc">::</span><span class="fu">mean</span>(imputed_plus_actual_expenses, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-259"><a href="#cb25-259" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-260"><a href="#cb25-260" aria-hidden="true" tabindex="-1"></a>  <span class="at">BCR_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(BCR_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-261"><a href="#cb25-261" aria-hidden="true" tabindex="-1"></a>  <span class="at">Profits_computed_basis=</span>base<span class="sc">::</span><span class="fu">mean</span>(Profits_computed_basis, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-262"><a href="#cb25-262" aria-hidden="true" tabindex="-1"></a>  <span class="at">total_cropped_ha_kharif_plus_rabi=</span>base<span class="sc">::</span><span class="fu">mean</span>(total_cropped_ha_kharif_plus_rabi, <span class="at">na.rm=</span><span class="cn">TRUE</span>),  </span>
+<span id="cb25-263"><a href="#cb25-263" aria-hidden="true" tabindex="-1"></a>  <span class="at">Computed_sale_value_sum_Rabi_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Computed_sale_value_sum_Rabi_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-264"><a href="#cb25-264" aria-hidden="true" tabindex="-1"></a>  <span class="at">Total_profits_computed_basis_perha=</span>base<span class="sc">::</span><span class="fu">mean</span>(Total_profits_computed_basis_perha, <span class="at">na.rm=</span><span class="cn">TRUE</span>),</span>
+<span id="cb25-265"><a href="#cb25-265" aria-hidden="true" tabindex="-1"></a>  <span class="at">State_name=</span><span class="fu">first</span>(State_name)</span>
+<span id="cb25-266"><a href="#cb25-266" aria-hidden="true" tabindex="-1"></a>), by <span class="ot">=</span><span class="fu">c</span>(<span class="st">&quot;District_name&quot;</span>)]</span>
+<span id="cb25-267"><a href="#cb25-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-268"><a href="#cb25-268" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reactable)</span>
+<span id="cb25-269"><a href="#cb25-269" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(htmltools)</span>
+<span id="cb25-270"><a href="#cb25-270" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fontawesome)</span>
+<span id="cb25-271"><a href="#cb25-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-272"><a href="#cb25-272" aria-hidden="true" tabindex="-1"></a>htmltools<span class="sc">::</span><span class="fu">browsable</span>(</span>
+<span id="cb25-273"><a href="#cb25-273" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tagList</span>(</span>
+<span id="cb25-274"><a href="#cb25-274" aria-hidden="true" tabindex="-1"></a>    tags<span class="sc">$</span><span class="fu">button</span>(</span>
+<span id="cb25-275"><a href="#cb25-275" aria-hidden="true" tabindex="-1"></a>      <span class="fu">tagList</span>(fontawesome<span class="sc">::</span><span class="fu">fa</span>(<span class="st">&quot;download&quot;</span>), <span class="st">&quot;Download as CSV&quot;</span>),</span>
+<span id="cb25-276"><a href="#cb25-276" aria-hidden="true" tabindex="-1"></a>      <span class="at">onclick =</span> <span class="st">&quot;Reactable.download../dataCSV(&#39;NSS_crop_incomes_shocks_paddy_summaries_rab&#39;, &#39;NSS_crop_incomes_shocks_paddy_summaries.csv&#39;)&quot;</span></span>
+<span id="cb25-277"><a href="#cb25-277" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb25-278"><a href="#cb25-278" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb25-279"><a href="#cb25-279" aria-hidden="true" tabindex="-1"></a>    <span class="fu">reactable</span>(</span>
+<span id="cb25-280"><a href="#cb25-280" aria-hidden="true" tabindex="-1"></a>      NSS_crop_incomes_shocks_paddy_summaries_rab,</span>
+<span id="cb25-281"><a href="#cb25-281" aria-hidden="true" tabindex="-1"></a>      <span class="at">searchable =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb25-282"><a href="#cb25-282" aria-hidden="true" tabindex="-1"></a>      <span class="at">defaultPageSize =</span> <span class="dv">38</span>,</span>
+<span id="cb25-283"><a href="#cb25-283" aria-hidden="true" tabindex="-1"></a>      <span class="at">elementId =</span> <span class="st">&quot;NSS_crop_incomes_shocks_paddy_summaries_rab&quot;</span></span>
+<span id="cb25-284"><a href="#cb25-284" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb25-285"><a href="#cb25-285" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb25-286"><a href="#cb25-286" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-287"><a href="#cb25-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-288"><a href="#cb25-288" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(NSS_crop_incomes_shocks_paddy_summaries_rab,<span class="st">&quot;NSS_crop_incomes_shocks_paddy_summaries_rab.csv&quot;</span>)</span>
+<span id="cb25-289"><a href="#cb25-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-290"><a href="#cb25-290" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-291"><a href="#cb25-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-292"><a href="#cb25-292" aria-hidden="true" tabindex="-1"></a><span class="fu"># Input level analysis</span></span>
+<span id="cb25-293"><a href="#cb25-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-296"><a href="#cb25-296" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-297"><a href="#cb25-297" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rio)</span>
+<span id="cb25-298"><a href="#cb25-298" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-299"><a href="#cb25-299" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-300"><a href="#cb25-300" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/NSS_Kharif_input_level_rev.csv&quot;</span>)</span>
+<span id="cb25-301"><a href="#cb25-301" aria-hidden="true" tabindex="-1"></a>Rabi_Kharif_input_level_rev<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/NSS_Kharif_input_level_rev.csv&quot;</span>)</span>
+<span id="cb25-302"><a href="#cb25-302" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-303"><a href="#cb25-303" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_demographics2019_small<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/NSS_Kharif_demographics2019_small.csv&quot;</span>)</span>
+<span id="cb25-304"><a href="#cb25-304" aria-hidden="true" tabindex="-1"></a>NSS_Rabi_demographics2019_small<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/NSS_Rabi_demographics2019_small.csv&quot;</span>)</span>
+<span id="cb25-305"><a href="#cb25-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-306"><a href="#cb25-306" aria-hidden="true" tabindex="-1"></a>dist_list_72<span class="ot">=</span><span class="fu">import</span>(<span class="st">&quot;../data/raw/dist_list_72.csv&quot;</span>)</span>
+<span id="cb25-307"><a href="#cb25-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-308"><a href="#cb25-308" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_demographics2019_small<span class="ot">=</span><span class="fu">merge</span>(NSS_Kharif_demographics2019_small,dist_list_72, <span class="at">by=</span><span class="fu">c</span>(<span class="st">&quot;State&quot;</span>,<span class="st">&quot;District&quot;</span>))</span>
+<span id="cb25-309"><a href="#cb25-309" aria-hidden="true" tabindex="-1"></a>NSS_Rabi_demographics2019_small<span class="ot">=</span><span class="fu">merge</span>(NSS_Rabi_demographics2019_small,dist_list_72, <span class="at">by=</span><span class="fu">c</span>(<span class="st">&quot;State&quot;</span>,<span class="st">&quot;District&quot;</span>))</span>
+<span id="cb25-310"><a href="#cb25-310" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-311"><a href="#cb25-311" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb25-312"><a href="#cb25-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-313"><a href="#cb25-313" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins<span class="ot">=</span><span class="fu">subset</span>(NSS_Kharif_input_level_rev,NSS_Kharif_input_level_rev<span class="sc">$</span>b7q1_input_name.x<span class="sc">==</span><span class="st">&quot;crop_insurance&quot;</span>)</span>
+<span id="cb25-314"><a href="#cb25-314" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-315"><a href="#cb25-315" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins<span class="ot">=</span><span class="fu">merge</span>(NSS_Kharif_input_level_rev_ins,NSS_Kharif_demographics2019_small,<span class="at">by=</span><span class="st">&quot;HHID&quot;</span>)</span>
+<span id="cb25-316"><a href="#cb25-316" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-317"><a href="#cb25-317" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins<span class="sc">$</span>crop_mix_crop<span class="ot">=</span>NSS_Kharif_input_level_rev_ins<span class="sc">$</span>crop_mix</span>
+<span id="cb25-318"><a href="#cb25-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-319"><a href="#cb25-319" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb25-320"><a href="#cb25-320" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-321"><a href="#cb25-321" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins <span class="ot">&lt;-</span> NSS_Kharif_input_level_rev_ins <span class="sc">%&gt;%</span></span>
+<span id="cb25-322"><a href="#cb25-322" aria-hidden="true" tabindex="-1"></a>  <span class="fu">separate_wider_delim</span>(crop_mix_crop, <span class="at">delim =</span> <span class="st">&quot;_&quot;</span>, <span class="at">names_sep =</span> <span class="st">&quot;&quot;</span>,<span class="at">too_few =</span> <span class="st">&quot;align_start&quot;</span>)</span>
+<span id="cb25-323"><a href="#cb25-323" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-324"><a href="#cb25-324" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins_paddy<span class="ot">=</span><span class="fu">subset</span>(NSS_Kharif_input_level_rev_ins,NSS_Kharif_input_level_rev_ins<span class="sc">$</span>crop_mix_crop1<span class="sc">==</span><span class="st">&quot;paddy&quot;</span>)</span>
+<span id="cb25-325"><a href="#cb25-325" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-326"><a href="#cb25-326" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins_selected<span class="ot">=</span><span class="fu">subset</span>(NSS_Kharif_input_level_rev_ins,NSS_Kharif_input_level_rev_ins<span class="sc">$</span>crop_mix_crop1<span class="sc">%in%</span><span class="fu">c</span>(<span class="st">&quot;paddy&quot;</span>,<span class="st">&quot;maize&quot;</span>,<span class="st">&quot;bajra&quot;</span>,<span class="st">&quot;groundnut&quot;</span>,<span class="st">&quot;cotton&quot;</span>,<span class="st">&quot;soyabean&quot;</span>))</span>
+<span id="cb25-327"><a href="#cb25-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-328"><a href="#cb25-328" aria-hidden="true" tabindex="-1"></a>NSS_Kharif_input_level_rev_ins_selected<span class="sc">$</span>input_share_in_rev[NSS_Kharif_input_level_rev_ins_selected<span class="sc">$</span>input_share_in_rev<span class="sc">&gt;</span><span class="fl">0.5</span>]<span class="ot">=</span><span class="cn">NA</span></span>
+<span id="cb25-329"><a href="#cb25-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-330"><a href="#cb25-330" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb25-331"><a href="#cb25-331" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(NSS_Kharif_input_level_rev_ins_selected, <span class="fu">aes</span>(<span class="at">x =</span>input_share_in_rev, <span class="at">color=</span>crop_mix_crop1)) <span class="sc">+</span></span>
+<span id="cb25-332"><a href="#cb25-332" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size=</span><span class="fl">1.2</span>)<span class="sc">+</span></span>
+<span id="cb25-333"><a href="#cb25-333" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Insurance share in revenue&quot;</span>,<span class="at">color=</span><span class="st">&quot;Main kharif crop&quot;</span>)<span class="sc">+</span></span>
+<span id="cb25-334"><a href="#cb25-334" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">16</span>)</span>
+<span id="cb25-335"><a href="#cb25-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-336"><a href="#cb25-336" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb25-337"><a href="#cb25-337" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(NSS_Kharif_input_level_rev_ins_selected, <span class="fu">aes</span>(<span class="at">x =</span>input_share_in_rev)) <span class="sc">+</span></span>
+<span id="cb25-338"><a href="#cb25-338" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>()<span class="sc">+</span></span>
+<span id="cb25-339"><a href="#cb25-339" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Insurance share in revenue&quot;</span>,<span class="at">color=</span><span class="st">&quot;Main kharif crop&quot;</span>)<span class="sc">+</span></span>
+<span id="cb25-340"><a href="#cb25-340" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>crop_mix_crop1)</span>
+<span id="cb25-341"><a href="#cb25-341" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">16</span>)</span>
+<span id="cb25-342"><a href="#cb25-342" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-343"><a href="#cb25-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-344"><a href="#cb25-344" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(NSS_Kharif_input_level_rev_ins_selected, <span class="fu">aes</span>(<span class="at">x =</span>total_actual_inputed_cost_sh, <span class="at">color=</span>crop_mix_crop1)) <span class="sc">+</span></span>
+<span id="cb25-345"><a href="#cb25-345" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size=</span><span class="fl">1.2</span>)<span class="sc">+</span></span>
+<span id="cb25-346"><a href="#cb25-346" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Insurance share in cost&quot;</span>,<span class="at">color=</span><span class="st">&quot;Main kharif crop&quot;</span>)<span class="sc">+</span></span>
+<span id="cb25-347"><a href="#cb25-347" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">16</span>)</span>
+<span id="cb25-348"><a href="#cb25-348" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-349"><a href="#cb25-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-350"><a href="#cb25-350" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb25-351"><a href="#cb25-351" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(NSS_Kharif_input_level_rev_ins_selected, <span class="fu">aes</span>(<span class="at">x =</span>total_actual_inputed_cost_sh)) <span class="sc">+</span></span>
+<span id="cb25-352"><a href="#cb25-352" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>()<span class="sc">+</span></span>
+<span id="cb25-353"><a href="#cb25-353" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x=</span><span class="st">&quot;Insurance share in cost&quot;</span>,<span class="at">color=</span><span class="st">&quot;Main kharif crop&quot;</span>)<span class="sc">+</span></span>
+<span id="cb25-354"><a href="#cb25-354" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>crop_mix_crop1)</span>
+<span id="cb25-355"><a href="#cb25-355" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">16</span>)</span>
+<span id="cb25-356"><a href="#cb25-356" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-357"><a href="#cb25-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-358"><a href="#cb25-358" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-359"><a href="#cb25-359" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb25-360"><a href="#cb25-360" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-361"><a href="#cb25-361" aria-hidden="true" tabindex="-1"></a><span class="fu"># Mapping the Farm and Farmer Characteristics</span></span>
+<span id="cb25-362"><a href="#cb25-362" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-365"><a href="#cb25-365" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb25-366"><a href="#cb25-366" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rio)</span>
+<span id="cb25-367"><a href="#cb25-367" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-368"><a href="#cb25-368" aria-hidden="true" tabindex="-1"></a><span class="co">#State_ID=import(&quot;/NSS77_State_Code.xlsx&quot;,sheet=&quot;Sheet1&quot;)</span></span>
+<span id="cb25-369"><a href="#cb25-369" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-370"><a href="#cb25-370" aria-hidden="true" tabindex="-1"></a><span class="co">#V1Level18Block16_2019_dist$State=sprintf(&quot;%02d&quot;,V1Level18Block16_2019_dist$State)</span></span>
+<span id="cb25-371"><a href="#cb25-371" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-372"><a href="#cb25-372" aria-hidden="true" tabindex="-1"></a><span class="co">#NSS_crop_incomes_shocks_paddy_summaries</span></span>
+<span id="cb25-373"><a href="#cb25-373" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-374"><a href="#cb25-374" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-375"><a href="#cb25-375" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-376"><a href="#cb25-376" aria-hidden="true" tabindex="-1"></a><span class="co"># Spatial information </span></span>
+<span id="cb25-377"><a href="#cb25-377" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(geodata)</span>
+<span id="cb25-378"><a href="#cb25-378" aria-hidden="true" tabindex="-1"></a>India_Districts<span class="ot">=</span>geodata<span class="sc">::</span><span class="fu">gadm</span>(<span class="at">country=</span><span class="st">&quot;IND&quot;</span>, <span class="at">level=</span><span class="dv">2</span>, <span class="at">path=</span><span class="fu">tempdir</span>())</span>
+<span id="cb25-379"><a href="#cb25-379" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(India_Districts)</span>
+<span id="cb25-380"><a href="#cb25-380" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-381"><a href="#cb25-381" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb25-382"><a href="#cb25-382" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
+<span id="cb25-383"><a href="#cb25-383" aria-hidden="true" tabindex="-1"></a>India_Districts_sf<span class="ot">=</span><span class="fu">st_as_sf</span>(India_Districts)</span>
+<span id="cb25-384"><a href="#cb25-384" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-385"><a href="#cb25-385" aria-hidden="true" tabindex="-1"></a><span class="co"># India state maps</span></span>
+<span id="cb25-386"><a href="#cb25-386" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-387"><a href="#cb25-387" aria-hidden="true" tabindex="-1"></a>India_states<span class="ot">=</span><span class="fu">gadm</span>(<span class="at">country=</span><span class="st">&quot;IND&quot;</span>, <span class="at">level=</span><span class="dv">1</span>, <span class="at">path=</span><span class="st">&quot;shp&quot;</span>)</span>
+<span id="cb25-388"><a href="#cb25-388" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(India_states)</span>
+<span id="cb25-389"><a href="#cb25-389" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-390"><a href="#cb25-390" aria-hidden="true" tabindex="-1"></a>India_states_sf<span class="ot">=</span><span class="fu">st_as_sf</span>(India_states)</span>
+<span id="cb25-391"><a href="#cb25-391" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-392"><a href="#cb25-392" aria-hidden="true" tabindex="-1"></a>India_Districts_sf<span class="sc">$</span>District_name<span class="ot">=</span>India_Districts_sf<span class="sc">$</span>NAME_2</span>
+<span id="cb25-393"><a href="#cb25-393" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-394"><a href="#cb25-394" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_paddy_summaries_sf<span class="ot">=</span><span class="fu">merge</span>(India_Districts_sf,NSS_crop_incomes_shocks_paddy_summaries,<span class="at">by=</span><span class="st">&quot;District_name&quot;</span>)</span>
+<span id="cb25-395"><a href="#cb25-395" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-396"><a href="#cb25-396" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-397"><a href="#cb25-397" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb25-398"><a href="#cb25-398" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-399"><a href="#cb25-399" aria-hidden="true" tabindex="-1"></a>insurance_sh_map_paddy <span class="ot">&lt;-</span> <span class="fu">tm_shape</span>(NSS_crop_incomes_shocks_paddy_summaries_sf) <span class="sc">+</span></span>
+<span id="cb25-400"><a href="#cb25-400" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">&quot;insurance_dummy&quot;</span>,,</span>
+<span id="cb25-401"><a href="#cb25-401" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">&quot;Crop insured(share)&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb25-402"><a href="#cb25-402" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(India_states_sf) <span class="sc">+</span></span>
+<span id="cb25-403"><a href="#cb25-403" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_check_fix</span>()<span class="sc">+</span></span>
+<span id="cb25-404"><a href="#cb25-404" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_borders</span>(</span>
+<span id="cb25-405"><a href="#cb25-405" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">&quot;black&quot;</span>,       <span class="co"># Thick black borders for states</span></span>
+<span id="cb25-406"><a href="#cb25-406" aria-hidden="true" tabindex="-1"></a>    <span class="at">lwd =</span> <span class="fl">1.5</span></span>
+<span id="cb25-407"><a href="#cb25-407" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb25-408"><a href="#cb25-408" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_text</span>(</span>
+<span id="cb25-409"><a href="#cb25-409" aria-hidden="true" tabindex="-1"></a>    <span class="at">text =</span> <span class="st">&quot;NAME_1&quot;</span>, <span class="co"># Replace with your actual state column name</span></span>
+<span id="cb25-410"><a href="#cb25-410" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">0.4</span>,          <span class="co"># Small font size (scale between 0.4 and 0.7)</span></span>
+<span id="cb25-411"><a href="#cb25-411" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">&quot;black&quot;</span></span>
+<span id="cb25-412"><a href="#cb25-412" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb25-413"><a href="#cb25-413" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_title</span>(<span class="st">&quot;Rice, Kharif: Proportion of farms insured in the sampled district&quot;</span>)</span>
+<span id="cb25-414"><a href="#cb25-414" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-415"><a href="#cb25-415" aria-hidden="true" tabindex="-1"></a>insurance_sh_map_paddy</span>
+<span id="cb25-416"><a href="#cb25-416" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-417"><a href="#cb25-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-418"><a href="#cb25-418" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-419"><a href="#cb25-419" aria-hidden="true" tabindex="-1"></a><span class="co"># Wheat</span></span>
+<span id="cb25-420"><a href="#cb25-420" aria-hidden="true" tabindex="-1"></a>NSS_crop_incomes_shocks_wheat_summaries_sf<span class="ot">=</span><span class="fu">merge</span>(India_Districts_sf,NSS_crop_incomes_shocks_wheat_summaries,<span class="at">by=</span><span class="st">&quot;District_name&quot;</span>)</span>
+<span id="cb25-421"><a href="#cb25-421" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
+<span id="cb25-422"><a href="#cb25-422" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-423"><a href="#cb25-423" aria-hidden="true" tabindex="-1"></a>insurance_sh_map_wheat <span class="ot">&lt;-</span> <span class="fu">tm_shape</span>(NSS_crop_incomes_shocks_wheat_summaries_sf) <span class="sc">+</span></span>
+<span id="cb25-424"><a href="#cb25-424" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">&quot;insurance_dummy&quot;</span>,,</span>
+<span id="cb25-425"><a href="#cb25-425" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">&quot;Crop insured(share)&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb25-426"><a href="#cb25-426" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_shape</span>(India_states_sf) <span class="sc">+</span></span>
+<span id="cb25-427"><a href="#cb25-427" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_check_fix</span>()<span class="sc">+</span></span>
+<span id="cb25-428"><a href="#cb25-428" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_borders</span>(</span>
+<span id="cb25-429"><a href="#cb25-429" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">&quot;black&quot;</span>,       <span class="co"># Thick black borders for states</span></span>
+<span id="cb25-430"><a href="#cb25-430" aria-hidden="true" tabindex="-1"></a>    <span class="at">lwd =</span> <span class="fl">1.5</span></span>
+<span id="cb25-431"><a href="#cb25-431" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb25-432"><a href="#cb25-432" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_text</span>(</span>
+<span id="cb25-433"><a href="#cb25-433" aria-hidden="true" tabindex="-1"></a>    <span class="at">text =</span> <span class="st">&quot;NAME_1&quot;</span>, <span class="co"># Replace with your actual state column name</span></span>
+<span id="cb25-434"><a href="#cb25-434" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">0.4</span>,          <span class="co"># Small font size (scale between 0.4 and 0.7)</span></span>
+<span id="cb25-435"><a href="#cb25-435" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="st">&quot;black&quot;</span></span>
+<span id="cb25-436"><a href="#cb25-436" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb25-437"><a href="#cb25-437" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_title</span>(<span class="st">&quot;Wheat, Rabi: Proportion of farms insured in the sampled district&quot;</span>)</span>
+<span id="cb25-438"><a href="#cb25-438" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-439"><a href="#cb25-439" aria-hidden="true" tabindex="-1"></a>insurance_sh_map_wheat</span>
+<span id="cb25-440"><a href="#cb25-440" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-441"><a href="#cb25-441" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-442"><a href="#cb25-442" aria-hidden="true" tabindex="-1"></a><span class="fu">write_sf</span>(NSS_crop_incomes_shocks_wheat_summaries_sf,<span class="st">&quot;../shp/NSS_crop_incomes_shocks_wheat_summaries_sf.gpkg&quot;</span>)</span>
+<span id="cb25-443"><a href="#cb25-443" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-444"><a href="#cb25-444" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-445"><a href="#cb25-445" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
