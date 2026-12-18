@@ -1,0 +1,19 @@
+---
+title: "Adoption Metrics"
+format: html
+editor: visual
+---
+
+# Introduction
+
+# RandomForestGLS
+
+# GeospatialNN
+
+# Cross Entropy
+
+# Highest Posterior Density
+
+# Conclusion
+
+# References
