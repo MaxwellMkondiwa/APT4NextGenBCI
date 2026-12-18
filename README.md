@@ -21,7 +21,7 @@ Using existing adoption surveys and evidence on adoption pathways of the practic
 One needs to collect characteristics of agricultural technologies to be bundled with crop insurance from long term experiments, panel data, literature and expert opinions. These characteristics include potential net returns, potential CV of net returns, conditional value at risk, and copula. One also needs to collect characteristics of crop insurance products from insurance companies.
 
 ## Step 3: Estimate a differentiated demand model using market level data on adoption
-Using only market level data on the share of farming adopting each agricultural technology and the share of farmers adopting each crop insurance product, one can then combine this with farmer characteristics data from surveys, to estimate the effects of these features and farmer characteristics on the adoption of crop insurance bundles.
+Using only market level data on the share of farmers adopting each agricultural technology and the share of farmers adopting each crop insurance product, one can then combine this with farmer characteristics data from surveys, to estimate the effects of these features and farmer characteristics on the adoption of crop insurance bundles.
 
 The supply side aspects of the market can be included as instrumental variables. 
 
