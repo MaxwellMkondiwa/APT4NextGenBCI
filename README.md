@@ -13,16 +13,19 @@ For new hypothetical bundles, their characteristics can then be used to predict 
 
 # Steps 
 
-## Step 1: Collate a database of agricultural technology risk related characteristics and crop insurance characteristics
+## Step 1: Assess plausible adoption pathways for sustainable agricultural technology and insurance products
+Using existing adoption surveys and evidence on adoption pathways of the practices, one can compute the farm and farmer characteristics to segment the market and identify locations & farmers to target with a bundled product. 
+
+## Step 2: Collate a database of agricultural technology risk related characteristics and crop insurance characteristics
 
 One needs to collect characteristics of agricultural technologies to be bundled with crop insurance from long term experiments, panel data, literature and expert opinions. These characteristics include potential net returns, potential CV of net returns, conditional value at risk, and copula. One also needs to collect characteristics of crop insurance products from insurance companies.
 
-## Step 2: Estimate a differentiated demand model using market level data on adoption
+## Step 3: Estimate a differentiated demand model using market level data on adoption
 Using only market level data on the share of farming adopting each agricultural technology and the share of farmers adopting each crop insurance product, one can then combine this with farmer characteristics data from surveys, to estimate the effects of these features and farmer characteristics on the adoption of crop insurance bundles.
 
 The supply side aspects of the market can be included as instrumental variables. 
 
-## Step 3: Predict the bundling and adoption potential of bundles
+## Step 4: Predict the bundling and adoption potential of bundles
 Using the demand model, predict the bundling and adoption potential of the hypothetical bundles. 
 
 # The Algorithm 
