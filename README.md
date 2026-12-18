@@ -1,5 +1,5 @@
 # APT4NextGenBCI v0.1: Adoption Prediction Tool for NextGen Bundled Crop Insurance [IN PROGRESS]
-APT4NextGenBCI is an Adoption Prediction Toolbox for Next Gen Bundled crop insurance products. It combines risk metrics (from crop simulation models, agronomic trials, surveys, and climate data) with readily available demographic and farm level survey data to predict whether particular features of agricultural practices and insurance products can be bundled to increase adoption.
+APT4NextGenBCI is an Adoption Prediction Toolbox for Next Gen Bundled Crop Insurance products. It combines risk metrics (from crop simulation models, agronomic trials, surveys, and climate data) with readily available demographic and farm level survey data to predict whether particular features of agricultural practices and insurance products can be bundled to increase adoption.
 
 The advantage of the tool is that it can be used in data limited environments in that one needs only industry level features of insurance products and long term experimental trial estimates from even one location. These are then matched to farmer characteristics from separate survey datasets. 
 
