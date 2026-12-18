@@ -1,0 +1,579 @@
+{
+  "status": ["OK"],
+  "data": {
+    "id": [42],
+    "identifier": ["11082"],
+    "persistentUrl": ["https://hdl.handle.net/11529/11082"],
+    "protocol": ["hdl"],
+    "authority": ["11529"],
+    "publisher": ["CIMMYT Research Data & Software Repository Network"],
+    "publicationDate": ["2017-09-18"],
+    "storageIdentifier": ["file://11529/11082"],
+    "datasetType": ["dataset"],
+    "latestVersion": {
+      "id": [1342],
+      "datasetId": [42],
+      "datasetPersistentId": ["hdl:11529/11082"],
+      "storageIdentifier": ["file://11529/11082"],
+      "versionNumber": [1],
+      "versionMinorNumber": [1],
+      "versionState": ["RELEASED"],
+      "latestVersionPublishingState": ["RELEASED"],
+      "distributionDate": ["2017"],
+      "productionDate": ["2017"],
+      "lastUpdateTime": ["2018-05-03T16:16:39Z"],
+      "releaseTime": ["2018-05-03T16:16:39Z"],
+      "createTime": ["2018-05-03T16:16:33Z"],
+      "publicationDate": ["2017-09-18"],
+      "citationDate": ["2017-09-18"],
+      "termsOfUse": ["<p>\r\n  <strong>PLEASE READ THIS CAREFULLY BEFORE ACCESSING DATA FROM\r\n  THIS REPOSITORY<\/strong>\r\n<\/p>\r\n<p>\r\n  <strong>Agreement Acceptance Procedure<\/strong>\r\n<\/p>\r\n<p>\r\n  By accessing this dataset, you agree to the terms and conditions\r\n  below. Such acceptance is on your own behalf, either as an\r\n  independent individual or to perform your job duties/obligations,\r\n  subject to the terms and conditions below.\r\n<\/p>\r\n<p>\r\n  If you do not accept these terms and conditions, you will not be\r\n  able to access data from this repository. &lt; /p&gt;\r\n<\/p>\r\n<p>\r\n  <strong>AGREEMENT FOR ACCESS AND USE OF DATA FROM THIS\r\n  REPOSITORY<\/strong>\r\n<\/p>\r\n<p>\r\n  <strong>1. Definitions<\/strong>\r\n<\/p>\r\n<p>\r\n  <strong>1.1<\/strong> In this Agreement except where a different\r\n  interpretation is clear from or necessary in the context, the\r\n  following capitalised terms have the following meanings:\r\n<\/p>\r\n<p>\r\n  <strong>Data<\/strong> All the numbers, characters, values of\r\n  qualitative or quantitative variables related to an item which\r\n  are direct ly generated and/or captured from research-related\r\n  activities as well as processed, aggregated, interpreted,\r\n  commented, codified or in any way analysed data taking on a\r\n  meaning (the latter referred to as Information) that the User is\r\n  permitted to retrieve from the Database or other online resources\r\n  under this Agreement. <strong>Database<\/strong> The online\r\n  computer-based repositories of indexed data and collections of\r\n  related data records (datasets) that constitute the databases\r\n  that form part of the Cereal Systems Initiative for South Asia\r\n  Data Repository. <strong>Intellectual Property<\/strong> Any law\r\n  existing in any jurisdiction that protects the rights contained\r\n  in Data and Database. <strong>Provider<\/strong> The Cereal\r\n  Systems Initiative for South Asia Data (CSISA) Project.\r\n  <strong>User<\/strong> The individual who has accepted this\r\n  Agreement by downloading Data available in Database.\r\n<\/p>\r\n<p>\r\n  <strong>1.2<\/strong> Headings are used in this Agreement for the\r\n  convenience of the parties only and shall not be deemed to be any\r\n  indications of the meaning of the clauses to which they relate.\r\n<\/p>\r\n<p>\r\n  <strong>1.3<\/strong> In this Agreement:\r\n<\/p>\r\n<p>\r\n  0;<strong>1.3.1<\/strong> words importing the singular number\r\n  shall include the plural and vice versa\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>1.3.2<\/strong> words importing any particular\r\n  gender shall include all other genders\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>1.3.3<\/strong> references to persons shall include\r\n  bodies of persons whether corporate or incorporate\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>1.3.4<\/strong> words importing the whole shall be\r\n  treated as including a reference to any part of the whole\r\n<\/p>\r\n<p>\r\n  <strong>2. Use of the Data and Database<\/strong>\r\n<\/p>\r\n<p>\r\n  <strong>2.1<\/strong> The Provider grants to the User a\r\n  non-exclusive non-transferable license to use the Data in\r\n  accordance with this Agreement. If the User agrees upon this\r\n  agreement to perform activities related to their job\r\n  duties/obligations, the User must make sure this agreement is\r\n  neither contrary to such employment obligations/duties nor\r\n  violated while performing them.\r\n<\/p>\r\n<p>\r\n  <strong>2.2<\/strong> The User may make copies of the Data for\r\n  personal use as follows:\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>2.2.1<\/strong> By temporaril y displaying on a\r\n  computer terminal the Data retrieved from the Database; and\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>2.2.2<\/strong> By making one copy on paper of the\r\n  Data retrieved from the Database; and\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>2.2.3<\/strong> By downloading and storing by\r\n  electronic means a copy of the Data on the User’s own equipment\r\n  or equipment under his control.\r\n<\/p>\r\n<p>\r\n  <strong>2.3<\/strong> The User may only use copies of the Data for\r\n  the purposes of research, teaching and education, and for\r\n  preparing publications, subject to the restrictions below.\r\n<\/p>\r\n<p>\r\n  <strong>2.4<\/strong> The User is allowed to sh are the Data for\r\n  formal educational and teaching purposes, provided that the\r\n  students that have access to the Data are clearly informed that\r\n  access is conditioned to not redistributing the Data. The user\r\n  shall not redistribute the Data for any other purpose without the\r\n  prior written consent of the Provider. Instead, the User shall\r\n  refer interested new users to the Database to download the Data\r\n  directly.\r\n<\/p>\r\n<p>\r\n  <strong>2.5<\/strong> The User shall acknowledge and reference the\r\n  use of the Data and Database in all publications using the\r\n  general citation provided by the Cereal Systems Initiative for\r\n  South Asia Data Repository or the specific citation associated\r\n  with an individual dataset.\r\n<\/p>\r\n<p>\r\n  <strong>2.6<\/strong> The User shall not seek any form of\r\n  intellectual property rights or other legal rights over Data\r\n  and/or Databases accessed. This clause shall survive termination\r\n  of this agreement.\r\n<\/p>\r\n<p>\r\n  <a rel=\"nofollow\" target=\"_blank\"><\/a><strong>2.7<\/strong> The\r\n  User shall stop using the Data and immediately contact the\r\n  Provider for guidance in case of risk or suspicion of violating\r\n  terms and conditions of this agreement, whether such violation is\r\n  directly made by the User or by any person or entity to whom\r\n  voluntarily or involuntarily the User provided or permitted\r\n  access to the Data, whether while performing their job\r\n  duties/obligations or during the performance of their personal\r\n  activities.\r\n<\/p>\r\n<p>\r\n  <strong>3. Term<\/strong>\r\n<\/p>\r\n<p>\r\n  <strong>Subject to <a rel=\"nofollow\" target=\"_blank\">Clause\r\n  6<\/a>, this Agreement will continue in force for as long as the\r\n  User is in possession of the Data.<\/strong>\r\n<\/p>\r\n<p>\r\n  <strong>4. Intellectual Property<\/strong>\r\n<\/p>\r\n<p>\r\n  <strong>4.1<\/strong> All rights including Intellectual Property\r\n  Rights in the Data and Database are owned by the Provider and/or\r\n  jointly between the Provider and its research partners.\r\n<\/p>\r\n<p>\r\n  <strong>4.2<\/strong> The User acknowledges that his or her\r\n  permission to use the Data and Database is limited to the ri ghts\r\n  expressly conferred by this Agreement.\r\n<\/p>\r\n<p>\r\n  <strong>5. Liability and indemnity<\/strong>\r\n<\/p>\r\n<p>\r\n  <strong>5.1<\/strong> The User acknowledges to the Provider and\r\n  agrees that the Provider makes no express or implied warranties\r\n  as to the merchantability or fitness for a particular purpose of\r\n  the Data or Database.\r\n<\/p>\r\n<p>\r\n  <strong>5.2<\/strong> Although the Provider takes care in ensuring\r\n  the accuracy of the Data and/or Database according to scientific\r\n  standards, the Provider shall have no liability to the User i n\r\n  contract tort or otherwise for any loss or damage which the User\r\n  suffers (whether direct consequential or any other form of loss)\r\n  as a result of any error or inaccuracy in the Data or Database or\r\n  as a result of using the Data or Database. The User is encouraged\r\n  to contact the Provider immediately for any errors or\r\n  inaccuracies discovered in the Data or Database, and the Provider\r\n  undertakes to take urgent action to address such errors or\r\n  inaccuracies.\r\n<\/p>\r\n<p>\r\n  <a rel=\"nofollow\" target=\"_blank\"><\/a> <strong>6.\r\n  Termination<\/strong>\r\n<\/p>\r\n<p>\r\n  <strong>6.1<\/strong> The Provider or User may terminate this\r\n  Agreement by thirty (30) days’ notice to the other party without\r\n  providing any reasons for termination.\r\n<\/p>\r\n<p>\r\n  <strong>6.2<\/strong> This Agreement shall immediately terminate\r\n  if the User:\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>6.2.1<\/strong> breaches any provision of this\r\n  Agreement that is not capable of being remedied;\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>6.2.2<\/strong> materially breaches any provision of\r\n  this Agreement th at is capable of being remedied but not\r\n  remedied within thirty (30) days as of the date of notice sent to\r\n  the User by the Provider; or\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>6.2.3<\/strong> enters into an arrangement for the\r\n  benefit of creditors, becomes insolvent, files for protection\r\n  under bankruptcy laws or otherwise seeks relief from creditors or\r\n  anything analogous to the matters stated hereinbefore under any\r\n  applicable law.\r\n<\/p>\r\n<p>\r\n  <strong>6.3<\/strong> Upon termination of this Agreement, the User\r\n  must return and/or destroy copies of the Data within seven (7)\r\n  days of the date on which termination takes effect and certify to\r\n  the Provider that this has bee n complied with. This clause shall\r\n  survive termination of this agreement.\r\n<\/p>\r\n<p>\r\n  <strong>6.4<\/strong> Termination of this Agreement shall not\r\n  affect any obligation by either party to the other which are\r\n  outstanding as at the effective date of termination nor any of\r\n  the provisions of this Agreement which are expressed to survive\r\n  termination.\r\n<\/p>\r\n<p>\r\n  <strong>7. General<\/strong>\r\n<\/p>\r\n<p>\r\n  <strong>7.1 Force majeure<\/strong>\r\n<\/p>\r\n<p>\r\n  Neither party shall have any liability or be deemed to be in\r\n  breach of this Agreement for any delays or failures in\r\n  performance which result from circumstance s beyond the\r\n  reasonable control of the parties, including, without limitation,\r\n  fire, flood, riots, strikes, epidemics, war (declared or\r\n  undeclared and including the continuance, expansion or new\r\n  outbreak of any war or conflict now in existence), embargoes and\r\n  governmental actions or decrees. Notwithstanding the foregoing,\r\n  User will still be bound to obligations under <a rel=\"nofollow\"\r\n  target=\"_blank\">Clause 2.7<\/a>.\r\n<\/p>\r\n<p>\r\n  <strong>7.2 Entire Agreement<\/strong>\r\n<\/p>\r\n<p>\r\n  This Agreement contains the whole agreement between the parties\r\n  and supersedes any prior oral or written agreements, arrangements\r\n  or understandings between them in relation to its subject matter\r\n  and the parties confirm that they have not entered into this\r\n  Agreement upon the basis of any representations that are not\r\n  expressly incorporated into this Agreement. No oral explanation\r\n  or oral information given by any party shall alter or affect the\r\n  interpretation of this Agreement.\r\n<\/p>\r\n<p>\r\n  <strong>7.3 Reservation of rights<\/strong>\r\n<\/p>\r\n<p>\r\n  All rights not specifically and expressly granted to the User by\r\n  this Agreement are reserved to the Provider. The Provider\r\n  reserves the right to vary the terms of this Agreement by general\r\n  online notification or other forms of notification to the User.\r\n<\/p>\r\n<p>\r\n  <strong>7.4 Notices<\/strong>\r\n<\/p>\r\n<p>\r\n  Any notice consent or the like (in this clause referred to\r\n  generally as \"Notice\") required or permitted to be given under\r\n  this Agreement s hall be binding upon the User if sent by the\r\n  Provider via electronic mail and shall be deemed given at the\r\n  time of its actual transmission provided that the Provider does\r\n  not receive any indication that the electronic mail message has\r\n  not been successfully transmitted to the User.\r\n<\/p>\r\n<p>\r\n  <strong>7.5 Non-Waiver of Remedies<\/strong>\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>7.5.1<\/strong> No failure or delay by either party\r\n  in exercising any of its rights under this Agreement shall be\r\n  deemed to be a waiver of that right, and no waiver by either\r\n  party of any breach of this Agreement by the other shall be\r\n  considered as a waiver of any subsequent breach of the same or\r\n  any other provision.\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>7.5.2<\/strong> Any provision of this Agreement may\r\n  be waived if, but only if, such waiver is in writing a nd is\r\n  signed, by the party against whom the waiver is to be effective.\r\n<\/p>\r\n<p>\r\n  <strong>7.6 Invalid Clauses<\/strong>\r\n<\/p>\r\n<p>\r\n  If any provision or part of this Agreement is held to be invalid,\r\n  amendments to this Agreement may be made by the addition or\r\n  deletion of wording as appropriate to remove the invalid part or\r\n  provision but otherwise retain the provision and the other\r\n  provisions of this Agreement to the maximum extent permissible\r\n  under applicable law.\r\n<\/p>\r\n<p>\r\n  <strong>7.7 Assignment<\/strong>\r\n<\/p>\r\n<p>\r\n  This Agreement shall be personal to the User and shall not be\r\n  assigne d or transferred without the prior written consent of the\r\n  Provider.\r\n<\/p>\r\n<p>\r\n  <strong>7.8 Dispute Resolution<\/strong>\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>7.8.1<\/strong> Any disagreements between the\r\n  parties concerning the interpretation or application of this\r\n  Agreement shall be settled amicably by negotiation in the first\r\n  instance, failing which all disputes arising out of or in\r\n  connection with it shall be finally settled under the Rules of\r\n  Arbitration of the International Chamber of Commerce by one or\r\n  more arbitrators appointed in accordance with the said Rules.\r\n<\/p>\r\n<p>\r\n  &nbsp;<strong>7.8.2&lt; /b&gt; This Agreement shall be governed\r\n  by general principles of law to the exclusion of any national\r\n  system of law. Such general principles of law shall be deemed to\r\n  include the UNIDROIT Principles of International Commercial\r\n  Contracts 2010.<\/strong>\r\n<\/p>"],
+      "fileAccessRequest": [false],
+      "metadataBlocks": {
+        "citation": {
+          "displayName": ["Citation Metadata"],
+          "name": ["citation"],
+          "fields": [
+            {
+              "typeName": "title",
+              "multiple": false,
+              "typeClass": "primitive",
+              "value": ["Developing crop and resource management practices for sustainable future cereal based cropping systems"]
+            },
+            {
+              "typeName": "author",
+              "multiple": true,
+              "typeClass": "compound",
+              "value": [
+                {
+                  "authorName": {
+                    "typeName": "authorName",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "SP Poonia"
+                  },
+                  "authorAffiliation": {
+                    "typeName": "authorAffiliation",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "CIMMYT"
+                  }
+                },
+                {
+                  "authorName": {
+                    "typeName": "authorName",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "Virender Kumar"
+                  },
+                  "authorAffiliation": {
+                    "typeName": "authorAffiliation",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "IRRI"
+                  }
+                },
+                {
+                  "authorName": {
+                    "typeName": "authorName",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "RK Malik"
+                  },
+                  "authorAffiliation": {
+                    "typeName": "authorAffiliation",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "CIMMYT"
+                  }
+                }
+              ]
+            },
+            {
+              "typeName": "datasetContact",
+              "multiple": true,
+              "typeClass": "compound",
+              "value": [
+                {
+                  "datasetContactName": {
+                    "typeName": "datasetContactName",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "Dr SP Poonia"
+                  },
+                  "datasetContactAffiliation": {
+                    "typeName": "datasetContactAffiliation",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "CIMMYT"
+                  },
+                  "datasetContactEmail": {
+                    "typeName": "datasetContactEmail",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "s.poonia@cgiar.org"
+                  }
+                }
+              ]
+            },
+            {
+              "typeName": "dsDescription",
+              "multiple": true,
+              "typeClass": "compound",
+              "value": [
+                {
+                  "dsDescriptionValue": {
+                    "typeName": "dsDescriptionValue",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "N/A"
+                  }
+                }
+              ]
+            },
+            {
+              "typeName": "subject",
+              "multiple": true,
+              "typeClass": "controlledVocabulary",
+              "value": ["Agricultural Sciences"]
+            },
+            {
+              "typeName": "keyword",
+              "multiple": true,
+              "typeClass": "compound",
+              "value": [
+                {
+                  "keywordValue": {
+                    "typeName": "keywordValue",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "crop management"
+                  },
+                  "keywordVocabulary": {
+                    "typeName": "keywordVocabulary",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "AGROVOC"
+                  },
+                  "keywordVocabularyURI": {
+                    "typeName": "keywordVocabularyURI",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "https://aims.fao.org/aos/agrovoc/c_16094"
+                  }
+                },
+                {
+                  "keywordValue": {
+                    "typeName": "keywordValue",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "resource management"
+                  },
+                  "keywordVocabulary": {
+                    "typeName": "keywordVocabulary",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "AGROVOC"
+                  },
+                  "keywordVocabularyURI": {
+                    "typeName": "keywordVocabularyURI",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "https://aims.fao.org/aos/agrovoc/c_6524"
+                  }
+                },
+                {
+                  "keywordValue": {
+                    "typeName": "keywordValue",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "cereal crops"
+                  },
+                  "keywordVocabulary": {
+                    "typeName": "keywordVocabulary",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "AGROVOC"
+                  },
+                  "keywordVocabularyURI": {
+                    "typeName": "keywordVocabularyURI",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "https://aims.fao.org/aos/agrovoc/c_25512"
+                  }
+                },
+                {
+                  "keywordValue": {
+                    "typeName": "keywordValue",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "cropping systems"
+                  },
+                  "keywordVocabulary": {
+                    "typeName": "keywordVocabulary",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "AGROVOC"
+                  },
+                  "keywordVocabularyURI": {
+                    "typeName": "keywordVocabularyURI",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "https://aims.fao.org/aos/agrovoc/c_1971"
+                  }
+                },
+                {
+                  "keywordValue": {
+                    "typeName": "keywordValue",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "Bihar"
+                  },
+                  "keywordVocabulary": {
+                    "typeName": "keywordVocabulary",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "AGROVOC"
+                  },
+                  "keywordVocabularyURI": {
+                    "typeName": "keywordVocabularyURI",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "https://aims.fao.org/aos/agrovoc/c_901"
+                  }
+                },
+                {
+                  "keywordValue": {
+                    "typeName": "keywordValue",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "India"
+                  },
+                  "keywordVocabulary": {
+                    "typeName": "keywordVocabulary",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "AGROVOC"
+                  },
+                  "keywordVocabularyURI": {
+                    "typeName": "keywordVocabularyURI",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "https://aims.fao.org/aos/agrovoc/c_3825"
+                  }
+                }
+              ]
+            },
+            {
+              "typeName": "producer",
+              "multiple": true,
+              "typeClass": "compound",
+              "value": [
+                {
+                  "producerName": {
+                    "typeName": "producerName",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "International Maize and Wheat Improvement Center"
+                  },
+                  "producerAbbreviation": {
+                    "typeName": "producerAbbreviation",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "CIMMYT"
+                  },
+                  "producerURL": {
+                    "typeName": "producerURL",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "https://www.cimmyt.org"
+                  },
+                  "producerLogoURL": {
+                    "typeName": "producerLogoURL",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "https://data.cimmyt.org/logos/cimmyt.png"
+                  }
+                },
+                {
+                  "producerName": {
+                    "typeName": "producerName",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "International Rice Research Institute"
+                  },
+                  "producerAbbreviation": {
+                    "typeName": "producerAbbreviation",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "IRRI"
+                  },
+                  "producerURL": {
+                    "typeName": "producerURL",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "http://irri.org"
+                  },
+                  "producerLogoURL": {
+                    "typeName": "producerLogoURL",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "https://upload.wikimedia.org/wikipedia/en/9/96/IRRI_Textual_Logo_Transparent_-_No_background.png"
+                  }
+                },
+                {
+                  "producerName": {
+                    "typeName": "producerName",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "International Food Policy Research Institute"
+                  },
+                  "producerAbbreviation": {
+                    "typeName": "producerAbbreviation",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "IFPRI"
+                  },
+                  "producerURL": {
+                    "typeName": "producerURL",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "http://www.ifpri.org"
+                  },
+                  "producerLogoURL": {
+                    "typeName": "producerLogoURL",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "http://library.ifpri.info/files/2015/08/DataverseIFPRI_Logo_ICON_green.png"
+                  }
+                }
+              ]
+            },
+            {
+              "typeName": "productionDate",
+              "multiple": false,
+              "typeClass": "primitive",
+              "value": ["2017"]
+            },
+            {
+              "typeName": "productionPlace",
+              "multiple": true,
+              "typeClass": "primitive",
+              "value": ["Research Platform, Indian Counsil of Agriculture Research- Research Complex for Eastern India Research Farm, Sabajpura, Khagaul, Patna, Bihar-801105, India"]
+            },
+            {
+              "typeName": "distributor",
+              "multiple": true,
+              "typeClass": "compound",
+              "value": [
+                {
+                  "distributorName": {
+                    "typeName": "distributorName",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "International Maize and Wheat Improvement Center"
+                  },
+                  "distributorAbbreviation": {
+                    "typeName": "distributorAbbreviation",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "CIMMYT"
+                  },
+                  "distributorURL": {
+                    "typeName": "distributorURL",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "https://www.cimmyt.org"
+                  },
+                  "distributorLogoURL": {
+                    "typeName": "distributorLogoURL",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "https://data.cimmyt.org/logos/cimmyt.png"
+                  }
+                },
+                {
+                  "distributorName": {
+                    "typeName": "distributorName",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "International Rice Research Institute"
+                  },
+                  "distributorAbbreviation": {
+                    "typeName": "distributorAbbreviation",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "IRRI"
+                  },
+                  "distributorURL": {
+                    "typeName": "distributorURL",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "http://irri.org"
+                  },
+                  "distributorLogoURL": {
+                    "typeName": "distributorLogoURL",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "https://upload.wikimedia.org/wikipedia/en/9/96/IRRI_Textual_Logo_Transparent_-_No_background.png"
+                  }
+                },
+                {
+                  "distributorName": {
+                    "typeName": "distributorName",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "International Food Policy Research Institute"
+                  },
+                  "distributorAbbreviation": {
+                    "typeName": "distributorAbbreviation",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "IFPRI"
+                  },
+                  "distributorURL": {
+                    "typeName": "distributorURL",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "http://www.ifpri.org"
+                  },
+                  "distributorLogoURL": {
+                    "typeName": "distributorLogoURL",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "http://library.ifpri.info/files/2015/08/DataverseIFPRI_Logo_ICON_green.png"
+                  }
+                }
+              ]
+            },
+            {
+              "typeName": "distributionDate",
+              "multiple": false,
+              "typeClass": "primitive",
+              "value": ["2017"]
+            },
+            {
+              "typeName": "depositor",
+              "multiple": false,
+              "typeClass": "primitive",
+              "value": ["Ashok Rai"]
+            },
+            {
+              "typeName": "dateOfDeposit",
+              "multiple": false,
+              "typeClass": "primitive",
+              "value": ["2017-09-18"]
+            },
+            {
+              "typeName": "timePeriodCovered",
+              "multiple": true,
+              "typeClass": "compound",
+              "value": [
+                {
+                  "timePeriodCoveredStart": {
+                    "typeName": "timePeriodCoveredStart",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "2009"
+                  },
+                  "timePeriodCoveredEnd": {
+                    "typeName": "timePeriodCoveredEnd",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "2017"
+                  }
+                }
+              ]
+            },
+            {
+              "typeName": "dateOfCollection",
+              "multiple": true,
+              "typeClass": "compound",
+              "value": [
+                {
+                  "dateOfCollectionStart": {
+                    "typeName": "dateOfCollectionStart",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "2009"
+                  },
+                  "dateOfCollectionEnd": {
+                    "typeName": "dateOfCollectionEnd",
+                    "multiple": false,
+                    "typeClass": "primitive",
+                    "value": "2017"
+                  }
+                }
+              ]
+            },
+            {
+              "typeName": "kindOfData",
+              "multiple": true,
+              "typeClass": "primitive",
+              "value": ["On station trial data"]
+            }
+          ]
+        }
+      },
+      "files": [
+        {
+          "description": "",
+          "label": "MetaData_RP1.csv",
+          "restricted": false,
+          "version": 2,
+          "datasetVersionId": 1342,
+          "categories": ["Metadata"],
+          "dataFile": {
+            "id": 6302,
+            "persistentId": "",
+            "filename": "MetaData_RP1.csv",
+            "contentType": "text/plain; charset=US-ASCII",
+            "friendlyType": "Plain Text",
+            "filesize": 4795,
+            "description": "",
+            "categories": ["Metadata"],
+            "storageIdentifier": "s3://datarepository:6283",
+            "rootDataFileId": -1,
+            "md5": "13696a1030aac9dfa5aa11bad91e04a3",
+            "checksum": {
+              "type": "MD5",
+              "value": "13696a1030aac9dfa5aa11bad91e04a3"
+            },
+            "tabularData": false,
+            "creationDate": "2017-11-14",
+            "publicationDate": "2017-09-18",
+            "fileAccessRequest": false
+          }
+        },
+        {
+          "description": "",
+          "label": "RawData_RP1.csv",
+          "restricted": false,
+          "version": 2,
+          "datasetVersionId": 1342,
+          "categories": ["RawData"],
+          "dataFile": {
+            "id": 6303,
+            "persistentId": "",
+            "filename": "RawData_RP1.csv",
+            "contentType": "text/plain; charset=US-ASCII",
+            "friendlyType": "Plain Text",
+            "filesize": 96845,
+            "description": "",
+            "categories": ["RawData"],
+            "storageIdentifier": "s3://datarepository:6284",
+            "rootDataFileId": -1,
+            "md5": "467985f1fd0dcea3ec9471c55ec82ba2",
+            "checksum": {
+              "type": "MD5",
+              "value": "467985f1fd0dcea3ec9471c55ec82ba2"
+            },
+            "tabularData": false,
+            "creationDate": "2017-11-14",
+            "publicationDate": "2017-09-18",
+            "fileAccessRequest": false
+          }
+        }
+      ]
+    }
+  }
+}

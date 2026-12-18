@@ -1,0 +1,643 @@
+State,State_name,District,District_name
+01,JAK,01,Kupwara
+01,JAK,02,Badgam
+01,JAK,03,Leh (Ladakh)
+01,JAK,04,Kargil
+01,JAK,05,Punch
+01,JAK,06,Rajouri
+01,JAK,07,Kathua
+01,JAK,08,Baramula
+01,JAK,09,Bandipore
+01,JAK,10,Srinagar
+01,JAK,11,Ganderbal
+01,JAK,12,Pulwama
+01,JAK,13,Shupiyan
+01,JAK,14,Anantnag
+01,JAK,15,Kulgam
+01,JAK,16,Doda
+01,JAK,17,Ramban
+01,JAK,18,Kishtwar
+01,JAK,19,Udhampur
+01,JAK,20,Reasi
+01,JAK,21,Jammu
+01,JAK,22,Samba
+02,HIM,01,Chamba
+02,HIM,02,Kangra
+02,HIM,03,Lahul & Spiti
+02,HIM,04,Kullu
+02,HIM,05,Mandi
+02,HIM,06,Hamirpur
+02,HIM,07,Una
+02,HIM,08,Bilaspur
+02,HIM,09,Solan
+02,HIM,10,Sirmaur
+02,HIM,11,Shimla
+02,HIM,12,Kinnaur
+03,PUN,01,Gurdaspur
+03,PUN,02,Kapurthala
+03,PUN,03,Jalandhar
+03,PUN,04,Hoshiarpur
+03,PUN,05,Shahid Bhagat Singh Nagar
+03,PUN,06,Fatehgarh Sahib
+03,PUN,07,Ludhiana
+03,PUN,08,Moga
+03,PUN,09,Firozpur
+03,PUN,10,Muktsar
+03,PUN,11,Faridkot
+03,PUN,12,Bathinda
+03,PUN,13,Mansa
+03,PUN,14,Patiala
+03,PUN,15,Amritsar
+03,PUN,16,Tarn Taran
+03,PUN,17,Rupnagar
+03,PUN,18,Sahibzada Ajit Singh Nagar
+03,PUN,19,Sangrur
+03,PUN,20,Barnala
+03,PUN,21,Pathankot
+03,PUN,22,Fazilka
+04,CHN,01,Chandigarh
+05,UTA,01,Uttarkashi
+05,UTA,02,Chamoli
+05,UTA,03,Rudraprayag
+05,UTA,04,Tehri Garhwal
+05,UTA,05,Dehradun
+05,UTA,06,Garhwal
+05,UTA,07,Pithoragarh
+05,UTA,08,Bageshwar
+05,UTA,09,Almora
+05,UTA,10,Champawat
+05,UTA,11,Nainital
+05,UTA,12,Udham Singh Nagar
+05,UTA,13,Hardwar
+06,HAR,01,Panchkula
+06,HAR,02,Ambala
+06,HAR,03,Yamunanagar
+06,HAR,04,Kurukshetra
+06,HAR,05,Kaithal
+06,HAR,06,Karnal
+06,HAR,07,Panipat
+06,HAR,08,Sonipat
+06,HAR,09,Jind
+06,HAR,10,Fatehabad
+06,HAR,11,Sirsa
+06,HAR,12,Hisar
+06,HAR,13,Bhiwani
+06,HAR,14,Rohtak
+06,HAR,15,Jhajjar
+06,HAR,16,Mahendragarh
+06,HAR,17,Rewari
+06,HAR,18,Gurgaon
+06,HAR,19,Mewat
+06,HAR,20,Faridabad
+06,HAR,21,Palwal
+07,DEL,01,North West
+07,DEL,02,North
+07,DEL,03,North East
+07,DEL,04,East
+07,DEL,05,New Delhi
+07,DEL,06,Central
+07,DEL,07,West
+07,DEL,08,South West
+07,DEL,09,South
+08,RAJ,01,Ganganagar
+08,RAJ,02,Hanumangarh
+08,RAJ,03,Bikaner
+08,RAJ,04,Churu
+08,RAJ,05,Jhunjhunun
+08,RAJ,06,Alwar
+08,RAJ,07,Bharatpur
+08,RAJ,08,Dhaulpur
+08,RAJ,09,Karauli
+08,RAJ,10,Sawai Madhopur
+08,RAJ,11,Dausa
+08,RAJ,12,Jaipur
+08,RAJ,13,Sikar
+08,RAJ,14,Nagaur
+08,RAJ,15,Jodhpur
+08,RAJ,16,Jaisalmer
+08,RAJ,17,Barmer
+08,RAJ,18,Jalor
+08,RAJ,19,Sirohi
+08,RAJ,20,Pali
+08,RAJ,21,Ajmer
+08,RAJ,22,Tonk
+08,RAJ,23,Bundi
+08,RAJ,24,Bhilwara
+08,RAJ,25,Rajsamand
+08,RAJ,26,Dungarpur
+08,RAJ,27,Banswara
+08,RAJ,28,Chittaurgarh
+08,RAJ,29,Kota
+08,RAJ,30,Baran
+08,RAJ,31,Jhalawar
+08,RAJ,32,Udaipur
+08,RAJ,33,Pratapgarh
+09,UTP,01,Saharanpur
+09,UTP,02,Muzaffarnagar
+09,UTP,03,Bijnor
+09,UTP,04,Moradabad
+09,UTP,05,Rampur
+09,UTP,06,Jyotiba Phule Nagar
+09,UTP,07,Meerut
+09,UTP,08,Baghpat
+09,UTP,09,Ghaziabad
+09,UTP,10,Gautam Buddha Nagar
+09,UTP,11,Bulandshahr
+09,UTP,12,Aligarh
+09,UTP,13,Mahamaya Nagar
+09,UTP,14,Mathura
+09,UTP,15,Agra
+09,UTP,16,Firozabad
+09,UTP,17,Mainpuri
+09,UTP,18,Budaun
+09,UTP,19,Bareilly
+09,UTP,20,Pilibhit
+09,UTP,21,Shahjahanpur
+09,UTP,22,Kheri
+09,UTP,23,Sitapur
+09,UTP,24,Hardoi
+09,UTP,25,Unnao
+09,UTP,26,Lucknow
+09,UTP,27,Rae Bareli
+09,UTP,28,Farrukhabad
+09,UTP,29,Kannauj
+09,UTP,30,Etawah
+09,UTP,31,Auraiya
+09,UTP,32,Kanpur Dehat
+09,UTP,33,Kanpur Nagar
+09,UTP,34,Jalaun
+09,UTP,35,Jhansi
+09,UTP,36,Lalitpur
+09,UTP,37,Hamirpur
+09,UTP,38,Mahoba
+09,UTP,39,Banda
+09,UTP,40,Chitrakoot
+09,UTP,41,Fatehpur
+09,UTP,42,Pratapgarh
+09,UTP,43,Kaushambi
+09,UTP,44,Allahabad
+09,UTP,45,Bara Banki
+09,UTP,46,Faizabad
+09,UTP,47,Ambedkar Nagar
+09,UTP,48,Sultanpur
+09,UTP,49,Bahraich
+09,UTP,50,Shrawasti
+09,UTP,51,Balrampur
+09,UTP,52,Gonda
+09,UTP,53,Siddharthnagar
+09,UTP,54,Basti
+09,UTP,55,Sant Kabir Nagar
+09,UTP,56,Mahrajganj
+09,UTP,57,Gorakhpur
+09,UTP,58,Kushinagar
+09,UTP,59,Deoria
+09,UTP,60,Azamgarh
+09,UTP,61,Mau
+09,UTP,62,Ballia
+09,UTP,63,Jaunpur
+09,UTP,64,Ghazipur
+09,UTP,65,Chandauli
+09,UTP,66,Varanasi
+09,UTP,67,Sant Ravidas Nagar (Bhadohi)
+09,UTP,68,Mirzapur
+09,UTP,69,Sonbhadra
+09,UTP,70,Etah
+09,UTP,71,Kanshiram Nagar
+10,BHR,01,Pashchim Champaran
+10,BHR,02,Purba Champaran
+10,BHR,03,Sheohar
+10,BHR,04,Sitamarhi
+10,BHR,05,Madhubani
+10,BHR,06,Supaul
+10,BHR,07,Araria
+10,BHR,08,Kishanganj
+10,BHR,09,Purnia
+10,BHR,10,Katihar
+10,BHR,11,Madhepura
+10,BHR,12,Saharsa
+10,BHR,13,Darbhanga
+10,BHR,14,Muzaffarpur
+10,BHR,15,Gopalganj
+10,BHR,16,Siwan
+10,BHR,17,Saran
+10,BHR,18,Vaishali
+10,BHR,19,Samastipur
+10,BHR,20,Begusarai
+10,BHR,21,Khagaria
+10,BHR,22,Bhagalpur
+10,BHR,23,Banka
+10,BHR,24,Munger
+10,BHR,25,Lakhisarai
+10,BHR,26,Sheikhpura
+10,BHR,27,Nalanda
+10,BHR,28,Patna
+10,BHR,29,Bhojpur
+10,BHR,30,Buxar
+10,BHR,31,Kaimur (Bhabua)
+10,BHR,32,Rohtas
+10,BHR,33,Aurangabad
+10,BHR,34,Gaya
+10,BHR,35,Nawada
+10,BHR,36,Jamui
+10,BHR,37,Jehanabad
+10,BHR,38,Arwal
+11,SKM,01,North District
+11,SKM,02,West District
+11,SKM,03,South District
+11,SKM,04,East District
+12,ARN,01,Tawang
+12,ARN,02,West Kameng
+12,ARN,03,East Kameng
+12,ARN,04,Papum Pare
+12,ARN,05,Upper Subansiri
+12,ARN,06,West Siang
+12,ARN,07,East Siang
+12,ARN,08,Upper Siang
+12,ARN,09,Changlang
+12,ARN,10,Tirap
+12,ARN,11,Lower Subansiri
+12,ARN,12,Kurung Kumey
+12,ARN,13,Dibang Valley
+12,ARN,14,Lower Dibang Valley
+12,ARN,15,Lohit
+12,ARN,16,Anjaw
+13,NAG,01,Mon
+13,NAG,02,Mokokchung
+13,NAG,03,Zunheboto
+13,NAG,04,Wokha
+13,NAG,05,Dimapur
+13,NAG,06,Phek
+13,NAG,07,Tuensang
+13,NAG,08,Longleng
+13,NAG,09,Kiphire
+13,NAG,10,Kohima
+13,NAG,11,Peren
+14,MAN,01,Senapati
+14,MAN,02,Tamenglong
+14,MAN,03,Churachandpur
+14,MAN,04,Bishnupur
+14,MAN,05,Thoubal
+14,MAN,06,Imphal West
+14,MAN,07,Imphal East
+14,MAN,08,Ukhrul
+14,MAN,09,Chandel
+15,MIZ,01,Mamit
+15,MIZ,02,Kolasib
+15,MIZ,03,Aizawl
+15,MIZ,04,Champhai
+15,MIZ,05,Serchhip
+15,MIZ,06,Lunglei
+15,MIZ,07,Lawngtlai
+15,MIZ,08,Saiha
+16,TRI,01,West Tripura
+16,TRI,02,South Tripura
+16,TRI,03,Dhalai
+16,TRI,04,North Tripura
+17,MEG,01,West Garo Hills
+17,MEG,02,East Garo Hills
+17,MEG,03,South Garo Hills
+17,MEG,04,West Khasi Hills
+17,MEG,05,Ribhoi
+17,MEG,06,East Khasi Hills
+17,MEG,07,Jaintia Hills
+18,ASM,01,Kokrajhar
+18,ASM,02,Dhubri
+18,ASM,03,Goalpara
+18,ASM,04,Barpeta
+18,ASM,05,Morigaon
+18,ASM,06,Nagaon
+18,ASM,07,Sonitpur
+18,ASM,08,Lakhimpur
+18,ASM,09,Dhemaji
+18,ASM,10,Tinsukia
+18,ASM,11,Dibrugarh
+18,ASM,12,Sivasagar
+18,ASM,13,Jorhat
+18,ASM,14,Golaghat
+18,ASM,15,Karbi Anglong
+18,ASM,16,Dima Hasao
+18,ASM,17,Cachar
+18,ASM,18,Karimganj
+18,ASM,19,Hailakandi
+18,ASM,20,Bongaigaon
+18,ASM,21,Chirang
+18,ASM,22,Kamrup
+18,ASM,23,Kamrup Metropolitan
+18,ASM,24,Nalbari
+18,ASM,25,Baksa
+18,ASM,26,Darrang
+18,ASM,27,Udalguri
+19,WEB,01,Darjiling
+19,WEB,02,Jalpaiguri
+19,WEB,03,Koch Bihar
+19,WEB,04,Uttar Dinajpur
+19,WEB,05,Dakshin Dinajpur
+19,WEB,06,Maldah
+19,WEB,07,Murshidabad
+19,WEB,08,Birbhum
+19,WEB,09,Barddhaman
+19,WEB,10,Nadia
+19,WEB,11,North Twenty Four Parganas
+19,WEB,12,Hugli
+19,WEB,13,Bankura
+19,WEB,14,Puruliya
+19,WEB,15,Haora
+19,WEB,16,Kolkata
+19,WEB,17,South Twenty Four Parganas
+19,WEB,18,Paschim Medinipur
+19,WEB,19,Purba Medinipur
+20,JHR,01,Garhwa
+20,JHR,02,Chatra
+20,JHR,03,Kodarma
+20,JHR,04,Giridih
+20,JHR,05,Deoghar
+20,JHR,06,Godda
+20,JHR,07,Sahibganj
+20,JHR,08,Pakur
+20,JHR,09,Dhanbad
+20,JHR,10,Bokaro
+20,JHR,11,Lohardaga
+20,JHR,12,Purbi Singhbhum
+20,JHR,13,Palamu
+20,JHR,14,Latehar
+20,JHR,15,Hazaribagh
+20,JHR,16,Ramgarh
+20,JHR,17,Dumka
+20,JHR,18,Jamtara
+20,JHR,19,Ranchi
+20,JHR,20,Khunti
+20,JHR,21,Gumla
+20,JHR,22,Simdega
+20,JHR,23,Pashchimi Singhbhum
+20,JHR,24,Saraikela-Kharsawan
+21,ORI,01,Bargarh
+21,ORI,02,Jharsuguda
+21,ORI,03,Sambalpur
+21,ORI,04,Debagarh
+21,ORI,05,Sundargarh
+21,ORI,06,Kendujhar
+21,ORI,07,Mayurbhanj
+21,ORI,08,Baleshwar
+21,ORI,09,Bhadrak
+21,ORI,10,Kendrapara
+21,ORI,11,Jagatsinghapur
+21,ORI,12,Cuttack
+21,ORI,13,Jajapur
+21,ORI,14,Dhenkanal
+21,ORI,15,Anugul
+21,ORI,16,Nayagarh
+21,ORI,17,Khordha
+21,ORI,18,Puri
+21,ORI,19,Ganjam
+21,ORI,20,Gajapati
+21,ORI,21,Kandhamal
+21,ORI,22,Baudh
+21,ORI,23,Subarnapur
+21,ORI,24,Balangir
+21,ORI,25,Nuapada
+21,ORI,26,Kalahandi
+21,ORI,27,Rayagada
+21,ORI,28,Nabarangapur
+21,ORI,29,Koraput
+21,ORI,30,Malkangiri
+22,CHG,01,Koriya
+22,CHG,02,Surguja
+22,CHG,03,Jashpur
+22,CHG,04,Raigarh
+22,CHG,05,Korba
+22,CHG,06,Janjgir-Champa
+22,CHG,07,Bilaspur
+22,CHG,08,Kabeerdham
+22,CHG,09,Rajnandgaon
+22,CHG,10,Durg
+22,CHG,11,Raipur
+22,CHG,12,Mahasamund
+22,CHG,13,Dhamtari
+22,CHG,14,Uttar Bastar Kanker
+22,CHG,15,Bastar
+22,CHG,16,Narayanpur
+22,CHG,17,Dakshin Bastar Dantewada
+22,CHG,18,Bijapur
+23,MAP,01,Sheopur
+23,MAP,02,Morena
+23,MAP,03,Bhind
+23,MAP,04,Gwalior
+23,MAP,05,Datia
+23,MAP,06,Shivpuri
+23,MAP,07,Tikamgarh
+23,MAP,08,Chhatarpur
+23,MAP,09,Panna
+23,MAP,10,Sagar
+23,MAP,11,Damoh
+23,MAP,12,Satna
+23,MAP,13,Rewa
+23,MAP,14,Umaria
+23,MAP,15,Neemuch
+23,MAP,16,Mandsaur
+23,MAP,17,Ratlam
+23,MAP,18,Ujjain
+23,MAP,19,Shajapur
+23,MAP,20,Dewas
+23,MAP,21,Dhar
+23,MAP,22,Indore
+23,MAP,23,Khargone (West Nimar)
+23,MAP,24,Barwani
+23,MAP,25,Rajgarh
+23,MAP,26,Vidisha
+23,MAP,27,Bhopal
+23,MAP,28,Sehore
+23,MAP,29,Raisen
+23,MAP,30,Betul
+23,MAP,31,Harda
+23,MAP,32,Hoshangabad
+23,MAP,33,Katni
+23,MAP,34,Jabalpur
+23,MAP,35,Narsimhapur
+23,MAP,36,Dindori
+23,MAP,37,Mandla
+23,MAP,38,Chhindwara
+23,MAP,39,Seoni
+23,MAP,40,Balaghat
+23,MAP,41,Guna
+23,MAP,42,Ashoknagar
+23,MAP,43,Shahdol
+23,MAP,44,Anuppur
+23,MAP,45,Sidhi
+23,MAP,46,Singrauli
+23,MAP,47,Jhabua
+23,MAP,48,Alirajpur
+23,MAP,49,Khandwa (East Nimar)
+23,MAP,50,Burhanpur
+24,GUJ,01,Kachchh
+24,GUJ,02,Banas Kantha
+24,GUJ,03,Patan
+24,GUJ,04,Mahesana
+24,GUJ,05,Sabar Kantha
+24,GUJ,06,Gandhinagar
+24,GUJ,07,Ahmadabad
+24,GUJ,08,Surendranagar
+24,GUJ,09,Rajkot
+24,GUJ,10,Jamnagar
+24,GUJ,11,Porbandar
+24,GUJ,12,Junagadh
+24,GUJ,13,Amreli
+24,GUJ,14,Bhavnagar
+24,GUJ,15,Anand
+24,GUJ,16,Kheda
+24,GUJ,17,Panch Mahals
+24,GUJ,18,Dohad
+24,GUJ,19,Vadodara
+24,GUJ,20,Narmada
+24,GUJ,21,Bharuch
+24,GUJ,22,The Dangs
+24,GUJ,23,Navsari
+24,GUJ,24,Valsad
+24,GUJ,25,Surat
+24,GUJ,26,Tapi
+25,DAM,01,Diu
+25,DAM,02,Daman
+26,DAD,01,Dadra & Nagar Haveli
+27,MAH,01,Nandurbar
+27,MAH,02,Dhule
+27,MAH,03,Jalgaon
+27,MAH,04,Buldana
+27,MAH,05,Akola
+27,MAH,06,Washim
+27,MAH,07,Amravati
+27,MAH,08,Wardha
+27,MAH,09,Nagpur
+27,MAH,10,Bhandara
+27,MAH,11,Gondiya
+27,MAH,12,Gadchiroli
+27,MAH,13,Chandrapur
+27,MAH,14,Yavatmal
+27,MAH,15,Nanded
+27,MAH,16,Hingoli
+27,MAH,17,Parbhani
+27,MAH,18,Jalna
+27,MAH,19,Aurangabad
+27,MAH,20,Nashik
+27,MAH,21,Thane
+27,MAH,22,Mumbai Suburban
+27,MAH,23,Mumbai
+27,MAH,24,Raigarh
+27,MAH,25,Pune
+27,MAH,26,Ahmadnagar
+27,MAH,27,Bid
+27,MAH,28,Latur
+27,MAH,29,Osmanabad
+27,MAH,30,Solapur
+27,MAH,31,Satara
+27,MAH,32,Ratnagiri
+27,MAH,33,Sindhudurg
+27,MAH,34,Kolhapur
+27,MAH,35,Sangli
+28,ANP,11,Srikakulam
+28,ANP,12,Vizianagaram
+28,ANP,13,Visakhapatnam
+28,ANP,14,East Godavari
+28,ANP,15,West Godavari
+28,ANP,16,Krishna
+28,ANP,17,Guntur
+28,ANP,18,Prakasam
+28,ANP,19,Sri Potti Sriramulu Nellore
+28,ANP,20,Y.S.R. (Cuddapah)
+28,ANP,21,Kurnool
+28,ANP,22,Anantapur
+28,ANP,23,Chittoor
+29,KTK,01,Belgaum
+29,KTK,02,Bagalkot
+29,KTK,03,Bijapur
+29,KTK,04,Bidar
+29,KTK,05,Raichur
+29,KTK,06,Koppal
+29,KTK,07,Gadag
+29,KTK,08,Dharwad
+29,KTK,09,Uttara Kannada
+29,KTK,10,Haveri
+29,KTK,11,Bellary
+29,KTK,12,Chitradurga
+29,KTK,13,Davanagere
+29,KTK,14,Shimoga
+29,KTK,15,Udupi
+29,KTK,16,Chikmagalur
+29,KTK,17,Tumkur
+29,KTK,18,Bangalore
+29,KTK,19,Mandya
+29,KTK,20,Hassan
+29,KTK,21,Dakshina Kannada
+29,KTK,22,Kodagu
+29,KTK,23,Mysore
+29,KTK,24,Chamarajanagar
+29,KTK,25,Gulbarga
+29,KTK,26,Yadgir
+29,KTK,27,Kolar
+29,KTK,28,Chikkaballapura
+29,KTK,29,Bangalore (Rural)
+29,KTK,30,Ramanagara
+30,GOA,01,North Goa
+30,GOA,02,South Goa
+31,LAK,01,Lakshadweep
+32,KRL,01,Kasaragod
+32,KRL,02,Kannur
+32,KRL,03,Wayanad
+32,KRL,04,Kozhikode
+32,KRL,05,Malappuram
+32,KRL,06,Palakkad
+32,KRL,07,Thrissur
+32,KRL,08,Ernakulam
+32,KRL,09,Idukki
+32,KRL,10,Kottayam
+32,KRL,11,Alappuzha
+32,KRL,12,Pathanamthitta
+32,KRL,13,Kollam
+32,KRL,14,Thiruvananthapuram
+33,TMN,01,Thiruvallur
+33,TMN,02,Chennai
+33,TMN,03,Kancheepuram
+33,TMN,04,Vellore
+33,TMN,05,Tiruvannamalai
+33,TMN,06,Viluppuram
+33,TMN,07,Salem
+33,TMN,08,Namakkal
+33,TMN,09,Erode
+33,TMN,10,The Nilgiris
+33,TMN,11,Dindigul
+33,TMN,12,Karur
+33,TMN,13,Tiruchirappalli
+33,TMN,14,Perambalur
+33,TMN,15,Ariyalur
+33,TMN,16,Cuddalore
+33,TMN,17,Nagapattinam
+33,TMN,18,Thiruvarur
+33,TMN,19,Thanjavur
+33,TMN,20,Pudukkottai
+33,TMN,21,Sivaganga
+33,TMN,22,Madurai
+33,TMN,23,Theni
+33,TMN,24,Virudhunagar
+33,TMN,25,Ramanathapuram
+33,TMN,26,Thoothukkudi
+33,TMN,27,Tirunelveli
+33,TMN,28,Kanniyakumari
+33,TMN,29,Dharmapuri
+33,TMN,30,Krishnagiri
+33,TMN,31,Coimbatore
+33,TMN,32,Tiruppur
+34,PON,01,Yanam
+34,PON,02,Puducherry
+34,PON,03,Mahe
+34,PON,04,Karaikal
+35,AND,01,Nicobars
+35,AND,02,North & Middle Andaman
+35,AND,03,South Andaman
+36,TLN,01,Adilabad
+36,TLN,02,Nizamabad
+36,TLN,03,Karimnagar
+36,TLN,04,Medak
+36,TLN,05,Hyderabad
+36,TLN,06,Rangareddy
+36,TLN,07,Mahbubnagar
+36,TLN,08,Nalgonda
+36,TLN,09,Warangal
+36,TLN,10,Khammam

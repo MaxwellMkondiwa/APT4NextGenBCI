@@ -1,0 +1,3 @@
+"","id","persistentId","filename","contentType","friendlyType","filesize","description","categories","storageIdentifier","rootDataFileId","md5","tabularData","creationDate","publicationDate","fileAccessRequest","restricted"
+"1",6302,"","MetaData_RP1.csv","text/plain; charset=US-ASCII","Plain Text",4795,"","Metadata","s3://datarepository:6283",-1,"13696a1030aac9dfa5aa11bad91e04a3",FALSE,"2017-11-14","2017-09-18",FALSE,FALSE
+"2",6303,"","RawData_RP1.csv","text/plain; charset=US-ASCII","Plain Text",96845,"","RawData","s3://datarepository:6284",-1,"467985f1fd0dcea3ec9471c55ec82ba2",FALSE,"2017-11-14","2017-09-18",FALSE,FALSE

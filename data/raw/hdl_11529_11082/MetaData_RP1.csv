@@ -1,0 +1,91 @@
+TrialName,Developing crop and resource management practices for sustainable future cereal based cropping systems
+Trial_location,"Research Platform, Indian Counsil of Agriculture Research- Research Complex for Eastern India Research Farm, Sabajpura, Khagaul, Patna, Bihar-801105 (India)"
+Trial_type,OnStation
+Lead_Scientist,"Dr SP Poonia, Research Platform Coordinator, CSISA, Patna"
+Email,s.poonia@cgiar.org
+Mobile,918292525557
+Skype,call2poonia
+Contributing_Scientist,Dr Virender Kumar
+Contributing_Scientist,Dr RK Malik
+Scenairo,From 2009-10 to 2012-13
+,1- Farmer practice: Conventional broadcast wheat (Rabi)- Fallow (Summer)- Puddled random manual transplanted rice (Kharif)
+,2- Zero tillage wheat- Conventional broadcast mungbean- Conventional till unpuddled manual transplanted rice
+,3- Zero tillage wheat- Zero tillage vegetable cowpea- Zero tillage direct seeded rice
+,4- Conventional tillage bed planted potato+maize (manual dibbling in ridges)- Conventional till vegetable cowpea- Conventional tillage direct seeded rice
+,From 2013-14 to 2016-17
+,1 (Random)- Farmer practice: Conventional broadcast wheat (Rabi) - Fallow (Summer)- Puddled random manual transplanted rice (Kharif)
+,1 (Line)- Conventional till seed-cum-fertiliser drill wheat- Fallow- Farmer best practice (Puddled line transplanted rice
+,2- Zero tillage wheat- Zero tillage mungbean- Conventional dry till unpuddled mechanical transplanted rice
+,3- Zero tillage wheat- Zero tillage mungbean- Zero tillage direct seeded rice
+,4- Zero Tillage mustard - Zero tillage maize- Conventional tillage direct seeded rice
+CEST,Crop Establishment techniques
+,Broadcast: Conventional tillage manual seed & fertilizer broadcast seeding
+,Drill: Seed-cum-fertilizer drill seeding
+,CT-bed: Conventional tilled potato planting on bed
+,Dibbling: Intercropping through manual dibbling
+,Random_TPR: Conventional till puddled manual random transplanted rice
+,Line_TPR: Conventional till puddled manual line transplanted rice
+,MTR: Conventional dry tillage non-puddled mechanical transplanted rice
+,DSR: Direct Seed Rice
+,Fallow: Summer fallow at no crop
+TILL,Tillage type
+,ZT: Zero tillage
+,CT: Convetional tillage
+REP,Number of replications
+,Replication wise geo coordinates
+,"S1R1:  25.58325 (N), 85.05943 (E)"
+,"S1R2: 25.58325 (N), 85.06036 (E)"
+,"S1R3: 25.58236 (N), 85.05865 (E)"
+,"S2R1: 25.58325 (N), 85.05900 (E)"
+,"S2R2: 25.58325 (N), 85.06000 (E)"
+,"S2R3: 25.58229 (N), 85.05928 (E)"
+,"S3R1: 25.58325 (N), 85.05967 (E)"
+,"S3R2: 25.58325 (N), 85.06019 (E)"
+,"S3R3: 25.58231 (N), 85.05907 (E)"
+,"S4R1: 25.58325 (N), 85.05923 (E)"
+,"S4R2: 25.58325 (N), 85.05986 (E)"
+,"S4R3: 25.58233 (N), 85.05887 (E)"
+,"Note:All three replications of scenario one (S1) is divided from the year 2013-14 into two equal parts 1000 square meter each in Rabi season, rest all replications of scenario two, three & four ( S2, S3 & S4) are of 2000 sq. meter in size"
+YEAR,Year of crop grown
+SEASON,Cropping season
+CROP,Type of crop
+VAR,Variety of crop
+SRATE,Seed rate Kg/ha
+N_BASAL,Basal Nitrogen Kg/ha
+P_BASAL,Basal P2O5 Kg/ha
+K_BASAL,Basal K2O Kg/ha
+K_SPLIT_1,K2O top dressing kg/ha
+N_SPLIT_1,Nitrogen first top dressing Kg/ha
+N_SPLIT_2,Nitrogen second top dressing Kg/ha
+ZnSO4,Basal Zinc Sulphate Kg/ha
+M_NTRNT,Basal Micro-nutrient Kg/ha
+DSOW,Date of crop seeding
+DHARV,Date of crop harvesting
+IRRIG_VOL,Volume of irrigation water KL/ha
+SEED_CHEM,Seed treatment chemical name
+CHEM_AMT,Amount of seed treatment chemical gram/ha
+PRE_PLNT_CHEM,Name of chemical pre-plant herbicide
+PRE_PLNT_CHEMAMT,Amount of pre-plant herbicide chemical gram/ha
+PRE_EMRG_CHEM_1,Pre-emergence herbicide chemical name
+PRE_EMRG_CHEMAMT_1,Amount of pre-emergence herbicide chemical gram/ha
+PRE_EMRG_CHEM_2,Pre-emergence herbicide chemical name
+PRE_EMRG_CHEMAMT_2,Amount of pre-emergence herbicide chemical gram/ha
+POST_EMRG_CHEM_1,Post-emergence herbicide chemical name
+POST_EMRG_CHEMAMT_1,Amount of post-emergence herbicide chemical gram/ha
+POST_EMRG_CHEM_2,Post-emergence herbicide chemical name
+POST_EMRG_CHEMAMT_2,Amount of post-emergence herbicide chemical gram/ha
+FNGCDE_1,Fungicide chemical name
+FNGCDE_AMT_1,Amount of fungicide chemical gram/ha
+FNGCDE_2,Fungicide chemical name
+FNGCDE_AMT_2,Amount of fungicide chemical gram/ha
+FNGCDE_3,Fungicide chemical name
+FNGCDE_AMT_3,Amount of fungicie chemical gram/ha
+INSTCDE_1,Insecticide chemical name
+INSTCDE_AMT_1,Amount of insecticide chemical gram/ha
+INSTCDE_2,Insecticide chemical name
+INSTCDE_AMT_2,Amount of insecticide chemical gram/ha
+YIELD,Crop yield MT/ha
+COST_CROP,Total cost of crop production US$/ha
+GROSS_RETURN,Gross return US$/ha
+NET_RETURN,Net return US$/ha
+ENERGY_USED,Total energy used for crop production MJ*1000/ha
